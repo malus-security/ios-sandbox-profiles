@@ -1,0 +1,423 @@
+(version 1)
+(%extends-builtin "baseline")
+(disable-callouts)
+(enable-profile-flag "common-rules")
+(enable-profile-flag "common-syscall-rules")
+(enable-profile-flag "common-apple-internal-rules")
+(enable-profile-flag "common-apple-signed-executable-rules")
+(enable-profile-flag "common-mach-lookups")
+(enable-profile-flag "common-sysctl-rules")
+(enable-profile-flag "common-pluginkit-support")
+(enable-profile-flag "generic-sandbox-extension-support")
+(enable-profile-flag "common-debugging-rules")
+(enable-profile-flag "common-device-access")
+(enable-profile-flag "common-preferences-rules")
+(enable-profile-flag "common-mobilegestalt-rules")
+(enable-profile-flag "common-containermanagerd-rules")
+(enable-profile-flag "common-system-logging-rules")
+(enable-profile-flag "common-managed-configuration-read-rules")
+(enable-profile-flag "common-exception-entitlement-rules")
+(enable-profile-flag "strict-syscall-unix-policy-enforcement")
+
+;; (default) inherited from parent profile "baseline"
+
+(allow consume-extension)
+
+(allow darwin-notification-post)
+
+(allow dynamic-code-generation)
+
+(allow file-clone)
+
+(allow file-graft)
+
+(deny file-issue-extension
+	(require-all
+		(require-not (extension "com.apple.app-sandbox.read"))
+		(require-not (extension "com.apple.app-sandbox.read-write"))
+		(require-not (extension "com.apple.security.exception.files.absolute-path.read-only"))
+		(require-not (extension "com.apple.security.exception.files.absolute-path.read-write"))
+		(require-any
+			(require-any
+				(literal "/System/Library/Caches/apticket.der")
+				(subpath "/System/Library/Caches/com.apple.factorydata")
+				(subpath "/System/Library/Caches/com.apple.kernelcaches")
+			)
+			(require-any
+				(literal "/usr/standalone/firmware/apticket.der")
+				(subpath "/private/var/hardware/FactoryData")
+			)
+		)
+	)
+)
+
+(allow file-link)
+
+(allow file-lock)
+
+(allow file-map-executable
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-map-executable
+	(require-all
+		(system-attribute carrier-build)
+		(require-any
+			(subpath "/AppleInternal")
+			(subpath "/usr/local/lib")
+		)
+	)
+)
+
+(allow file-read*
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Logs/CrashReporter/DiagnosticLogs/sysdiagnose/[^/]+/libnotify_sysdiagnose_temp.[^/]+/libnotify/")
+			(subpath "/private/var/tmp/Bom.dst")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/AppleInternal")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/usr/local/lib")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read*
+	(require-any
+		(literal "${FRONT_USER_HOME}/tmp")
+		(literal "${FRONT_USER_HOME}/tmp/notify_pathwatch.test")
+		(literal "/Library")
+		(literal "/etc")
+		(literal "/private")
+		(literal "/private/var")
+		(literal "/private/var/db")
+		(literal "/private/var/log/notifyd.log")
+		(literal "/private/var/networkd")
+		(literal "/private/var/preferences")
+		(literal "/private/var/preferences/SystemConfiguration")
+		(literal "/private/var/run/notifyd_*")
+		(literal "/private/var/tmp")
+		(literal "/private/var/tmp/notify_pathwatch.test")
+		(literal "/tmp")
+		(literal "/var")
+		(subpath "${FRONT_USER_HOME}/tmp/Bom.dst")
+		(subpath "/private/etc")
+		(subpath "/private/var/preferences/FeatureFlags")
+		(subpath "/usr")
+	)
+)
+(deny file-read*
+	(require-any
+		(literal "/System/Library/Caches/apticket.der")
+		(literal "/usr/standalone/firmware/apticket.der")
+		(subpath "/System/Library/Caches/com.apple.factorydata")
+		(subpath "/System/Library/Caches/com.apple.kernelcaches")
+		(subpath "/private/var/hardware/FactoryData")
+	)
+)
+
+(allow file-test-existence)
+
+(allow file-ungraft)
+
+(allow file-write*
+	(require-any
+		(literal "/private/var/log/notifyd.log")
+		(literal "/private/var/run/notifyd_*")
+		(subpath "${FRONT_USER_HOME}/tmp/Bom.dst")
+	)
+)
+(allow file-write*
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Logs/CrashReporter/DiagnosticLogs/sysdiagnose/[^/]+/libnotify_sysdiagnose_temp.[^/]+/libnotify/")
+			(subpath "/private/var/tmp/Bom.dst")
+		)
+	)
+)
+
+(deny file-write-setugid)
+
+(allow file-write-unlink
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+	)
+)
+(allow file-write-unlink
+	(require-any
+		(literal "/private/var/log/notifyd.log")
+		(literal "/private/var/run/notifyd_*")
+		(subpath "${FRONT_USER_HOME}/tmp/Bom.dst")
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Logs/CrashReporter/DiagnosticLogs/sysdiagnose/[^/]+/libnotify_sysdiagnose_temp.[^/]+/libnotify/")
+			(subpath "/private/var/tmp/Bom.dst")
+		)
+	)
+)
+
+(allow fs-quota*)
+
+(allow fs-snapshot-mount)
+
+(allow iokit-get-properties)
+
+(allow iokit-open-user-client
+	(extension "com.apple.security.exception.iokit-user-client-class")
+)
+
+(allow iokit-open-service
+	(%entitlement-is-present "com.apple.security.exception.iokit-user-client-class")
+)
+
+(allow ipc-posix-shm-read-data
+	(ipc-posix-name "apple.shm.notification_center")
+)
+
+(allow ipc-posix-shm-write*
+	(ipc-posix-name "apple.shm.notification_center")
+)
+
+(deny job-creation)
+
+(deny lsopen
+	(profile-flag "deny-lsopen")
+)
+
+(allow mach-bootstrap)
+
+(allow mach-cross-domain-lookup)
+
+(allow mach-derive-port)
+
+(allow mach-lookup
+	(require-all
+		(global-name "com.apple.system.notification_center")
+		(%entitlement-is-bool-true "com.apple.security.on-demand-install-capable")
+	)
+)
+(allow mach-lookup
+	(require-any
+		(extension "com.apple.security.exception.mach-lookup.global-name")
+		(extension "com.apple.security.exception.mach-lookup.local-name")
+		(global-name "com.apple.lsd.advertisingidentifiers")
+		(global-name "com.apple.lsd.openurl")
+		(global-name "com.apple.tccd")
+		(xpc-service-name "*")
+	)
+)
+(deny mach-lookup
+	(require-any
+		(xpc-service-name "com.apple.CoreGraphics.CGPDFService")
+		(xpc-service-name "com.apple.WebKit.*")
+	)
+)
+
+(allow mach-register
+	(require-any
+		(extension "com.apple.security.exception.mach-register.global-name")
+		(extension "com.apple.security.exception.mach-register.local-name")
+	)
+)
+
+(allow mach-task-exception-port-set)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(allow mach-task-special-port*)
+
+(allow necp-client-open)
+
+(allow process-codesigning)
+
+(allow process-info-codesignature)
+
+(allow process-iopolicy*)
+
+(allow sandbox-check)
+
+(allow signal)
+
+(allow socket-ioctl)
+
+(allow socket-option-get)
+
+(allow socket-option-set)
+
+(allow syscall-unix
+	(syscall-number
+		SYS_exit
+		SYS_read
+		SYS_write
+		SYS_open
+		SYS_close
+		SYS_link
+		SYS_unlink
+		SYS_chmod
+		SYS_chown
+		SYS_getpid
+		SYS_getuid
+		SYS_chflags
+		SYS_fchflags
+		SYS_kill
+		SYS_sigaction
+		SYS_getgid
+		SYS_sigprocmask
+		SYS_sigpending
+		SYS_sigaltstack
+		SYS_ioctl
+		SYS_readlink
+		SYS_umask
+		SYS_fcntl
+		SYS_sigsuspend
+		SYS_readv
+		SYS_writev
+		SYS_fchown
+		SYS_fchmod
+		SYS_sendto
+		SYS_mkdir
+		SYS_utimes
+		SYS_futimes
+		SYS_pread
+		SYS_pwrite
+		SYS_quotactl
+		SYS_csops
+		SYS_csops_audittoken
+		SYS_sigreturn
+		SYS_lseek
+		SYS_ftruncate
+		SYS_sysctl
+		SYS_setxattr
+		SYS_fsetxattr
+		SYS_removexattr
+		SYS_fremovexattr
+		SYS_shm_open
+		SYS_shm_unlink
+		SYS_sysctlbyname
+		SYS_chmod_extended
+		SYS_fchmod_extended
+		SYS_mkdir_extended
+		SYS_psynch_rw_longrdlock
+		SYS_psynch_rw_yieldwrlock
+		SYS_psynch_rw_downgrade
+		SYS_psynch_rw_upgrade
+		SYS_psynch_mutexwait
+		SYS_psynch_mutexdrop
+		SYS_psynch_cvbroad
+		SYS_psynch_cvsignal
+		SYS_psynch_cvwait
+		SYS_psynch_rw_rdlock
+		SYS_psynch_rw_wrlock
+		SYS_psynch_rw_unlock
+		SYS_psynch_rw_unlock2
+		SYS_psynch_cvclrprepost
+		SYS_issetugid
+		SYS___pthread_kill
+		SYS___pthread_sigmask
+		SYS___sigwait
+		SYS___pthread_markcancel
+		SYS___pthread_canceled
+		SYS_proc_info
+		SYS_getdirentries64
+		SYS___pthread_chdir
+		SYS___pthread_fchdir
+		SYS_lchown
+		SYS_thread_selfid
+		SYS_read_nocancel
+		SYS_write_nocancel
+		SYS_open_nocancel
+		SYS_close_nocancel
+		SYS_fcntl_nocancel
+		SYS_sigsuspend_nocancel
+		SYS_readv_nocancel
+		SYS_writev_nocancel
+		SYS_sendto_nocancel
+		SYS_pread_nocancel
+		SYS_pwrite_nocancel
+		SYS___sigwait_nocancel
+		SYS_fileport_makefd
+		SYS_guarded_open_np
+		SYS_clonefileat
+		SYS_openat
+		SYS_openat_nocancel
+		SYS_fchmodat
+		SYS_fchownat
+		SYS_linkat
+		SYS_unlinkat
+		SYS_mkdirat
+		SYS_guarded_write_np
+		SYS_guarded_pwrite_np
+		SYS_guarded_writev_np
+		SYS_getentropy
+		SYS_ulock_wait
+		SYS_ulock_wake
+		SYS_fclonefileat
+		SYS_terminate_with_payload
+		SYS_abort_with_payload
+		SYS_preadv
+		SYS_pwritev
+		SYS_preadv_nocancel
+		SYS_pwritev_nocancel
+		SYS_ulock_wait2)
+)
+
+(allow syscall-mach)
+
+(allow syscall-mig)
+
+(allow sysctl-read
+	(require-any
+		(sysctl-name "hw.ephemeral_storage")
+		(sysctl-name "kern.osbuildconfig")
+	)
+)
+
+(allow system-fcntl)
+
+(deny system-kas-info)
+
+(allow system-mac-syscall)
+
+(allow system-memorystatus-control)
+
+(allow system-necp-client-action)
+
+(allow system-privilege)
+
+(allow exception-entitlement)
+
+(allow process-exec-update-label)

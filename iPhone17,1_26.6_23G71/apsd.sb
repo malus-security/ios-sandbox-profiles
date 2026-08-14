@@ -1,0 +1,770 @@
+(version 1)
+(%extends-builtin "baseline")
+(enable-profile-flag "autobox-client")
+(enable-profile-flag "common-rules")
+(enable-profile-flag "common-syscall-rules")
+(enable-profile-flag "common-apple-internal-rules")
+(enable-profile-flag "common-apple-signed-executable-rules")
+(enable-profile-flag "common-mach-lookups")
+(enable-profile-flag "common-sysctl-rules")
+(enable-profile-flag "common-pluginkit-support")
+(enable-profile-flag "generic-sandbox-extension-support")
+(enable-profile-flag "common-debugging-rules")
+(enable-profile-flag "common-device-access")
+(enable-profile-flag "common-preferences-rules")
+(enable-profile-flag "common-mobilegestalt-rules")
+(enable-profile-flag "common-containermanagerd-rules")
+(enable-profile-flag "common-system-logging-rules")
+(enable-profile-flag "common-managed-configuration-read-rules")
+(enable-profile-flag "common-exception-entitlement-rules")
+
+;; (default) inherited from parent profile "baseline"
+
+(allow consume-extension)
+
+(allow darwin-notification-post)
+
+(allow dynamic-code-generation)
+
+(allow file-clone)
+
+(allow file-graft)
+
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.mediaserverd.read")
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.apsd")
+			(subpath "${HOME}/Library/Caches/com.apple.persistentconnection")
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.mediaserverd.read-write")
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.apsd")
+			(subpath "${HOME}/Library/Caches/com.apple.persistentconnection")
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.aned.read-only")
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.apsd")
+			(subpath "${HOME}/Library/Caches/com.apple.persistentconnection")
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read")
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.apsd")
+			(subpath "${HOME}/Library/Caches/com.apple.persistentconnection")
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read-write")
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.apsd")
+			(subpath "${HOME}/Library/Caches/com.apple.persistentconnection")
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.nsurlsessiond.readonly")
+		(extension "com.apple.sandbox.executable")
+	)
+)
+(deny file-issue-extension
+	(require-all
+		(require-not (extension "com.apple.app-sandbox.read"))
+		(require-not (extension "com.apple.app-sandbox.read-write"))
+		(require-not (extension "com.apple.security.exception.files.absolute-path.read-only"))
+		(require-not (extension "com.apple.security.exception.files.absolute-path.read-write"))
+		(require-any
+			(require-any
+				(literal "/System/Library/Caches/apticket.der")
+				(subpath "/System/Library/Caches/com.apple.factorydata")
+				(subpath "/System/Library/Caches/com.apple.kernelcaches")
+			)
+			(require-any
+				(literal "/usr/standalone/firmware/apticket.der")
+				(subpath "/private/var/hardware/FactoryData")
+			)
+		)
+	)
+)
+
+(allow file-link)
+
+(allow file-lock)
+
+(allow file-map-executable
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-map-executable
+	(require-all
+		(system-attribute carrier-build)
+		(require-any
+			(subpath "/AppleInternal")
+			(subpath "/usr/local/lib")
+		)
+	)
+)
+
+(allow file-read*
+	(require-all
+		(%entitlement-is-present "com.apple.private.networkextension.configuration")
+		(literal "/private/var/preferences/com.apple.networkextension.plist")
+	)
+)
+(allow file-read*
+	(require-all
+		(extension "com.apple.assets.read")
+		(require-any
+			(subpath "${HOME}/Library/Assets")
+			(subpath "/private/var/MobileAsset")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/private/var")
+		(subpath "${FRONT_USER_HOME}")
+		(require-any
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*/carrier\.plist$")
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*\.png$")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/System/Library/Carrier Bundles")
+		(require-any
+			(regex #"^/System/Library/Carrier Bundles/.*/carrier\.plist$")
+			(regex #"^/System/Library/Carrier Bundles/.*\.png$")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(process-attribute is-apple-signed-executable)
+		(literal "/private/var/preferences/com.apple.networkextension.uuidcache.plist")
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/AppleInternal")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read*
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.apsd")
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.persistentconnection")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/usr/local/lib")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read*
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/Logs/CrashReporter/PersistentConnection/com.apple.apsd*")
+		(literal "${FRONT_USER_HOME}/Library/Logs/PersistentConnection/com.apple.apsd*")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.carrier.plist")
+		(literal "${HOME}/Library/Caches/.com.apple.persistentconnection.settings.lock.lock")
+		(literal "${HOME}/Library/Caches/com.apple.persistentconnection.intervalcache.plist.lock")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.SystemConfiguration.plist")
+		(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.nsurlstoragedresources/Library/dafsaData.bin")
+		(literal "/private/var/db/com.apple.networkextension.tracker-info")
+		(literal "/private/var/preferences/SystemConfiguration/com.apple.radios.plist")
+		(literal "/private/var/preferences/com.apple.NetworkStatistics.plist")
+		(literal "/private/var/preferences/com.apple.networkd.plist")
+		(literal "/private/var/preferences/com.apple.security.plist")
+		(subpath "${FRONT_USER_HOME}/Library/Carrier Bundles/Overlay")
+		(subpath "${HOME}/Library/ApplePushService")
+		(subpath "${HOME}/Library/Caches/com.apple.apsd")
+		(subpath "${HOME}/Library/Caches/com.apple.persistentconnection")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.apsd")
+		(subpath "/private/var/tmp/com.apple.apsd")
+	)
+)
+(deny file-read*
+	(require-any
+		(literal "/System/Library/Caches/apticket.der")
+		(literal "/usr/standalone/firmware/apticket.der")
+		(subpath "/System/Library/Caches/com.apple.factorydata")
+		(subpath "/System/Library/Caches/com.apple.kernelcaches")
+		(subpath "/private/var/hardware/FactoryData")
+	)
+)
+
+(allow file-read-metadata
+	(require-all
+		(%entitlement-is-present "com.apple.private.networkextension.configuration")
+		(literal "/private/var/preferences/com.apple.networkextension.plist")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(extension "com.apple.assets.read")
+		(require-any
+			(subpath "${HOME}/Library/Assets")
+			(subpath "/private/var/MobileAsset")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "/private/var")
+		(subpath "${FRONT_USER_HOME}")
+		(require-any
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*/carrier\.plist$")
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*\.png$")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "/System/Library/Carrier Bundles")
+		(require-any
+			(regex #"^/System/Library/Carrier Bundles/.*/carrier\.plist$")
+			(regex #"^/System/Library/Carrier Bundles/.*\.png$")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(process-attribute is-apple-signed-executable)
+		(literal "/private/var/preferences/com.apple.networkextension.uuidcache.plist")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "/AppleInternal")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.apsd")
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.persistentconnection")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "/usr/local/lib")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read-metadata
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/Logs/CrashReporter/PersistentConnection")
+		(literal "${FRONT_USER_HOME}/Library/Logs/CrashReporter/PersistentConnection/com.apple.apsd*")
+		(literal "${FRONT_USER_HOME}/Library/Logs/PersistentConnection")
+		(literal "${FRONT_USER_HOME}/Library/Logs/PersistentConnection/com.apple.apsd*")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.carrier.plist")
+		(literal "${HOME}")
+		(literal "${HOME}/Library/Caches")
+		(literal "${HOME}/Library/Caches/.com.apple.persistentconnection.settings.lock.lock")
+		(literal "${HOME}/Library/Caches/com.apple.persistentconnection.intervalcache.plist.lock")
+		(literal "${HOME}/Library/PPTDevice")
+		(literal "${HOME}/Library/Preferences")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.SystemConfiguration.plist")
+		(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.nsurlstoragedresources/Library/dafsaData.bin")
+		(literal "/private/var/db/com.apple.networkextension.tracker-info")
+		(literal "/private/var/preferences/SystemConfiguration/com.apple.radios.plist")
+		(literal "/private/var/preferences/com.apple.NetworkStatistics.plist")
+		(literal "/private/var/preferences/com.apple.networkd.plist")
+		(literal "/private/var/preferences/com.apple.security.plist")
+		(subpath "${FRONT_USER_HOME}/Library/Carrier Bundles")
+		(subpath "${FRONT_USER_HOME}/Library/Carrier Bundles/Overlay")
+		(subpath "${HOME}/Library/ApplePushService")
+		(subpath "${HOME}/Library/Caches/com.apple.apsd")
+		(subpath "${HOME}/Library/Caches/com.apple.persistentconnection")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.apsd")
+		(subpath "/private/var/tmp/com.apple.apsd")
+	)
+)
+(deny file-read-metadata
+	(require-any
+		(literal "/System/Library/Caches/apticket.der")
+		(literal "/usr/standalone/firmware/apticket.der")
+		(subpath "/System/Library/Caches/com.apple.factorydata")
+		(subpath "/System/Library/Caches/com.apple.kernelcaches")
+		(subpath "/private/var/hardware/FactoryData")
+	)
+)
+
+(allow file-test-existence)
+
+(allow file-ungraft)
+
+(allow file-write*
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.apsd")
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.persistentconnection")
+		)
+	)
+)
+(allow file-write*
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/Logs/CrashReporter/PersistentConnection/com.apple.apsd*")
+		(literal "${FRONT_USER_HOME}/Library/Logs/PersistentConnection/com.apple.apsd*")
+		(literal "${HOME}/Library/Caches/.com.apple.persistentconnection.settings.lock.lock")
+		(literal "${HOME}/Library/Caches/com.apple.persistentconnection.intervalcache.plist.lock")
+		(subpath "${HOME}/Library/ApplePushService")
+		(subpath "${HOME}/Library/Caches/com.apple.apsd")
+		(subpath "${HOME}/Library/Caches/com.apple.persistentconnection")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.apsd")
+		(subpath "/private/var/tmp/com.apple.apsd")
+	)
+)
+
+(allow file-write-create
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.apsd")
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.persistentconnection")
+		)
+	)
+)
+(allow file-write-create
+	(require-all
+		(vnode-type DIRECTORY)
+		(require-any
+			(literal "${FRONT_USER_HOME}/Library/Logs/CrashReporter/PersistentConnection")
+			(literal "${FRONT_USER_HOME}/Library/Logs/PersistentConnection")
+			(literal "${HOME}/Library/Caches")
+		)
+	)
+)
+(allow file-write-create
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/Logs/CrashReporter/PersistentConnection/com.apple.apsd*")
+		(literal "${FRONT_USER_HOME}/Library/Logs/PersistentConnection/com.apple.apsd*")
+		(literal "${HOME}/Library/Caches/.com.apple.persistentconnection.settings.lock.lock")
+		(literal "${HOME}/Library/Caches/com.apple.persistentconnection.intervalcache.plist.lock")
+		(subpath "${HOME}/Library/ApplePushService")
+		(subpath "${HOME}/Library/Caches/com.apple.apsd")
+		(subpath "${HOME}/Library/Caches/com.apple.persistentconnection")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.apsd")
+		(subpath "/private/var/tmp/com.apple.apsd")
+	)
+)
+(deny file-write-create
+	(with no-report)
+	(literal "${HOME}/Library/Logs/CrashReporter/CFNetwork_*")
+)
+
+(deny file-write-setugid)
+
+(allow file-write-unlink
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.apsd")
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.persistentconnection")
+		)
+	)
+)
+(allow file-write-unlink
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/Logs/CrashReporter/PersistentConnection/com.apple.apsd*")
+		(literal "${FRONT_USER_HOME}/Library/Logs/PersistentConnection/com.apple.apsd*")
+		(literal "${HOME}/Library/Caches/.com.apple.persistentconnection.settings.lock.lock")
+		(literal "${HOME}/Library/Caches/com.apple.persistentconnection.intervalcache.plist.lock")
+		(subpath "${HOME}/Library/ApplePushService")
+		(subpath "${HOME}/Library/Caches/com.apple.apsd")
+		(subpath "${HOME}/Library/Caches/com.apple.persistentconnection")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.apsd")
+		(subpath "/private/var/tmp/com.apple.apsd")
+	)
+)
+
+(allow fs-quota*)
+
+(allow fs-snapshot-mount)
+
+(allow iokit-get-properties)
+
+(allow iokit-open-user-client
+	(require-any
+		(extension "com.apple.security.exception.iokit-user-client-class")
+		(iokit-registry-entry-class "AppleKeyStoreUserClient")
+		(iokit-registry-entry-class "RootDomainUserClient")
+	)
+)
+
+(allow iokit-open-service
+	(require-any
+		(%entitlement-is-present "com.apple.security.exception.iokit-user-client-class")
+		(iokit-registry-entry-class "AppleKeyStore")
+		(iokit-registry-entry-class "IOPMrootDomain")
+	)
+)
+
+(allow ipc-posix-shm-read-data
+	(require-all
+		(ipc-posix-name "apple.shm.notification_center")
+		(require-not (%entitlement-is-bool-true "com.apple.security.on-demand-install-capable"))
+	)
+)
+(allow ipc-posix-shm-read-data
+	(ipc-posix-name "/com.apple.AppSSO.version")
+)
+
+(deny job-creation)
+
+(deny lsopen
+	(profile-flag "deny-lsopen")
+)
+
+(allow mach-bootstrap)
+
+(allow mach-cross-domain-lookup)
+
+(allow mach-derive-port)
+
+(allow mach-lookup
+	(require-all
+		(global-name "com.apple.ak.auth.xpc")
+		(require-any
+			(%entitlement-is-bool-true "com.apple.authkit.client")
+			(%entitlement-is-bool-true "com.apple.authkit.client.internal")
+			(%entitlement-is-bool-true "com.apple.authkit.client.private")
+			(process-attribute is-apple-signed-executable)
+		)
+	)
+)
+(allow mach-lookup
+	(require-all
+		(global-name "com.apple.networkd_privileged")
+		(require-any
+			(%entitlement-is-bool-true "com.apple.networkd.advisory_socket")
+			(%entitlement-is-bool-true "com.apple.networkd.disable_opportunistic")
+			(%entitlement-is-bool-true "com.apple.networkd.modify_settings")
+			(%entitlement-is-bool-true "com.apple.networkd.persistent_interface")
+			(%entitlement-is-bool-true "com.apple.networkd_privileged")
+		)
+	)
+)
+(allow mach-lookup
+	(require-all
+		(global-name "com.apple.ak.anisette.xpc")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+(allow mach-lookup
+	(require-all
+		(global-name "com.apple.system.notification_center")
+		(%entitlement-is-bool-true "com.apple.security.on-demand-install-capable")
+	)
+)
+(allow mach-lookup
+	(require-any
+		(extension "com.apple.security.exception.mach-lookup.global-name")
+		(extension "com.apple.security.exception.mach-lookup.local-name")
+		(global-name "com.apple.AOSPushRelay.push.dev")
+		(global-name "com.apple.AdSheetPhone.push")
+		(global-name "com.apple.AddressBook.PushNotification.dev")
+		(global-name "com.apple.AppSSO.service-xpc")
+		(global-name "com.apple.CalendarAgent.push.dev")
+		(global-name "com.apple.CallHistorySyncHelper.aps")
+		(global-name "com.apple.GSSCred")
+		(global-name "com.apple.Maps.mapspushd.icloud")
+		(global-name "com.apple.PowerManagement.control")
+		(global-name "com.apple.SBUserNotification")
+		(global-name "com.apple.SafariBookmarksSyncAgent.Push")
+		(global-name "com.apple.SocialPushAgent")
+		(global-name "com.apple.SystemConfiguration.DNSConfiguration")
+		(global-name "com.apple.SystemConfiguration.NetworkInformation")
+		(global-name "com.apple.SystemConfiguration.PPPController")
+		(global-name "com.apple.SystemConfiguration.SCNetworkReachability")
+		(global-name "com.apple.SystemConfiguration.configd")
+		(global-name "com.apple.SystemConfiguration.helper")
+		(global-name "com.apple.accountsd.accountmanager")
+		(global-name "com.apple.ak.aps")
+		(global-name "com.apple.ak.aps.sim")
+		(global-name "com.apple.appstoreagent.aps")
+		(global-name "com.apple.appstoreagent.aps.dev")
+		(global-name "com.apple.appstored.aps")
+		(global-name "com.apple.aps.*")
+		(global-name "com.apple.apsd")
+		(global-name "com.apple.askpermission.aps")
+		(global-name "com.apple.assistantd.aps")
+		(global-name "com.apple.awdd")
+		(global-name "com.apple.bird.push")
+		(global-name "com.apple.cfnetwork.AuthBrokerAgent")
+		(global-name "com.apple.cfnetwork.cfnetworkagent")
+		(global-name "com.apple.cloudpaird.aps")
+		(global-name "com.apple.commcenter.coretelephony.xpc")
+		(global-name "com.apple.commcenter.cupolicy.xpc")
+		(global-name "com.apple.commcenter.xpc")
+		(global-name "com.apple.coreduet.knowledge.sync.push")
+		(global-name "com.apple.coreservices.appleid.aps")
+		(global-name "com.apple.dataaccess.dataaccessd.aps")
+		(global-name "com.apple.dataaccess.dataaccessd.aps.dev")
+		(global-name "com.apple.dnssd.service")
+		(global-name "com.apple.fileprovider.extension.push")
+		(global-name "com.apple.fileprovider.extension.push.development")
+		(global-name "com.apple.gamed.aps")
+		(global-name "com.apple.gamed.apsdev")
+		(global-name "com.apple.homed.aps")
+		(global-name "com.apple.icloud.findmydeviced.aps-development")
+		(global-name "com.apple.icloud.findmydeviced.aps-production")
+		(global-name "com.apple.icloud.fmfd.aps")
+		(global-name "com.apple.icloud.fmflocatord.APSTokenWatcher.dev")
+		(global-name "com.apple.icloud.fmflocatord.APSTokenWatcher.prod")
+		(global-name "com.apple.icloud.fmflocatord.aps-development")
+		(global-name "com.apple.icloud.fmflocatord.aps-production")
+		(global-name "com.apple.identityservicesd.aps")
+		(global-name "com.apple.identityservicesd.embedded.auth")
+		(global-name "com.apple.ind.aps")
+		(global-name "com.apple.iokit.powerdxpc")
+		(global-name "com.apple.itunescloudd.aps")
+		(global-name "com.apple.itunescloudd.aps.dev")
+		(global-name "com.apple.itunesstored.aps")
+		(global-name "com.apple.itunesstored.aps.dev")
+		(global-name "com.apple.keyboardServices.textReplacementServer.aps")
+		(global-name "com.apple.lsd.advertisingidentifiers")
+		(global-name "com.apple.lsd.openurl")
+		(global-name "com.apple.marco")
+		(global-name "com.apple.mediastream.mstreamd.push-dev")
+		(global-name "com.apple.mediastream.mstreamd.push-prod")
+		(global-name "com.apple.mediastream.mstreamd.sharing.push-dev")
+		(global-name "com.apple.mediastream.mstreamd.sharing.push-prod")
+		(global-name "com.apple.mobile.itesterdAPS")
+		(global-name "com.apple.mobile.keybagd.UserManager.xpc")
+		(global-name "com.apple.mobile.usermanagerd.xpc")
+		(global-name "com.apple.mobileactivationd")
+		(global-name "com.apple.mobileasset.autoasset")
+		(global-name "com.apple.mobileassetd")
+		(global-name "com.apple.mobileassetd.v2")
+		(global-name "com.apple.nanopassd.payment.aps")
+		(global-name "com.apple.nehelper")
+		(global-name "com.apple.nesessionmanager")
+		(global-name "com.apple.networkd")
+		(global-name "com.apple.networkscored")
+		(global-name "com.apple.networkserviceproxy.fetch-token")
+		(global-name "com.apple.nsurlsessiond")
+		(global-name "com.apple.passd.aps")
+		(global-name "com.apple.photos.cloud.pushnotification")
+		(global-name "com.apple.power.abc")
+		(global-name "com.apple.powerlog.plxpclogger.xpc")
+		(global-name "com.apple.private.corewifi.mobilewifi-xpc")
+		(global-name "com.apple.progressd.aps")
+		(global-name "com.apple.remotemanagementd.http.apns-prod")
+		(global-name "com.apple.securityd")
+		(global-name "com.apple.securityd.aps")
+		(global-name "com.apple.securityd.xpc")
+		(global-name "com.apple.seld.aps")
+		(global-name "com.apple.siriknowledged.aps")
+		(global-name "com.apple.storebookkeeperd.aps")
+		(global-name "com.apple.suggestd.aps")
+		(global-name "com.apple.symptoms.symptomsd.managed_events")
+		(global-name "com.apple.symptomsd")
+		(global-name "com.apple.syncdefaultsd.push")
+		(global-name "com.apple.tccd")
+		(global-name "com.apple.telephonyutilities.callservicesdaemon.voip.push")
+		(global-name "com.apple.telephonyutilities.callservicesdaemon.voip.push.development")
+		(global-name "com.apple.timed.xpc")
+		(global-name "com.apple.trustd")
+		(global-name "com.apple.usymptomsd")
+		(global-name "com.apple.watchconnectivity.complication.push")
+		(global-name "com.apple.watchconnectivity.complication.push.development")
+		(global-name "com.apple.watchlistd.aps")
+		(global-name "com.apple.wifi.manager")
+	)
+)
+(deny mach-lookup
+	(require-any
+		(xpc-service-name "com.apple.CoreGraphics.CGPDFService")
+		(xpc-service-name "com.apple.WebKit.*")
+	)
+)
+
+(allow mach-register
+	(require-any
+		(extension "com.apple.security.exception.mach-register.global-name")
+		(extension "com.apple.security.exception.mach-register.local-name")
+	)
+)
+
+(allow mach-task-exception-port-set)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(allow mach-task-special-port*)
+
+(allow necp-client-open)
+
+(allow network-inbound
+	(%entitlement-is-bool-true "com.apple.developer.networking.multicast")
+)
+
+(allow network-bind
+	(%entitlement-is-bool-true "com.apple.developer.networking.multicast")
+)
+
+(allow network-outbound)
+
+(allow process-codesigning)
+
+(allow process-info-codesignature)
+
+(allow process-iopolicy*)
+
+(allow sandbox-check)
+
+(allow signal
+	(target self)
+)
+
+(allow socket-option-get)
+
+(allow socket-option-set)
+
+(allow syscall-unix
+	(syscall-number
+		SYS___channel_open
+		SYS___channel_get_info
+		SYS___channel_sync
+		SYS___channel_get_opt
+		SYS___channel_set_opt)
+)
+
+(allow sysctl-read
+	(require-any
+		(sysctl-name "kern.ipc.maxsockbuf")
+		(sysctl-name "kern.nisdomainname")
+		(sysctl-name "net.routetable.*")
+		(sysctl-name "net.statistics")
+	)
+)
+
+(allow system-fsctl
+	(fsctl-command APFSIOC_GET_DIR_STATS APFSIOC_GET_DIR_STATS_EXT)
+)
+
+(deny system-kas-info)
+
+(with-filter (mac-policy-name "Sandbox")
+	(allow system-mac-syscall
+		(mac-syscall-number 5)
+	)
+)
+
+(allow system-memorystatus-control)
+
+(allow system-privilege)
+
+(allow system-socket
+	(require-all
+		(socket-domain AF_SYSTEM)
+		(socket-protocol 2)
+	)
+)
+(allow system-socket
+	(socket-domain 39 AF_ROUTE)
+)
+
+(allow user-preference-read
+	(require-any
+		(preference-domain "com.apple.CFNetwork")
+		(preference-domain "com.apple.MobileAsset")
+		(preference-domain "com.apple.aps.internalsettings")
+		(preference-domain "com.apple.apsalerts")
+		(preference-domain "com.apple.apsd")
+		(preference-domain "com.apple.carrier")
+		(preference-domain "com.apple.conference")
+		(preference-domain "com.apple.ids")
+		(preference-domain "com.apple.logging")
+		(preference-domain "com.apple.marco")
+		(preference-domain "com.apple.operator")
+		(preference-domain "com.apple.persistentconnection")
+		(preference-domain "com.apple.persistentconnection-nosettings")
+	)
+)
+
+(allow managed-preference-read
+	(require-any
+		(preference-domain "com.apple.CFNetwork")
+		(preference-domain "com.apple.MobileAsset")
+		(preference-domain "com.apple.aps.internalsettings")
+		(preference-domain "com.apple.apsalerts")
+		(preference-domain "com.apple.apsd")
+		(preference-domain "com.apple.carrier")
+		(preference-domain "com.apple.conference")
+		(preference-domain "com.apple.ids")
+		(preference-domain "com.apple.logging")
+		(preference-domain "com.apple.marco")
+		(preference-domain "com.apple.operator")
+		(preference-domain "com.apple.persistentconnection")
+		(preference-domain "com.apple.persistentconnection-nosettings")
+	)
+)
+
+(allow user-preference-write
+	(require-any
+		(preference-domain "com.apple.aps.internalsettings")
+		(preference-domain "com.apple.apsalerts")
+		(preference-domain "com.apple.apsd")
+	)
+)
+
+(allow exception-entitlement)
+
+(allow process-exec-update-label)

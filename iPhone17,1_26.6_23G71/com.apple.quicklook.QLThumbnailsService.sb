@@ -1,0 +1,1731 @@
+(version 1)
+(%extends-builtin "baseline")
+(enable-profile-flag "autobox-client")
+(enable-profile-flag "common-rules")
+(enable-profile-flag "common-syscall-rules")
+(enable-profile-flag "common-apple-internal-rules")
+(enable-profile-flag "common-apple-signed-executable-rules")
+(enable-profile-flag "common-mach-lookups")
+(enable-profile-flag "common-sysctl-rules")
+(enable-profile-flag "common-pluginkit-support")
+(enable-profile-flag "generic-sandbox-extension-support")
+(enable-profile-flag "common-debugging-rules")
+(enable-profile-flag "common-device-access")
+(enable-profile-flag "common-preferences-rules")
+(enable-profile-flag "common-mobilegestalt-rules")
+(enable-profile-flag "common-containermanagerd-rules")
+(enable-profile-flag "common-system-logging-rules")
+(enable-profile-flag "common-managed-configuration-read-rules")
+(enable-profile-flag "common-exception-entitlement-rules")
+
+;; (default) inherited from parent profile "baseline"
+
+(allow consume-extension)
+
+(allow darwin-notification-post)
+
+(allow dynamic-code-generation)
+
+(allow file-clone)
+
+(allow file-graft)
+
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read")
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.quicklook.ThumbnailsAgent")
+			(subpath "${PROCESS_TEMP_DIR}/com.apple.quicklook.ThumbnailsAgent")
+			(subpath "/private/var/tmp/com.apple.quicklook.ThumbnailsAgent")
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read-write")
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.quicklook.ThumbnailsAgent")
+			(subpath "${PROCESS_TEMP_DIR}/com.apple.quicklook.ThumbnailsAgent")
+			(subpath "/private/var/tmp/com.apple.quicklook.ThumbnailsAgent")
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.mediaserverd.read-write")
+		(subpath "${HOME}/Library/Caches/com.apple.quicklook.ThumbnailsAgent")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.aned.read-only")
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.quicklook.ThumbnailsAgent")
+			(subpath "${PROCESS_TEMP_DIR}/com.apple.quicklook.ThumbnailsAgent")
+			(subpath "/private/var/tmp/com.apple.quicklook.ThumbnailsAgent")
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read")
+		(extension "com.apple.app-sandbox.read-write")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.mediaserverd.read")
+		(require-any
+			(extension "com.apple.app-sandbox.read-write")
+			(require-all
+				(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+				(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+			)
+			(require-all
+				(extension "com.apple.librarian.ubiquity-container")
+				(require-any
+					(extension "com.apple.app-sandbox.read-write")
+					(require-all
+						(subpath "/private/var")
+						(require-any
+							(extension "com.apple.app-sandbox.read-write")
+							(require-all
+								(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Shared/AppGroup/[^/]+/File Provider Storage(/|$)")
+								(require-any
+									(extension "com.apple.app-sandbox.read-write")
+									(subpath "${FRONT_USER_HOME}")
+								)
+							)
+						)
+					)
+					(subpath "${HOME}/Library/Mobile Documents")
+					(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+					(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/File Provider Storage")
+				)
+			)
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.mediaserverd.read-write")
+		(extension "com.apple.app-sandbox.read-write")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.mediaserverd.read")
+		(require-any
+			(extension "com.apple.app-sandbox.read-write")
+			(require-all
+				(extension-class "com.apple.mediaserverd.read")
+				(extension "com.apple.sandbox.container")
+			)
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension "com.apple.quicklook.readonly")
+		(extension-class "com.apple.mediaserverd.read")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.quicklook.readonly")
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.quicklook.readonly")
+		(extension "com.apple.sandbox.container")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.sharing.airdrop.readonly")
+		(require-any
+			(require-all
+				(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+				(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+			)
+			(require-all
+				(extension "com.apple.librarian.ubiquity-container")
+				(require-any
+					(require-all
+						(subpath "/private/var")
+						(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Shared/AppGroup/[^/]+/File Provider Storage(/|$)")
+						(subpath "${FRONT_USER_HOME}")
+					)
+					(subpath "${HOME}/Library/Mobile Documents")
+					(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+					(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/File Provider Storage")
+				)
+			)
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.sharing.airdrop.readonly")
+		(extension "com.apple.app-sandbox.read-write")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.mediaserverd.read")
+		(require-any
+			(extension "com.apple.sandbox.container")
+			(require-all
+				(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+				(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+			)
+			(require-all
+				(extension "com.apple.librarian.ubiquity-container")
+				(require-any
+					(extension "com.apple.sandbox.container")
+					(require-all
+						(subpath "/private/var")
+						(require-any
+							(extension "com.apple.sandbox.container")
+							(require-all
+								(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Shared/AppGroup/[^/]+/File Provider Storage(/|$)")
+								(require-any
+									(extension "com.apple.sandbox.container")
+									(subpath "${FRONT_USER_HOME}")
+								)
+							)
+						)
+					)
+					(subpath "${HOME}/Library/Mobile Documents")
+					(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+					(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/File Provider Storage")
+				)
+			)
+			(require-all
+				(extension-class "com.apple.mediaserverd.read")
+				(require-any
+					(extension "com.apple.security.exception.files.absolute-path.read-only")
+					(extension "com.apple.security.exception.files.absolute-path.read-write")
+					(extension "com.apple.security.exception.files.home-relative-path.read-only")
+					(extension "com.apple.security.exception.files.home-relative-path.read-write")
+				)
+			)
+			(require-any
+				(subpath "${HOME}/Library/Caches/com.apple.quicklook.ThumbnailsAgent")
+				(subpath "${PROCESS_TEMP_DIR}/com.apple.quicklook.ThumbnailsAgent")
+				(subpath "/private/var/tmp/com.apple.quicklook.ThumbnailsAgent")
+			)
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.mediaserverd.read-write")
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.quicklook.ThumbnailsAgent")
+			(subpath "${PROCESS_TEMP_DIR}/com.apple.quicklook.ThumbnailsAgent")
+			(subpath "/private/var/tmp/com.apple.quicklook.ThumbnailsAgent")
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.mediaserverd.read")
+		(subpath "${HOME}/Library/Caches/com.apple.quicklook.ThumbnailsAgent")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension "com.apple.revisiond.revision")
+		(require-any
+			(extension-class "com.apple.quicklook.readonly")
+			(extension-class "com.apple.revisiond.revision")
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read-write")
+		(extension "com.apple.app-sandbox.read-write")
+	)
+)
+(deny file-issue-extension
+	(require-all
+		(require-not (extension "com.apple.app-sandbox.read"))
+		(require-not (extension "com.apple.app-sandbox.read-write"))
+		(require-not (extension "com.apple.security.exception.files.absolute-path.read-only"))
+		(require-not (extension "com.apple.security.exception.files.absolute-path.read-write"))
+		(require-any
+			(require-any
+				(literal "/System/Library/Caches/apticket.der")
+				(subpath "/System/Library/Caches/com.apple.factorydata")
+				(subpath "/System/Library/Caches/com.apple.kernelcaches")
+			)
+			(require-any
+				(literal "/usr/standalone/firmware/apticket.der")
+				(subpath "/private/var/hardware/FactoryData")
+			)
+		)
+	)
+)
+
+(allow file-link)
+
+(allow file-lock)
+
+(allow file-map-executable
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-map-executable
+	(require-all
+		(system-attribute carrier-build)
+		(require-any
+			(subpath "/AppleInternal")
+			(subpath "/usr/local/lib")
+		)
+	)
+)
+
+(allow file-read*
+	(require-all
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+	)
+)
+(allow file-read*
+	(require-all
+		(require-any
+			(subpath "${HOME}/Library/Application Support/Ubiquity/genstore")
+			(subpath "${HOME}/Library/Application Support/Ubiquity/genstore/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/Ubiquity/genstore")
+			(subpath "${HOME}/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/Ubiquity/genstore")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/Ubiquity/genstore")
+		)
+		(extension "com.apple.librarian.ubiquity-revision")
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/usr/local/lib")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/private/var")
+		(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Application Support/iCloudDrive/[^/]+/session/r(/|$)")
+		(require-any
+			(subpath "${FRONT_USER_HOME}")
+			(subpath "${HOME}")
+		)
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/iCloudDrive/[^/]+/session/r")
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read*
+	(require-all
+		(extension "com.apple.librarian.ubiquity-container")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Shared/AppGroup/[^/]+/File Provider Storage(/|$)")
+				(subpath "${FRONT_USER_HOME}")
+			)
+			(subpath "${HOME}/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/File Provider Storage")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(subpath "${FRONT_USER_HOME}")
+			(subpath "${HOME}")
+		)
+		(require-any
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Documents")
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Application Support/(Collaboration/)?Documents")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "${HOME}/Library/Application Support/CloudDocs/session/r")
+		(vnode-type REGULAR-FILE)
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read*
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.quicklook.ThumbnailsAgent")
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/CloudDocs/session/r")
+		(vnode-type REGULAR-FILE)
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/AppleInternal")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read*
+	(require-all
+		(extension "com.apple.fileprovider.read-write")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Data/[^/]+/[^/]+/Library/Application Support/Collaboration/com.apple.iWork/")
+				(subpath "${FRONT_USER_HOME}")
+			)
+			(require-any
+				(subpath "${ANY_USER_HOME}/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.fileproviderd")
+				(subpath "${ANY_USER_HOME}/tmp/com.apple.fileproviderd")
+				(subpath "${ANY_USER_HOME}/tmp/com.apple.fileproviderd/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.fileproviderd")
+				(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.fileproviderd")
+			)
+		)
+	)
+)
+(allow file-read*
+	(require-any
+		(extension "com.apple.app-sandbox.read")
+		(extension "com.apple.app-sandbox.read-write")
+		(extension "com.apple.quicklook.readonly")
+		(extension "com.apple.sandbox.container")
+		(literal "${HOME}/Library/Application Support/Quick Look")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db-journal")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db-shm")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db-wal")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Documents*")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/Collaboration/Documents*")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/Documents*")
+		(subpath "${HOME}/Library/Caches/com.apple.QuickLook.thumbnailcache")
+		(subpath "${HOME}/Library/Caches/com.apple.quicklook.ThumbnailsAgent")
+		(subpath "${HOME}/Library/CloudStorage")
+		(subpath "${HOME}/Library/Fonts")
+		(subpath "${HOME}/Library/Mobile Documents")
+		(subpath "${HOME}/Media/Books")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.quicklook.ThumbnailsAgent")
+		(subpath "/private/var/tmp/com.apple.quicklook.ThumbnailsAgent")
+	)
+)
+(deny file-read*
+	(require-any
+		(literal "/System/Library/Caches/apticket.der")
+		(literal "/usr/standalone/firmware/apticket.der")
+		(subpath "/System/Library/Caches/com.apple.factorydata")
+		(subpath "/System/Library/Caches/com.apple.kernelcaches")
+		(subpath "/private/var/hardware/FactoryData")
+	)
+)
+
+(allow file-read-data
+	(require-all
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+	)
+)
+(allow file-read-data
+	(require-all
+		(require-any
+			(subpath "${HOME}/Library/Application Support/Ubiquity/genstore")
+			(subpath "${HOME}/Library/Application Support/Ubiquity/genstore/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/Ubiquity/genstore")
+			(subpath "${HOME}/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/Ubiquity/genstore")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/Ubiquity/genstore")
+		)
+		(extension "com.apple.librarian.ubiquity-revision")
+	)
+)
+(allow file-read-data
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/CloudDocs/session/r")
+		(vnode-type REGULAR-FILE)
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read-data
+	(require-all
+		(subpath "/private/var")
+		(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Application Support/iCloudDrive/[^/]+/session/r(/|$)")
+		(require-any
+			(subpath "${FRONT_USER_HOME}")
+			(subpath "${HOME}")
+		)
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read-data
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(subpath "${FRONT_USER_HOME}")
+			(subpath "${HOME}")
+		)
+		(require-any
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Documents")
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Application Support/(Collaboration/)?Documents")
+		)
+	)
+)
+(allow file-read-data
+	(require-all
+		(extension "com.apple.librarian.ubiquity-container")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Shared/AppGroup/[^/]+/File Provider Storage(/|$)")
+				(subpath "${FRONT_USER_HOME}")
+			)
+			(subpath "${HOME}/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/File Provider Storage")
+		)
+	)
+)
+(allow file-read-data
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-read-data
+	(require-all
+		(extension "com.apple.fileprovider.read-write")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Data/[^/]+/[^/]+/Library/Application Support/Collaboration/com.apple.iWork/")
+				(subpath "${FRONT_USER_HOME}")
+			)
+			(require-any
+				(subpath "${ANY_USER_HOME}/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.fileproviderd")
+				(subpath "${ANY_USER_HOME}/tmp/com.apple.fileproviderd")
+				(subpath "${ANY_USER_HOME}/tmp/com.apple.fileproviderd/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.fileproviderd")
+				(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.fileproviderd")
+			)
+		)
+	)
+)
+(allow file-read-data
+	(require-all
+		(subpath "/usr/local/lib")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read-data
+	(require-all
+		(subpath "${HOME}/Library/Application Support/CloudDocs/session/r")
+		(vnode-type REGULAR-FILE)
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read-data
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.quicklook.ThumbnailsAgent")
+	)
+)
+(allow file-read-data
+	(require-all
+		(subpath "/AppleInternal")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read-data
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/iCloudDrive/[^/]+/session/r")
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read-data
+	(require-all
+		(vnode-type SYMLINK)
+		(require-any
+			(require-all
+				(require-any
+					(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/PerUID")
+					(subpath "/private/var/.DocumentRevisions-V100/PerUID")
+					(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/PerUID")
+				)
+				(extension "com.apple.revisiond.revision")
+			)
+			(require-all
+				(require-any
+					(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/staging")
+					(subpath "/private/var/.DocumentRevisions-V100/staging")
+					(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/staging")
+				)
+				(require-any
+					(extension "com.apple.revisiond.staging")
+					(require-all
+						(require-any
+							(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/PerUID")
+							(subpath "/private/var/.DocumentRevisions-V100/PerUID")
+							(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/PerUID")
+						)
+						(extension "com.apple.revisiond.revision")
+					)
+				)
+			)
+		)
+	)
+)
+(allow file-read-data
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(require-any
+			(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/staging")
+			(subpath "/private/var/.DocumentRevisions-V100/staging")
+			(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/staging")
+		)
+		(require-any
+			(extension "com.apple.revisiond.staging")
+			(require-all
+				(require-any
+					(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/PerUID")
+					(subpath "/private/var/.DocumentRevisions-V100/PerUID")
+					(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/PerUID")
+				)
+				(extension "com.apple.revisiond.revision")
+			)
+		)
+	)
+)
+(allow file-read-data
+	(require-any
+		(extension "com.apple.app-sandbox.read")
+		(extension "com.apple.app-sandbox.read-write")
+		(extension "com.apple.quicklook.readonly")
+		(extension "com.apple.sandbox.container")
+		(literal "${HOME}/Library/Application Support/Quick Look")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db-journal")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db-shm")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db-wal")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Documents*")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/Collaboration/Documents*")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/Documents*")
+		(subpath "${HOME}/Library/Caches/com.apple.QuickLook.thumbnailcache")
+		(subpath "${HOME}/Library/Caches/com.apple.quicklook.ThumbnailsAgent")
+		(subpath "${HOME}/Library/CloudStorage")
+		(subpath "${HOME}/Library/Fonts")
+		(subpath "${HOME}/Library/Mobile Documents")
+		(subpath "${HOME}/Media/Books")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.quicklook.ThumbnailsAgent")
+		(subpath "/private/var/tmp/com.apple.quicklook.ThumbnailsAgent")
+	)
+)
+(deny file-read-data
+	(require-any
+		(literal "/System/Library/Caches/apticket.der")
+		(literal "/usr/standalone/firmware/apticket.der")
+		(subpath "/System/Library/Caches/com.apple.factorydata")
+		(subpath "/System/Library/Caches/com.apple.kernelcaches")
+		(subpath "/private/var/hardware/FactoryData")
+	)
+)
+
+(allow file-read-metadata
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/iCloudDrive/[^/]+/session/r")
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "${HOME}/Library/Application Support/CloudDocs/session/r")
+		(vnode-type REGULAR-FILE)
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "/private/var")
+		(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Application Support/iCloudDrive/[^/]+/session/r(/|$)")
+		(require-any
+			(subpath "${FRONT_USER_HOME}")
+			(subpath "${HOME}")
+		)
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(extension "com.apple.fileprovider.read-write")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Data/[^/]+/[^/]+/Library/Application Support/Collaboration/com.apple.iWork/")
+				(subpath "${FRONT_USER_HOME}")
+			)
+			(require-any
+				(subpath "${ANY_USER_HOME}/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.fileproviderd")
+				(subpath "${ANY_USER_HOME}/tmp/com.apple.fileproviderd")
+				(subpath "${ANY_USER_HOME}/tmp/com.apple.fileproviderd/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.fileproviderd")
+				(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.fileproviderd")
+			)
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(require-any
+			(subpath "${HOME}/Library/Application Support/Ubiquity/genstore")
+			(subpath "${HOME}/Library/Application Support/Ubiquity/genstore/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/Ubiquity/genstore")
+			(subpath "${HOME}/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/Ubiquity/genstore")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/Ubiquity/genstore")
+		)
+		(extension "com.apple.librarian.ubiquity-revision")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "/usr/local/lib")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(vnode-type SYMLINK)
+		(require-any
+			(require-all
+				(require-any
+					(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/PerUID")
+					(subpath "/private/var/.DocumentRevisions-V100/PerUID")
+					(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/PerUID")
+				)
+				(extension "com.apple.revisiond.revision")
+			)
+			(require-all
+				(require-any
+					(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/staging")
+					(subpath "/private/var/.DocumentRevisions-V100/staging")
+					(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/staging")
+				)
+				(require-any
+					(extension "com.apple.revisiond.staging")
+					(require-all
+						(require-any
+							(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/PerUID")
+							(subpath "/private/var/.DocumentRevisions-V100/PerUID")
+							(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/PerUID")
+						)
+						(extension "com.apple.revisiond.revision")
+					)
+				)
+			)
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(extension "com.apple.librarian.ubiquity-container")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Shared/AppGroup/[^/]+/File Provider Storage(/|$)")
+				(subpath "${FRONT_USER_HOME}")
+			)
+			(subpath "${HOME}/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/File Provider Storage")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "/AppleInternal")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.quicklook.ThumbnailsAgent")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/CloudDocs/session/r")
+		(vnode-type REGULAR-FILE)
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(require-any
+			(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/staging")
+			(subpath "/private/var/.DocumentRevisions-V100/staging")
+			(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/staging")
+		)
+		(require-any
+			(extension "com.apple.revisiond.staging")
+			(require-all
+				(require-any
+					(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/PerUID")
+					(subpath "/private/var/.DocumentRevisions-V100/PerUID")
+					(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/PerUID")
+				)
+				(extension "com.apple.revisiond.revision")
+			)
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(subpath "${FRONT_USER_HOME}")
+			(subpath "${HOME}")
+		)
+		(require-any
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Documents")
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Application Support/(Collaboration/)?Documents")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-any
+		(extension "com.apple.app-sandbox.read")
+		(extension "com.apple.app-sandbox.read-write")
+		(extension "com.apple.quicklook.readonly")
+		(extension "com.apple.sandbox.container")
+		(literal "${HOME}")
+		(literal "${HOME}/Library")
+		(literal "${HOME}/Library/Application Support/Quick Look")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db-journal")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db-shm")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db-wal")
+		(literal "${HOME}/Library/Caches")
+		(literal "${HOME}/Library/Mobile Documents")
+		(literal "${HOME}/Library/Preferences")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Documents*")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/Collaboration/Documents*")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/Documents*")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+		(subpath "${HOME}/Library/Application Support/CloudDocs/session")
+		(subpath "${HOME}/Library/Caches/com.apple.QuickLook.thumbnailcache")
+		(subpath "${HOME}/Library/Caches/com.apple.quicklook.ThumbnailsAgent")
+		(subpath "${HOME}/Library/CloudStorage")
+		(subpath "${HOME}/Library/Fonts")
+		(subpath "${HOME}/Library/Mobile Documents")
+		(subpath "${HOME}/Media/Books")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.quicklook.ThumbnailsAgent")
+		(subpath "/private/var/tmp/com.apple.quicklook.ThumbnailsAgent")
+	)
+)
+(deny file-read-metadata
+	(require-any
+		(literal "/System/Library/Caches/apticket.der")
+		(literal "/usr/standalone/firmware/apticket.der")
+		(subpath "/System/Library/Caches/com.apple.factorydata")
+		(subpath "/System/Library/Caches/com.apple.kernelcaches")
+		(subpath "/private/var/hardware/FactoryData")
+	)
+)
+
+(allow file-read-xattr
+	(require-all
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(require-any
+			(subpath "${HOME}/Library/Application Support/Ubiquity/genstore")
+			(subpath "${HOME}/Library/Application Support/Ubiquity/genstore/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/Ubiquity/genstore")
+			(subpath "${HOME}/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/Ubiquity/genstore")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/Ubiquity/genstore")
+		)
+		(extension "com.apple.librarian.ubiquity-revision")
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/CloudDocs/session/r")
+		(vnode-type REGULAR-FILE)
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(subpath "/private/var")
+		(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Application Support/iCloudDrive/[^/]+/session/r(/|$)")
+		(require-any
+			(subpath "${FRONT_USER_HOME}")
+			(subpath "${HOME}")
+		)
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(subpath "${FRONT_USER_HOME}")
+			(subpath "${HOME}")
+		)
+		(require-any
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Documents")
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Application Support/(Collaboration/)?Documents")
+		)
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(extension "com.apple.librarian.ubiquity-container")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Shared/AppGroup/[^/]+/File Provider Storage(/|$)")
+				(subpath "${FRONT_USER_HOME}")
+			)
+			(subpath "${HOME}/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/File Provider Storage")
+		)
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(extension "com.apple.fileprovider.read-write")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Data/[^/]+/[^/]+/Library/Application Support/Collaboration/com.apple.iWork/")
+				(subpath "${FRONT_USER_HOME}")
+			)
+			(require-any
+				(subpath "${ANY_USER_HOME}/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.fileproviderd")
+				(subpath "${ANY_USER_HOME}/tmp/com.apple.fileproviderd")
+				(subpath "${ANY_USER_HOME}/tmp/com.apple.fileproviderd/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.fileproviderd")
+				(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.fileproviderd")
+			)
+		)
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(subpath "/usr/local/lib")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(subpath "${HOME}/Library/Application Support/CloudDocs/session/r")
+		(vnode-type REGULAR-FILE)
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.quicklook.ThumbnailsAgent")
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(subpath "/AppleInternal")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/iCloudDrive/[^/]+/session/r")
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(vnode-type SYMLINK)
+		(require-any
+			(require-all
+				(require-any
+					(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/PerUID")
+					(subpath "/private/var/.DocumentRevisions-V100/PerUID")
+					(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/PerUID")
+				)
+				(extension "com.apple.revisiond.revision")
+			)
+			(require-all
+				(require-any
+					(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/staging")
+					(subpath "/private/var/.DocumentRevisions-V100/staging")
+					(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/staging")
+				)
+				(require-any
+					(extension "com.apple.revisiond.staging")
+					(require-all
+						(require-any
+							(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/PerUID")
+							(subpath "/private/var/.DocumentRevisions-V100/PerUID")
+							(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/PerUID")
+						)
+						(extension "com.apple.revisiond.revision")
+					)
+				)
+			)
+		)
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(require-any
+			(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/staging")
+			(subpath "/private/var/.DocumentRevisions-V100/staging")
+			(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/staging")
+		)
+		(require-any
+			(extension "com.apple.revisiond.staging")
+			(require-all
+				(require-any
+					(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/PerUID")
+					(subpath "/private/var/.DocumentRevisions-V100/PerUID")
+					(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/PerUID")
+				)
+				(extension "com.apple.revisiond.revision")
+			)
+		)
+	)
+)
+(allow file-read-xattr
+	(require-any
+		(extension "com.apple.app-sandbox.read")
+		(extension "com.apple.app-sandbox.read-write")
+		(extension "com.apple.quicklook.readonly")
+		(extension "com.apple.sandbox.container")
+		(literal "${HOME}/Library/Application Support/Quick Look")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db-journal")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db-shm")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db-wal")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Documents*")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/Collaboration/Documents*")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/Documents*")
+		(subpath "${HOME}/Library/Caches/com.apple.QuickLook.thumbnailcache")
+		(subpath "${HOME}/Library/Caches/com.apple.quicklook.ThumbnailsAgent")
+		(subpath "${HOME}/Library/CloudStorage")
+		(subpath "${HOME}/Library/Fonts")
+		(subpath "${HOME}/Library/Mobile Documents")
+		(subpath "${HOME}/Media/Books")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.quicklook.ThumbnailsAgent")
+		(subpath "/private/var/tmp/com.apple.quicklook.ThumbnailsAgent")
+	)
+)
+(deny file-read-xattr
+	(require-any
+		(literal "/System/Library/Caches/apticket.der")
+		(literal "/usr/standalone/firmware/apticket.der")
+		(subpath "/System/Library/Caches/com.apple.factorydata")
+		(subpath "/System/Library/Caches/com.apple.kernelcaches")
+		(subpath "/private/var/hardware/FactoryData")
+	)
+)
+
+(allow file-test-existence)
+
+(allow file-ungraft)
+
+(allow file-write*
+	(require-all
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+	)
+)
+(allow file-write*
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE SYMLINK)
+		(require-any
+			(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/staging")
+			(subpath "/private/var/.DocumentRevisions-V100/staging")
+			(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/staging")
+		)
+		(extension "com.apple.revisiond.staging")
+	)
+)
+(allow file-write*
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.quicklook.ThumbnailsAgent")
+	)
+)
+(allow file-write*
+	(require-all
+		(extension "com.apple.fileprovider.read-write")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Data/[^/]+/[^/]+/Library/Application Support/Collaboration/com.apple.iWork/")
+				(subpath "${FRONT_USER_HOME}")
+			)
+			(require-any
+				(subpath "${ANY_USER_HOME}/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.fileproviderd")
+				(subpath "${ANY_USER_HOME}/tmp/com.apple.fileproviderd")
+				(subpath "${ANY_USER_HOME}/tmp/com.apple.fileproviderd/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.fileproviderd")
+				(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.fileproviderd")
+			)
+		)
+	)
+)
+(allow file-write*
+	(require-all
+		(extension "com.apple.librarian.ubiquity-container")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Shared/AppGroup/[^/]+/File Provider Storage(/|$)")
+				(subpath "${FRONT_USER_HOME}")
+			)
+			(subpath "${HOME}/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/File Provider Storage")
+		)
+	)
+)
+(allow file-write*
+	(require-any
+		(extension "com.apple.app-sandbox.read-write")
+		(extension "com.apple.sandbox.container")
+		(literal "${HOME}/Library/Application Support/Quick Look")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db-journal")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db-shm")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db-wal")
+		(subpath "${HOME}/Library/Caches/com.apple.QuickLook.thumbnailcache")
+		(subpath "${HOME}/Library/Caches/com.apple.quicklook.ThumbnailsAgent")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.quicklook.ThumbnailsAgent")
+		(subpath "/private/var/tmp/com.apple.quicklook.ThumbnailsAgent")
+	)
+)
+
+(allow file-write-create
+	(require-all
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+	)
+)
+(allow file-write-create
+	(require-all
+		(extension "com.apple.fileprovider.read-write")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Data/[^/]+/[^/]+/Library/Application Support/Collaboration/com.apple.iWork/")
+				(subpath "${FRONT_USER_HOME}")
+			)
+			(require-any
+				(subpath "${ANY_USER_HOME}/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.fileproviderd")
+				(subpath "${ANY_USER_HOME}/tmp/com.apple.fileproviderd")
+				(subpath "${ANY_USER_HOME}/tmp/com.apple.fileproviderd/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.fileproviderd")
+				(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.fileproviderd")
+			)
+		)
+	)
+)
+(allow file-write-create
+	(require-all
+		(extension "com.apple.librarian.ubiquity-container")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Shared/AppGroup/[^/]+/File Provider Storage(/|$)")
+				(subpath "${FRONT_USER_HOME}")
+			)
+			(subpath "${HOME}/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/File Provider Storage")
+		)
+	)
+)
+(allow file-write-create
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE SYMLINK)
+		(require-any
+			(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/staging")
+			(subpath "/private/var/.DocumentRevisions-V100/staging")
+			(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/staging")
+		)
+		(extension "com.apple.revisiond.staging")
+	)
+)
+(allow file-write-create
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.quicklook.ThumbnailsAgent")
+	)
+)
+(allow file-write-create
+	(require-all
+		(vnode-type DIRECTORY)
+		(require-any
+			(literal "${HOME}/Library/Caches")
+			(literal "${HOME}/Library/Mobile Documents")
+			(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.quicklook.ThumbnailsAgent")
+		)
+	)
+)
+(allow file-write-create
+	(require-any
+		(extension "com.apple.app-sandbox.read-write")
+		(extension "com.apple.sandbox.container")
+		(literal "${HOME}/Library/Application Support/Quick Look")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db-journal")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db-shm")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db-wal")
+		(subpath "${HOME}/Library/Caches/com.apple.QuickLook.thumbnailcache")
+		(subpath "${HOME}/Library/Caches/com.apple.quicklook.ThumbnailsAgent")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.quicklook.ThumbnailsAgent")
+		(subpath "/private/var/tmp/com.apple.quicklook.ThumbnailsAgent")
+	)
+)
+
+(deny file-write-setugid)
+
+(allow file-write-unlink
+	(require-all
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE SYMLINK)
+		(require-any
+			(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/staging")
+			(subpath "/private/var/.DocumentRevisions-V100/staging")
+			(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/staging")
+		)
+		(extension "com.apple.revisiond.staging")
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.quicklook.ThumbnailsAgent")
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(extension "com.apple.fileprovider.read-write")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Data/[^/]+/[^/]+/Library/Application Support/Collaboration/com.apple.iWork/")
+				(subpath "${FRONT_USER_HOME}")
+			)
+			(require-any
+				(subpath "${ANY_USER_HOME}/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.fileproviderd")
+				(subpath "${ANY_USER_HOME}/tmp/com.apple.fileproviderd")
+				(subpath "${ANY_USER_HOME}/tmp/com.apple.fileproviderd/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.fileproviderd")
+				(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.fileproviderd")
+			)
+		)
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(extension "com.apple.librarian.ubiquity-container")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Shared/AppGroup/[^/]+/File Provider Storage(/|$)")
+				(subpath "${FRONT_USER_HOME}")
+			)
+			(subpath "${HOME}/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/File Provider Storage")
+		)
+	)
+)
+(allow file-write-unlink
+	(require-any
+		(extension "com.apple.app-sandbox.read-write")
+		(extension "com.apple.sandbox.container")
+		(literal "${HOME}/Library/Application Support/Quick Look")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db-journal")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db-shm")
+		(literal "${HOME}/Library/Application Support/Quick Look/cloudthumbnails.db-wal")
+		(subpath "${HOME}/Library/Caches/com.apple.QuickLook.thumbnailcache")
+		(subpath "${HOME}/Library/Caches/com.apple.quicklook.ThumbnailsAgent")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.quicklook.ThumbnailsAgent")
+		(subpath "/private/var/tmp/com.apple.quicklook.ThumbnailsAgent")
+	)
+)
+
+(allow fs-quota*)
+
+(allow fs-snapshot-mount)
+
+(allow iokit-get-properties)
+
+(allow iokit-open-user-client
+	(require-all
+		(system-attribute virtual-device)
+		(iokit-registry-entry-class "IOSurfaceAcceleratorParavirtClient")
+	)
+)
+(allow iokit-open-user-client
+	(require-any
+		(extension "com.apple.security.exception.iokit-user-client-class")
+		(iokit-registry-entry-class "AGXCommandQueue")
+		(iokit-registry-entry-class "AGXDevice")
+		(iokit-registry-entry-class "AGXDeviceUserClient")
+		(iokit-registry-entry-class "AGXSharedUserClient")
+		(iokit-registry-entry-class "AppleJPEGDriverUserClient")
+		(iokit-registry-entry-class "IOMobileFramebufferUserClient")
+		(iokit-registry-entry-class "IOSurfaceAcceleratorClient")
+		(iokit-registry-entry-class "IOSurfaceRootUserClient")
+		(iokit-registry-entry-class "IOSurfaceSendRight")
+	)
+)
+
+(allow iokit-open-service
+	(require-any
+		(%entitlement-is-present "com.apple.security.exception.iokit-user-client-class")
+		(iokit-registry-entry-class "AGXAcceleratorG*")
+		(iokit-registry-entry-class "AppleCLCD*")
+		(iokit-registry-entry-class "AppleJPEGDriver")
+		(iokit-registry-entry-class "AppleParavirtDisplay*")
+		(iokit-registry-entry-class "AppleParavirtGPU*")
+		(iokit-registry-entry-class "IOSurfaceRoot")
+	)
+)
+
+(allow ipc-posix-shm-read-data
+	(require-all
+		(ipc-posix-name "apple.shm.notification_center")
+		(require-not (%entitlement-is-bool-true "com.apple.security.on-demand-install-capable"))
+	)
+)
+
+(deny job-creation)
+
+(deny lsopen
+	(profile-flag "deny-lsopen")
+)
+
+(allow mach-bootstrap)
+
+(allow mach-cross-domain-lookup)
+
+(allow mach-derive-port)
+
+(allow mach-lookup
+	(require-all
+		(global-name "com.apple.system.notification_center")
+		(%entitlement-is-bool-true "com.apple.security.on-demand-install-capable")
+	)
+)
+(allow mach-lookup
+	(require-any
+		(extension "com.apple.security.exception.mach-lookup.global-name")
+		(extension "com.apple.security.exception.mach-lookup.local-name")
+		(global-name "com.apple.CARenderServer")
+		(global-name "com.apple.FileCoordination")
+		(global-name "com.apple.FileProvider")
+		(global-name "com.apple.accountsd.accountmanager")
+		(global-name "com.apple.airplay.apsynccontroller.xpc")
+		(global-name "com.apple.airplay.endpoint.xpc")
+		(global-name "com.apple.audio.AudioSession")
+		(global-name "com.apple.audioanalyticsd")
+		(global-name "com.apple.backboard.hid-services.xpc")
+		(global-name "com.apple.backboard.hid.services")
+		(global-name "com.apple.bird")
+		(global-name "com.apple.bird.token")
+		(global-name "com.apple.coremedia.admin")
+		(global-name "com.apple.coremedia.bytestream.xpc")
+		(global-name "com.apple.coremedia.capturesession")
+		(global-name "com.apple.coremedia.capturesource")
+		(global-name "com.apple.coremedia.compressionsession")
+		(global-name "com.apple.coremedia.decompressionsession")
+		(global-name "com.apple.coremedia.endpoint.xpc")
+		(global-name "com.apple.coremedia.endpointremotecontrolsession.xpc")
+		(global-name "com.apple.coremedia.externalstoragedevicemanager.xpc")
+		(global-name "com.apple.coremedia.figcontentkeyboss.xpc")
+		(global-name "com.apple.coremedia.mediaparserd.formatreader.xpc")
+		(global-name "com.apple.coremedia.mediaparserd.jsonparser.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.asset.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.assetcacheinspector.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.assetimagegenerator.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.audiodeviceclock.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.audioprocessingtap.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.bytestream.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.cpeprotector.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.customurlloader.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.figcontentkeyboss.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.figcontentkeysession.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.figcpecryptor.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.figmetriceventtimeline.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.formatreader.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.player.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.remaker.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.samplebufferaudiorenderer.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.samplebufferrendersynchronizer.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.samplegenerator.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.sandboxserver.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.videocompositor.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.videotarget.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.visualcontext.xpc")
+		(global-name "com.apple.coremedia.remotequeue")
+		(global-name "com.apple.coremedia.routediscoverer.xpc")
+		(global-name "com.apple.coremedia.routingcontext.xpc")
+		(global-name "com.apple.coremedia.routingsessionmanager.xpc")
+		(global-name "com.apple.coremedia.sandboxserver")
+		(global-name "com.apple.coremedia.sandboxserver.xpc")
+		(global-name "com.apple.coremedia.sts")
+		(global-name "com.apple.coremedia.systemcontroller.xpc")
+		(global-name "com.apple.coremedia.videocodecd.compressionsession")
+		(global-name "com.apple.coremedia.videocodecd.compressionsession.xpc")
+		(global-name "com.apple.coremedia.videocodecd.decompressionsession")
+		(global-name "com.apple.coremedia.videocodecd.decompressionsession.xpc")
+		(global-name "com.apple.coremedia.volumecontroller.xpc")
+		(global-name "com.apple.fontservicesd")
+		(global-name "com.apple.frontboard.systemappservices")
+		(global-name "com.apple.iconservices")
+		(global-name "com.apple.itunescloudd.xpc")
+		(global-name "com.apple.itunesstored.xpc")
+		(global-name "com.apple.librariand")
+		(global-name "com.apple.lsd.advertisingidentifiers")
+		(global-name "com.apple.lsd.openurl")
+		(global-name "com.apple.mediaexperience.endpoint.xpc")
+		(global-name "com.apple.mediaexperience.systemmediacastingcontroller.xpc")
+		(global-name "com.apple.mediaserverd")
+		(global-name "com.apple.mobile.keybagd.UserManager.xpc")
+		(global-name "com.apple.mobile.keybagd.xpc")
+		(global-name "com.apple.mobile.usermanagerd.xpc")
+		(global-name "com.apple.pegasus")
+		(global-name "com.apple.privacyaccountingd")
+		(global-name "com.apple.quicklook.ThumbnailsAgent")
+		(global-name "com.apple.revisiond")
+		(global-name "com.apple.springboard.backgroundappservices")
+		(global-name "com.apple.tccd")
+		(global-name "com.apple.timesync.expositor")
+		(global-name "com.apple.timesync.manager")
+		(global-name "com.apple.timesync.ptp.manager")
+		(xpc-service-name "com.apple.CoreGraphics.CGPDFService")
+		(xpc-service-name "com.apple.ImageIOXPCService")
+		(xpc-service-name "com.apple.coremedia.compressionsession.xpc")
+		(xpc-service-name "com.apple.coremedia.decompressionsession.xpc")
+	)
+)
+(deny mach-lookup
+	(require-any
+		(xpc-service-name "com.apple.CoreGraphics.CGPDFService")
+		(xpc-service-name "com.apple.WebKit.*")
+	)
+)
+
+(allow mach-register
+	(require-any
+		(extension "com.apple.security.exception.mach-register.global-name")
+		(extension "com.apple.security.exception.mach-register.local-name")
+	)
+)
+
+(allow mach-task-exception-port-set)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(allow mach-task-special-port*)
+
+(allow necp-client-open)
+
+(deny network*
+	(require-any
+		(literal "${FRONT_USER_HOME}/tmp/ubiquity.socket")
+		(literal "/private/var/tmp/ubiquity.socket")
+	)
+)
+
+(allow network-inbound
+	(require-all
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+	)
+)
+(allow network-inbound
+	(require-all
+		(extension "com.apple.app-sandbox.read-write")
+		(require-any
+			(subpath "${HOME}/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+		)
+	)
+)
+(allow network-inbound
+	(require-all
+		(extension "com.apple.librarian.ubiquity-container")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Shared/AppGroup/[^/]+/File Provider Storage(/|$)")
+				(subpath "${FRONT_USER_HOME}")
+			)
+			(subpath "${HOME}/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/File Provider Storage")
+		)
+	)
+)
+(deny network-inbound
+	(require-any
+		(literal "${FRONT_USER_HOME}/tmp/ubiquity.socket")
+		(literal "/private/var/tmp/ubiquity.socket")
+	)
+)
+
+(allow network-bind
+	(require-all
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+	)
+)
+(allow network-bind
+	(require-all
+		(extension "com.apple.app-sandbox.read-write")
+		(require-any
+			(subpath "${HOME}/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+		)
+	)
+)
+(allow network-bind
+	(require-all
+		(extension "com.apple.librarian.ubiquity-container")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Shared/AppGroup/[^/]+/File Provider Storage(/|$)")
+				(subpath "${FRONT_USER_HOME}")
+			)
+			(subpath "${HOME}/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/File Provider Storage")
+		)
+	)
+)
+(deny network-bind
+	(require-any
+		(literal "${FRONT_USER_HOME}/tmp/ubiquity.socket")
+		(literal "/private/var/tmp/ubiquity.socket")
+	)
+)
+
+(allow network-outbound
+	(control-name "com.apple.flow-divert")
+)
+(allow network-outbound
+	(require-all
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+	)
+)
+(allow network-outbound
+	(require-all
+		(extension "com.apple.app-sandbox.read-write")
+		(require-any
+			(subpath "${HOME}/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+		)
+	)
+)
+(allow network-outbound
+	(require-all
+		(extension "com.apple.librarian.ubiquity-container")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Shared/AppGroup/[^/]+/File Provider Storage(/|$)")
+				(subpath "${FRONT_USER_HOME}")
+			)
+			(subpath "${HOME}/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/File Provider Storage")
+		)
+	)
+)
+(deny network-outbound
+	(require-any
+		(literal "${FRONT_USER_HOME}/tmp/ubiquity.socket")
+		(literal "/private/var/tmp/ubiquity.socket")
+	)
+)
+
+(allow nvram*)
+
+(allow process-codesigning)
+
+(allow process-info*)
+
+(allow process-iopolicy*)
+
+(allow sandbox-check)
+
+(allow signal
+	(target self)
+)
+
+(allow socket-option-get)
+
+(allow socket-option-set)
+
+(allow syscall-unix
+	(syscall-number
+		SYS_fsync
+		SYS_flock
+		SYS_ftruncate
+		SYS_csrctl
+		SYS_guarded_open_dprotected_np)
+)
+
+(allow system-fcntl
+	(fcntl-command
+		F_SETFD
+		F_PREALLOCATE
+		F_SINGLE_WRITER
+		F_OFD_SETLK
+		F_SETCONFINED
+		F_GETCONFINED)
+)
+
+(allow system-fsctl
+	(fsctl-command
+		(_IO "h" 31)
+		APFSIOC_DOC_ID_TO_FILE_ID
+		APFSIOC_SYNC_ROOT_SET_FLAG
+		HFSIOC_TRANSFER_DOCUMENT_ID)
+)
+
+(deny system-kas-info)
+
+(with-filter (mac-policy-name "Sandbox")
+	(allow system-mac-syscall
+		(mac-syscall-number 5)
+	)
+)
+
+(allow system-memorystatus-control)
+
+(allow system-privilege)
+
+(allow user-preference-read
+	(require-all
+		(preference-domain "com.apple.itunesstored")
+		(process-attribute is-apple-signed-executable)
+		(require-not (%entitlement-is-bool-true "com.apple.itunesstored.private"))
+	)
+)
+(allow user-preference-read
+	(require-any
+		(preference-domain "com.apple.UIKit")
+		(preference-domain "com.apple.avfoundation")
+		(preference-domain "com.apple.coreaudio")
+		(preference-domain "com.apple.coremedia")
+		(preference-domain "com.apple.corevideo")
+		(preference-domain "com.apple.iclouddrive.features")
+		(preference-domain "com.apple.iokit.IOMobileGraphicsFamily")
+		(preference-domain "com.apple.mobileipod")
+		(preference-domain "com.apple.quicklook.ThumbnailsAgent")
+	)
+)
+
+(allow managed-preference-read
+	(require-all
+		(preference-domain "com.apple.itunesstored")
+		(process-attribute is-apple-signed-executable)
+		(require-not (%entitlement-is-bool-true "com.apple.itunesstored.private"))
+	)
+)
+(allow managed-preference-read
+	(require-any
+		(preference-domain "com.apple.UIKit")
+		(preference-domain "com.apple.avfoundation")
+		(preference-domain "com.apple.coreaudio")
+		(preference-domain "com.apple.coremedia")
+		(preference-domain "com.apple.corevideo")
+		(preference-domain "com.apple.iclouddrive.features")
+		(preference-domain "com.apple.iokit.IOMobileGraphicsFamily")
+		(preference-domain "com.apple.mobileipod")
+		(preference-domain "com.apple.quicklook.ThumbnailsAgent")
+	)
+)
+
+(allow user-preference-write
+	(preference-domain "com.apple.quicklook.ThumbnailsAgent")
+)
+
+(allow exception-entitlement)
+
+(allow process-exec-update-label)

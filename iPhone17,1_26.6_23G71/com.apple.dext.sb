@@ -1,0 +1,593 @@
+(version 1)
+(disable-callouts)
+
+(deny default)
+
+(deny mach-lookup
+	(global-name "com.apple.webkit.camera")
+)
+
+(deny darwin-notification-post)
+
+(deny dynamic-code-generation)
+
+(deny file-clone)
+
+(allow file-ioctl
+	(literal "/dev/dtracehelper")
+)
+
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read")
+		(require-any
+			(subpath "/System/Cryptexes")
+			(subpath "/private/preboot/Cryptexes")
+		)
+	)
+)
+
+(deny file-link)
+
+(deny file-map-executable)
+(allow file-map-executable
+	(require-all
+		(system-attribute internal-build)
+		(subpath "/usr/appleinternal/lib/sanitizers")
+	)
+)
+(allow file-map-executable
+	(require-any
+		(extension "com.apple.sandbox.executable")
+		(subpath "/System/Cryptexes")
+		(subpath "/System/DriverKit/System/Library/Frameworks")
+		(subpath "/System/DriverKit/System/Library/PrivateFrameworks")
+		(subpath "/System/DriverKit/System/Library/dyld")
+		(subpath "/System/DriverKit/usr/lib")
+		(subpath "/private/preboot/Cryptexes")
+	)
+)
+
+(allow file-read*
+	(require-all
+		(literal "/private")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+(allow file-read*
+	(require-all
+		(require-any
+			(subpath "/private/var/cores")
+			(subpath "/private/var/dextcores")
+		)
+		(vnode-type REGULAR-FILE)
+	)
+)
+(allow file-read*
+	(require-all
+		(system-attribute internal-build)
+		(require-any
+			(require-all
+				(process-attribute is-platform-binary)
+				(require-any
+					(subpath "${PROCESS_TEMP_DIR}")
+					(subpath "/usr/appleinternal/lib/sanitizers")
+				)
+			)
+			(subpath "/usr/appleinternal/lib/sanitizers")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(literal "/System")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+(allow file-read*
+	(require-all
+		(literal "/private/preboot")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+(allow file-read*
+	(require-any
+		(extension "com.apple.sandbox.executable")
+		(literal "/System")
+		(literal "/System/Library")
+		(literal "/dev/console")
+		(literal "/dev/dtracehelper")
+		(literal "/dev/null")
+		(literal "/dev/random")
+		(literal "/dev/urandom")
+		(literal "/dev/zero")
+		(literal "/private/preboot/cryptex1/current/RestoreVersion.plist")
+		(literal "/private/preboot/cryptex1/current/SystemVersion.plist")
+		(literal "/private/var/db/DarwinDirectory/local/recordStore.data")
+		(literal "/usr/lib/dyld")
+		(subpath "/")
+		(subpath "/System/Cryptexes")
+		(subpath "/System/DriverKit")
+		(subpath "/System/Library/Frameworks")
+		(subpath "/private/preboot/Cryptexes")
+		(subpath "/private/var/db/timezone")
+	)
+)
+
+(allow file-read-metadata
+	(require-all
+		(literal "/private")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(require-any
+			(subpath "/private/var/cores")
+			(subpath "/private/var/dextcores")
+		)
+		(vnode-type REGULAR-FILE)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(system-attribute internal-build)
+		(require-any
+			(require-all
+				(process-attribute is-platform-binary)
+				(require-any
+					(subpath "${PROCESS_TEMP_DIR}")
+					(subpath "/usr/appleinternal/lib/sanitizers")
+				)
+			)
+			(subpath "/usr/appleinternal/lib/sanitizers")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(literal "/System")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(literal "/private/preboot")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+(allow file-read-metadata
+	(require-any
+		(extension "com.apple.sandbox.executable")
+		(literal "/System")
+		(literal "/System/Library")
+		(literal "/System/Library/Caches/com.apple.factorydata")
+		(literal "/System/Library/Pearl/ReferenceFrames")
+		(literal "/dev")
+		(literal "/dev/console")
+		(literal "/dev/dtracehelper")
+		(literal "/dev/null")
+		(literal "/dev/random")
+		(literal "/dev/urandom")
+		(literal "/dev/zero")
+		(literal "/etc")
+		(literal "/private/etc/localtime")
+		(literal "/private/preboot/cryptex1/current/RestoreVersion.plist")
+		(literal "/private/preboot/cryptex1/current/SystemVersion.plist")
+		(literal "/private/var")
+		(literal "/private/var/MobileSoftwareUpdate")
+		(literal "/private/var/db/DarwinDirectory/local/recordStore.data")
+		(literal "/private/var/dextcores")
+		(literal "/private/var/hardware")
+		(literal "/private/var/wireless/baseband_data")
+		(literal "/private/xarts")
+		(literal "/tmp")
+		(literal "/usr/lib/dyld")
+		(literal "/usr/standalone/firmware")
+		(literal "/var")
+		(subpath "/")
+		(subpath "/System/Cryptexes")
+		(subpath "/System/DriverKit")
+		(subpath "/System/Library/Frameworks")
+		(subpath "/private/preboot/Cryptexes")
+		(subpath "/private/var/db/timezone")
+	)
+)
+
+(deny file-test-existence)
+(allow file-test-existence
+	(require-all
+		(literal "/private")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+(allow file-test-existence
+	(require-all
+		(system-attribute internal-build)
+		(require-any
+			(require-all
+				(process-attribute is-platform-binary)
+				(require-any
+					(subpath "${PROCESS_TEMP_DIR}")
+					(subpath "/usr/appleinternal/lib/sanitizers")
+				)
+			)
+			(subpath "/usr/appleinternal/lib/sanitizers")
+		)
+	)
+)
+(allow file-test-existence
+	(require-all
+		(literal "/System")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+(allow file-test-existence
+	(require-all
+		(literal "/private/preboot")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+(allow file-test-existence
+	(require-any
+		(extension "com.apple.sandbox.executable")
+		(literal "/System")
+		(literal "/System/Library")
+		(literal "/System/Library/Caches/com.apple.factorydata")
+		(literal "/System/Library/Pearl/ReferenceFrames")
+		(literal "/dev")
+		(literal "/dev/console")
+		(literal "/dev/null")
+		(literal "/dev/random")
+		(literal "/dev/urandom")
+		(literal "/dev/zero")
+		(literal "/etc")
+		(literal "/private/etc/localtime")
+		(literal "/private/var")
+		(literal "/private/var/MobileSoftwareUpdate")
+		(literal "/private/var/hardware")
+		(literal "/private/var/wireless/baseband_data")
+		(literal "/private/xarts")
+		(literal "/tmp")
+		(literal "/usr/lib/dyld")
+		(literal "/usr/standalone/firmware")
+		(literal "/var")
+		(subpath "/")
+		(subpath "/System/Cryptexes")
+		(subpath "/System/DriverKit")
+		(subpath "/System/Library/Frameworks")
+		(subpath "/private/preboot/Cryptexes")
+		(subpath "/private/var/cores")
+		(subpath "/private/var/db/timezone")
+		(subpath "/private/var/dextcores")
+	)
+)
+
+(allow file-write*
+	(require-all
+		(system-attribute internal-build)
+		(process-attribute is-platform-binary)
+		(subpath "${PROCESS_TEMP_DIR}")
+	)
+)
+(allow file-write*
+	(require-all
+		(vnode-type REGULAR-FILE)
+		(require-any
+			(subpath "/private/var/cores")
+			(subpath "/private/var/dextcores")
+		)
+	)
+)
+(allow file-write*
+	(require-any
+		(literal "/dev/console")
+		(literal "/dev/null")
+		(literal "/dev/zero")
+	)
+)
+
+(allow file-write-create
+	(require-all
+		(system-attribute internal-build)
+		(process-attribute is-platform-binary)
+		(subpath "${PROCESS_TEMP_DIR}")
+	)
+)
+(allow file-write-create
+	(require-all
+		(vnode-type DIRECTORY)
+		(require-any
+			(literal "/private/var/cores")
+			(literal "/private/var/dextcores")
+		)
+	)
+)
+(allow file-write-create
+	(require-all
+		(vnode-type REGULAR-FILE)
+		(require-any
+			(subpath "/private/var/cores")
+			(subpath "/private/var/dextcores")
+		)
+	)
+)
+(allow file-write-create
+	(require-any
+		(literal "/dev/console")
+		(literal "/dev/null")
+		(literal "/dev/zero")
+	)
+)
+
+(allow file-write-data
+	(require-all
+		(system-attribute internal-build)
+		(process-attribute is-platform-binary)
+		(subpath "${PROCESS_TEMP_DIR}")
+	)
+)
+(allow file-write-data
+	(require-all
+		(vnode-type REGULAR-FILE)
+		(require-any
+			(subpath "/private/var/cores")
+			(subpath "/private/var/dextcores")
+		)
+	)
+)
+(allow file-write-data
+	(require-any
+		(literal "/dev/console")
+		(literal "/dev/dtracehelper")
+		(literal "/dev/null")
+		(literal "/dev/zero")
+	)
+)
+
+(deny fs-quota*)
+
+(deny fs-snapshot-mount)
+
+(deny iokit-get-properties)
+
+(allow iokit-open-user-client
+	(iokit-registry-entry-class "IOUserServer")
+)
+
+(deny iokit-open-service)
+(allow iokit-open-service
+	(require-all
+		(iokit-registry-entry-class "IOPlatformExpert")
+		(require-not (state-flag "driverkit-post-launch"))
+	)
+)
+(allow iokit-open-service
+	(require-all
+		(iokit-registry-entry-class "IOPlatformExpertDevice")
+		(require-not (state-flag "driverkit-post-launch"))
+	)
+)
+
+(deny mach-bootstrap)
+
+(deny mach-cross-domain-lookup)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(deny nvram*)
+
+(deny process-info*)
+(allow process-info*
+	(target self)
+)
+
+(allow signal
+	(target self)
+)
+
+(deny socket-ioctl)
+
+(deny socket-option-get)
+
+(deny socket-option-set)
+
+(deny syscall-unix)
+(allow syscall-unix
+	(syscall-number
+		SYS_exit
+		SYS_read
+		SYS_write
+		SYS_open
+		SYS_close
+		SYS_getfsstat
+		SYS_getpid
+		SYS_getuid
+		SYS_geteuid
+		SYS_access
+		SYS_crossarch_trap
+		SYS_getppid
+		SYS_dup
+		SYS_sigprocmask
+		SYS_ioctl
+		SYS_oslog_coproc_reg
+		SYS_oslog_coproc
+		SYS_munmap
+		SYS_mprotect
+		SYS_madvise
+		SYS_getgroups
+		SYS_getpgrp
+		SYS_fcntl
+		SYS_socket
+		SYS_connect
+		SYS_gettimeofday
+		SYS_pread
+		SYS_csops
+		SYS_csops_audittoken
+		SYS_kdebug_typefilter
+		SYS_kdebug_trace_string
+		SYS_kdebug_trace64
+		SYS_pathconf
+		SYS_getrlimit
+		SYS_mmap
+		SYS_lseek
+		SYS_sysctl
+		SYS_getattrlist
+		SYS_sysctlbyname
+		SYS_gettid
+		SYS_shared_region_check_np
+		SYS_psynch_rw_longrdlock
+		SYS_psynch_rw_yieldwrlock
+		SYS_psynch_rw_downgrade
+		SYS_psynch_rw_upgrade
+		SYS_psynch_mutexwait
+		SYS_psynch_mutexdrop
+		SYS_psynch_cvbroad
+		SYS_psynch_cvsignal
+		SYS_psynch_cvwait
+		SYS_psynch_rw_rdlock
+		SYS_psynch_rw_wrlock
+		SYS_psynch_rw_unlock
+		SYS_psynch_rw_unlock2
+		SYS_psynch_cvclrprepost
+		SYS_process_policy
+		SYS_issetugid
+		SYS___pthread_kill
+		SYS___pthread_sigmask
+		SYS___disable_threadsignal
+		SYS___semwait_signal
+		SYS_proc_info
+		SYS_stat64
+		SYS_fstat64
+		SYS_lstat64
+		SYS_statfs64
+		SYS_getfsstat64
+		SYS_getauid
+		SYS_getaudit_addr
+		SYS_bsdthread_create
+		SYS_bsdthread_terminate
+		SYS_bsdthread_register
+		SYS_workq_open
+		SYS_workq_kernreturn
+		SYS_thread_selfid
+		SYS_kevent_qos
+		SYS_kevent_id
+		SYS___mac_syscall
+		SYS_read_nocancel
+		SYS_write_nocancel
+		SYS_open_nocancel
+		SYS_close_nocancel
+		SYS_fcntl_nocancel
+		SYS_sigsuspend_nocancel
+		SYS___semwait_signal_nocancel
+		SYS_fsgetpath
+		SYS_memorystatus_control
+		SYS_openat
+		SYS_fstatat
+		SYS_fstatat64
+		SYS_bsdthread_ctl
+		SYS_csrctl
+		SYS_mach_eventlink_signal
+		SYS_mach_eventlink_wait_until
+		SYS_mach_eventlink_signal_wait_until
+		SYS_work_interval_ctl
+		SYS_getentropy
+		SYS_ulock_wait
+		SYS_ulock_wake
+		SYS_abort_with_payload
+		SYS_kqueue_workloop_ctl
+		SYS_log_data
+		SYS_shared_region_map_and_slide_2_np
+		SYS_ulock_wait2
+		SYS_map_with_linking_np)
+)
+(allow syscall-unix
+	(require-all
+		(system-attribute internal-build)
+		(require-not (syscall-number SYS_shm_open))
+		(require-not (syscall-number SYS_fstatfs64))
+		(require-not (syscall-number SYS_getegid))
+		(require-not (syscall-number SYS_objc_bp_assist_cfg_np))
+		(require-not (syscall-number SYS_getdirentries64))
+		(require-any
+			(syscall-number SYS_setrlimit)
+			(syscall-number SYS_sigaction)
+			(syscall-number SYS_sigaltstack)
+		)
+	)
+)
+
+(deny syscall-mach)
+(allow syscall-mach
+	(machtrap-number
+		MSC__kernelrpc_mach_vm_allocate_trap
+		MSC__kernelrpc_mach_vm_purgable_control_trap
+		MSC__kernelrpc_mach_vm_deallocate_trap
+		MSC__kernelrpc_mach_vm_protect_trap
+		MSC__kernelrpc_mach_vm_map_trap
+		MSC__kernelrpc_mach_port_allocate_trap
+		MSC__kernelrpc_mach_port_deallocate_trap
+		MSC__kernelrpc_mach_port_mod_refs_trap
+		MSC__kernelrpc_mach_port_move_member_trap
+		MSC__kernelrpc_mach_port_insert_right_trap
+		MSC__kernelrpc_mach_port_insert_member_trap
+		MSC__kernelrpc_mach_port_extract_member_trap
+		MSC__kernelrpc_mach_port_construct_trap
+		MSC__kernelrpc_mach_port_destruct_trap
+		MSC_mach_reply_port
+		MSC_thread_self_trap
+		MSC_task_self_trap
+		MSC_host_self_trap
+		MSC__kernelrpc_mach_port_get_attributes_trap
+		MSC__kernelrpc_mach_port_guard_trap
+		MSC__kernelrpc_mach_port_unguard_trap
+		MSC_mach_msg2_trap
+		MSC_swtch_pri
+		MSC_syscall_thread_switch
+		MSC_mach_voucher_extract_attr_recipe_trap
+		MSC__kernelrpc_mach_port_type_trap
+		MSC__kernelrpc_mach_port_request_notification_trap
+		MSC_mach_timebase_info_trap
+		MSC_iokit_user_client_trap)
+)
+
+(allow sysctl-read)
+
+(deny system-fcntl)
+(allow system-fcntl
+	(fcntl-command F_GETPATH F_ADDFILESIGS_RETURN F_CHECK_LV)
+)
+
+(deny system-mac-syscall)
+(with-filter (mac-policy-name "AMFI")
+	(allow system-mac-syscall
+		(require-all
+			(mac-syscall-number 90)
+			(require-not (state-flag "driverkit-post-launch"))
+		)
+	)
+)
+(with-filter (mac-policy-name "Sandbox")
+	(allow system-mac-syscall
+		(require-all
+			(require-not (mac-syscall-number 4))
+			(require-any
+				(mac-syscall-number 2)
+				(require-all
+					(mac-syscall-number 67)
+					(require-not (state-flag "driverkit-post-launch"))
+				)
+			)
+		)
+	)
+)

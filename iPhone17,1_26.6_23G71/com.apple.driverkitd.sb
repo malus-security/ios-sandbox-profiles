@@ -1,0 +1,535 @@
+(version 1)
+(%extends-builtin "baseline")
+(enable-profile-flag "common-rules")
+(enable-profile-flag "common-syscall-rules")
+(enable-profile-flag "common-apple-internal-rules")
+(enable-profile-flag "common-apple-signed-executable-rules")
+(enable-profile-flag "common-mach-lookups")
+(enable-profile-flag "common-sysctl-rules")
+(enable-profile-flag "common-pluginkit-support")
+(enable-profile-flag "generic-sandbox-extension-support")
+(enable-profile-flag "common-debugging-rules")
+(enable-profile-flag "common-device-access")
+(enable-profile-flag "common-preferences-rules")
+(enable-profile-flag "common-mobilegestalt-rules")
+(enable-profile-flag "common-containermanagerd-rules")
+(enable-profile-flag "common-system-logging-rules")
+(enable-profile-flag "common-managed-configuration-read-rules")
+(enable-profile-flag "common-exception-entitlement-rules")
+
+;; (default) inherited from parent profile "baseline"
+
+(allow consume-extension)
+
+(allow file-graft)
+
+(deny file-issue-extension
+	(require-all
+		(require-not (extension "com.apple.app-sandbox.read"))
+		(require-not (extension "com.apple.app-sandbox.read-write"))
+		(require-not (extension "com.apple.security.exception.files.absolute-path.read-only"))
+		(require-not (extension "com.apple.security.exception.files.absolute-path.read-write"))
+		(require-any
+			(require-any
+				(literal "/System/Library/Caches/apticket.der")
+				(subpath "/System/Library/Caches/com.apple.factorydata")
+				(subpath "/System/Library/Caches/com.apple.kernelcaches")
+			)
+			(require-any
+				(literal "/usr/standalone/firmware/apticket.der")
+				(subpath "/private/var/hardware/FactoryData")
+			)
+		)
+	)
+)
+
+(allow file-lock)
+
+(allow file-map-executable
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-map-executable
+	(require-all
+		(system-attribute carrier-build)
+		(require-any
+			(subpath "/AppleInternal")
+			(subpath "/usr/local/lib")
+		)
+	)
+)
+
+(allow file-read*
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/AppleInternal")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/AppleInternal/System/Library/DriverExtensions")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/usr/local/lib")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read*
+	(require-any
+		(literal "/dev/console")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.driverkitd")
+		(subpath "/Applications")
+		(subpath "/System/Library/DriverExtensions")
+		(subpath "/private/var/containers/Bundle/Application")
+		(subpath "/private/var/db/driverkitd")
+		(subpath "/private/var/dextcores")
+	)
+)
+(deny file-read*
+	(require-any
+		(literal "/System/Library/Caches/apticket.der")
+		(literal "/usr/standalone/firmware/apticket.der")
+		(subpath "/System/Library/Caches/com.apple.factorydata")
+		(subpath "/System/Library/Caches/com.apple.kernelcaches")
+		(subpath "/private/var/hardware/FactoryData")
+	)
+)
+
+(allow file-test-existence)
+
+(allow file-ungraft)
+
+(allow file-write*
+	(require-any
+		(literal "/dev/console")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.driverkitd")
+		(subpath "/private/var/db/driverkitd")
+		(subpath "/private/var/dextcores")
+	)
+)
+
+(deny file-write-setugid)
+
+(allow file-write-unlink
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+	)
+)
+(allow file-write-unlink
+	(require-any
+		(literal "/dev/console")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.driverkitd")
+		(subpath "/private/var/db/driverkitd")
+		(subpath "/private/var/dextcores")
+	)
+)
+
+(allow fs-quota*)
+
+(allow iokit-get-properties
+	(require-all
+		(iokit-property "supports-third-party-drivers")
+		(iokit-registry-entry-class "IOPlatformDevice")
+	)
+)
+(allow iokit-get-properties
+	(require-any
+		(iokit-property "OSKernelCPUSubtype")
+		(iokit-property "OSKernelCPUType")
+	)
+)
+
+(allow iokit-open-user-client
+	(extension "com.apple.security.exception.iokit-user-client-class")
+)
+
+(allow iokit-open-service
+	(%entitlement-is-present "com.apple.security.exception.iokit-user-client-class")
+)
+
+(allow ipc-posix-shm-read-data
+	(require-all
+		(ipc-posix-name "apple.shm.notification_center")
+		(require-not (%entitlement-is-bool-true "com.apple.security.on-demand-install-capable"))
+	)
+)
+
+(allow job-creation)
+
+(deny lsopen
+	(profile-flag "deny-lsopen")
+)
+
+(allow mach-derive-port)
+
+(allow mach-lookup
+	(require-all
+		(global-name "com.apple.system.notification_center")
+		(%entitlement-is-bool-true "com.apple.security.on-demand-install-capable")
+	)
+)
+(allow mach-lookup
+	(require-any
+		(extension "com.apple.security.exception.mach-lookup.global-name")
+		(extension "com.apple.security.exception.mach-lookup.local-name")
+		(global-name "com.apple.lsd.advertisingidentifiers")
+		(global-name "com.apple.lsd.openurl")
+		(global-name "com.apple.tccd")
+		(xpc-service-name "*")
+	)
+)
+(deny mach-lookup
+	(require-any
+		(xpc-service-name "com.apple.CoreGraphics.CGPDFService")
+		(xpc-service-name "com.apple.WebKit.*")
+	)
+)
+
+(allow mach-priv-host-port)
+
+(allow mach-register
+	(require-any
+		(extension "com.apple.security.exception.mach-register.global-name")
+		(extension "com.apple.security.exception.mach-register.local-name")
+	)
+)
+
+(allow mach-task-exception-port-set)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(allow mach-task-special-port*)
+
+(allow necp-client-open)
+
+(allow process-codesigning)
+
+(allow process-info*
+	(target self)
+)
+
+(allow process-info-codesignature)
+
+(allow process-info-pidinfo)
+
+(allow process-iopolicy*)
+
+(allow sandbox-check)
+
+(allow signal
+	(target self)
+)
+
+(allow socket-option-get)
+
+(allow socket-option-set)
+
+(allow syscall-unix
+	(syscall-number
+		SYS_exit
+		SYS_read
+		SYS_write
+		SYS_open
+		SYS_close
+		SYS_unlink
+		SYS_chmod
+		SYS_chown
+		SYS_getfsstat
+		SYS_getpid
+		SYS_getuid
+		SYS_geteuid
+		SYS_access
+		SYS_chflags
+		SYS_fchflags
+		SYS_kill
+		SYS_crossarch_trap
+		SYS_dup
+		SYS_getegid
+		SYS_sigaction
+		SYS_getgid
+		SYS_sigprocmask
+		SYS_sigpending
+		SYS_sigaltstack
+		SYS_ioctl
+		SYS_readlink
+		SYS_umask
+		SYS_munmap
+		SYS_mprotect
+		SYS_madvise
+		SYS_fcntl
+		SYS_fsync
+		SYS_socket
+		SYS_connect
+		SYS_sigsuspend
+		SYS_gettimeofday
+		SYS_writev
+		SYS_fchown
+		SYS_fchmod
+		SYS_rename
+		SYS_sendto
+		SYS_mkdir
+		SYS_rmdir
+		SYS_utimes
+		SYS_futimes
+		SYS_pread
+		SYS_pwrite
+		SYS_statfs
+		SYS_fstatfs
+		SYS_quotactl
+		SYS_csops
+		SYS_csops_audittoken
+		SYS_kdebug_typefilter
+		SYS_kdebug_trace_string
+		SYS_kdebug_trace64
+		SYS_kdebug_trace
+		SYS_sigreturn
+		SYS_stat
+		SYS_fstat
+		SYS_lstat
+		SYS_pathconf
+		SYS_getrlimit
+		SYS_setrlimit
+		SYS_mmap
+		SYS_lseek
+		SYS_ftruncate
+		SYS_sysctl
+		SYS_open_dprotected_np
+		SYS_getattrlist
+		SYS_setattrlist
+		SYS_fgetattrlist
+		SYS_fsetattrlist
+		SYS_getxattr
+		SYS_fgetxattr
+		SYS_setxattr
+		SYS_fsetxattr
+		SYS_removexattr
+		SYS_fremovexattr
+		SYS_listxattr
+		SYS_flistxattr
+		SYS_ffsctl
+		SYS_shm_open
+		SYS_sysctlbyname
+		SYS_stat_extended
+		SYS_lstat_extended
+		SYS_fstat_extended
+		SYS_chmod_extended
+		SYS_fchmod_extended
+		SYS_access_extended
+		SYS_gettid
+		SYS_mkdir_extended
+		SYS_shared_region_check_np
+		SYS_psynch_rw_longrdlock
+		SYS_psynch_rw_yieldwrlock
+		SYS_psynch_rw_downgrade
+		SYS_psynch_rw_upgrade
+		SYS_psynch_mutexwait
+		SYS_psynch_mutexdrop
+		SYS_psynch_cvbroad
+		SYS_psynch_cvsignal
+		SYS_psynch_cvwait
+		SYS_psynch_rw_rdlock
+		SYS_psynch_rw_wrlock
+		SYS_psynch_rw_unlock
+		SYS_psynch_rw_unlock2
+		SYS_psynch_cvclrprepost
+		SYS_iopolicysys
+		SYS_issetugid
+		SYS___pthread_kill
+		SYS___pthread_sigmask
+		SYS___sigwait
+		SYS___disable_threadsignal
+		SYS___pthread_markcancel
+		SYS___pthread_canceled
+		SYS___semwait_signal
+		SYS_proc_info
+		SYS_stat64
+		SYS_fstat64
+		SYS_lstat64
+		SYS_stat64_extended
+		SYS_lstat64_extended
+		SYS_fstat64_extended
+		SYS_getdirentries64
+		SYS_statfs64
+		SYS_fstatfs64
+		SYS_getfsstat64
+		SYS___pthread_chdir
+		SYS___pthread_fchdir
+		SYS_bsdthread_create
+		SYS_bsdthread_terminate
+		SYS_kevent
+		SYS_lchown
+		SYS_bsdthread_register
+		SYS_workq_open
+		SYS_workq_kernreturn
+		SYS_kevent64
+		SYS_thread_selfid
+		SYS_kevent_qos
+		SYS_kevent_id
+		SYS___mac_syscall
+		SYS_read_nocancel
+		SYS_write_nocancel
+		SYS_open_nocancel
+		SYS_close_nocancel
+		SYS_fcntl_nocancel
+		SYS_sigsuspend_nocancel
+		SYS_writev_nocancel
+		SYS_pwrite_nocancel
+		SYS___sigwait_nocancel
+		SYS___semwait_signal_nocancel
+		SYS_fsgetpath
+		SYS_proc_rlimit_control
+		SYS_getattrlistbulk
+		SYS_openat
+		SYS_openat_nocancel
+		SYS_faccessat
+		SYS_fchmodat
+		SYS_fchownat
+		SYS_fstatat
+		SYS_fstatat64
+		SYS_unlinkat
+		SYS_mkdirat
+		SYS_bsdthread_ctl
+		SYS_renameatx_np
+		SYS_getentropy
+		SYS_ulock_wait
+		SYS_ulock_wake
+		SYS_terminate_with_payload
+		SYS_abort_with_payload
+		SYS_os_fault_with_payload
+		SYS_objc_bp_assist_cfg_np
+		SYS_pwritev
+		SYS_pwritev_nocancel
+		SYS_ulock_wait2
+		SYS_map_with_linking_np)
+)
+(deny syscall-unix)
+
+(allow syscall-mach
+	(machtrap-number
+		MSC__kernelrpc_mach_vm_allocate_trap
+		MSC__kernelrpc_mach_vm_deallocate_trap
+		MSC__kernelrpc_mach_vm_protect_trap
+		MSC__kernelrpc_mach_vm_map_trap
+		MSC__kernelrpc_mach_port_allocate_trap
+		MSC__kernelrpc_mach_port_deallocate_trap
+		MSC__kernelrpc_mach_port_mod_refs_trap
+		MSC__kernelrpc_mach_port_insert_right_trap
+		MSC__kernelrpc_mach_port_insert_member_trap
+		MSC__kernelrpc_mach_port_construct_trap
+		MSC__kernelrpc_mach_port_destruct_trap
+		MSC_mach_reply_port
+		MSC_task_self_trap
+		MSC_host_self_trap
+		MSC_semaphore_signal_trap
+		MSC_semaphore_wait_trap
+		MSC__kernelrpc_mach_port_guard_trap
+		MSC_mach_generate_activity_id
+		MSC_mach_msg2_trap
+		MSC_thread_get_special_reply_port
+		MSC_syscall_thread_switch
+		MSC_host_create_mach_voucher_trap
+		MSC_mach_voucher_extract_attr_recipe_trap
+		MSC__kernelrpc_mach_port_type_trap
+		MSC__kernelrpc_mach_port_request_notification_trap
+		MSC_mach_timebase_info_trap
+		MSC_mk_timer_create
+		MSC_mk_timer_destroy
+		MSC_iokit_user_client_trap)
+)
+(deny syscall-mach)
+
+(allow syscall-mig
+	(kernel-mig-routine
+		host_info
+		host_get_io_master
+		host_get_clock_service
+		host_get_special_port
+		kext_request
+		clock_get_time
+		mach_exception_raise
+		mach_exception_raise_state
+		mach_exception_raise_state_identity
+		io_registry_entry_get_property
+		io_registry_entry_from_path
+		io_registry_entry_get_property_bytes
+		io_registry_get_root_entry
+		io_server_version
+		io_registry_entry_get_property_bin_buf
+		mach_port_get_refs
+		mach_port_request_notification
+		mach_port_set_attributes
+		mach_port_get_context_from_user
+		mach_port_is_connection_for_service
+		mach_ports_lookup
+		task_info_from_user
+		task_get_special_port_from_user
+		task_set_special_port
+		semaphore_create
+		semaphore_destroy
+		task_set_exc_guard_behavior
+		thread_info
+		thread_policy
+		thread_policy_set
+		vm_copy
+		mach_make_memory_entry_64
+		vm_reallocate
+		mach_vm_copy
+		mach_vm_map_external
+		mach_vm_region_recurse
+		_mach_make_memory_entry
+		mach_vm_range_create
+		mach_vm_reallocate
+		mach_memory_entry_ownership
+		task_restartable_ranges_register
+		task_restartable_ranges_synchronize)
+)
+(deny syscall-mig)
+
+(allow sysctl-read
+	(require-any
+		(sysctl-name "kern.bootargs")
+		(sysctl-name "kern.osbuildconfig")
+	)
+)
+
+(allow system-fcntl)
+
+(deny system-kas-info)
+
+(allow system-kext*)
+
+(allow system-mac-syscall)
+
+(allow system-memorystatus-control)
+
+(allow system-necp-client-action)
+
+(allow system-privilege)
+
+(allow exception-entitlement)
+
+(allow process-exec-update-label)

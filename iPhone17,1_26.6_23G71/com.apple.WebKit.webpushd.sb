@@ -1,0 +1,231 @@
+(version 1)
+(disable-full-symbolication)
+
+(deny default)
+
+(allow file*
+	(require-any
+		(subpath "${HOME}/Library/WebKit/WebPush")
+		(subpath "${HOME}/tmp/com.apple.webkit.webpushd")
+	)
+)
+
+(allow file-read*
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(require-all
+				(subpath "${HOME}")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Preferences/ByHost/\.GlobalPreferences\.")
+			)
+			(subpath "/private/var/preferences/Logging")
+		)
+	)
+)
+(allow file-read*
+	(require-any
+		(literal "${HOME}/Library/Preferences/.GlobalPreferences.plist")
+		(literal "${HOME}/Library/Preferences/com.apple.security.plist")
+		(literal "/Library/Application Support/CrashReporter/SubmitDiagInfo.domains")
+		(literal "/Library/Preferences/.GlobalPreferences.plist")
+		(literal "/Library/Preferences/com.apple.security.plist")
+		(literal "/System/Library/DarwinDirectory/system/recordStore.data")
+		(literal "/dev/urandom")
+		(literal "/private/etc/hosts")
+		(literal "/private/etc/master.passwd")
+		(literal "/private/etc/passwd")
+		(literal "/private/etc/services")
+		(literal "/private/var/db/DarwinDirectory/local/recordStore.data")
+		(literal "/private/var/db/os_eligibility/eligibility.plist")
+		(subpath "${HOME}/Library/WebClips")
+		(subpath "${HOME}/Library/WebKit/WebPush")
+		(subpath "${HOME}/tmp/com.apple.webkit.webpushd")
+		(subpath "/")
+		(subpath "/Library/Keychains")
+		(subpath "/Library/Managed Preferences")
+		(subpath "/System/Cryptexes/App")
+		(subpath "/System/Cryptexes/OS")
+		(subpath "/System/Library/Frameworks")
+		(subpath "/System/Library/PrivateFrameworks")
+		(subpath "/System/Library/SubFrameworks")
+		(subpath "/private/preboot/Cryptexes/App")
+		(subpath "/private/preboot/Cryptexes/OS")
+		(subpath "/private/var/db/mds")
+		(subpath "/usr/lib")
+		(subpath "/usr/share")
+	)
+)
+
+(allow file-read-data
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(require-all
+				(subpath "${HOME}")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Preferences/ByHost/\.GlobalPreferences\.")
+			)
+			(subpath "/private/var/preferences/Logging")
+		)
+	)
+)
+(allow file-read-data
+	(require-any
+		(literal "${HOME}/Library/Preferences/.GlobalPreferences.plist")
+		(literal "${HOME}/Library/Preferences/com.apple.security.plist")
+		(literal "/Library/Application Support/CrashReporter/SubmitDiagInfo.domains")
+		(literal "/Library/Preferences/.GlobalPreferences.plist")
+		(literal "/Library/Preferences/com.apple.security.plist")
+		(literal "/System/Library/CoreServices/SystemVersion.plist")
+		(literal "/System/Library/DarwinDirectory/system/recordStore.data")
+		(literal "/dev/urandom")
+		(literal "/private/etc/hosts")
+		(literal "/private/etc/master.passwd")
+		(literal "/private/etc/passwd")
+		(literal "/private/etc/services")
+		(literal "/private/var/db/DarwinDirectory/local/recordStore.data")
+		(literal "/private/var/db/os_eligibility/eligibility.plist")
+		(literal "/usr/lib/log")
+		(literal "/usr/local/lib/log")
+		(subpath "${HOME}/Library/WebClips")
+		(subpath "${HOME}/Library/WebKit/WebPush")
+		(subpath "${HOME}/tmp/com.apple.webkit.webpushd")
+		(subpath "/")
+		(subpath "/Library/Keychains")
+		(subpath "/Library/Managed Preferences")
+		(subpath "/System/Cryptexes/App")
+		(subpath "/System/Cryptexes/OS")
+		(subpath "/System/Library/Frameworks")
+		(subpath "/System/Library/PrivateFrameworks")
+		(subpath "/System/Library/SubFrameworks")
+		(subpath "/private/preboot/Cryptexes/App")
+		(subpath "/private/preboot/Cryptexes/OS")
+		(subpath "/private/var/db/mds")
+		(subpath "/usr/lib")
+		(subpath "/usr/share")
+	)
+)
+
+(allow file-read-metadata)
+
+(allow file-write-create
+	(require-all
+		(vnode-type DIRECTORY)
+		(require-any
+			(literal "${HOME}/Library/WebKit")
+			(literal "${HOME}/Library/WebKit/WebPush")
+		)
+	)
+)
+(allow file-write-create
+	(require-any
+		(subpath "${HOME}/Library/WebKit/WebPush")
+		(subpath "${HOME}/tmp/com.apple.webkit.webpushd")
+	)
+)
+
+(allow iokit-open-user-client
+	(iokit-registry-entry-class "AppleKeyStoreUserClient")
+)
+
+(allow ipc-posix-shm-read-data
+	(require-any
+		(ipc-posix-name "apple.shm.notification_center")
+		(ipc-posix-name "com.apple.AppleDatabaseChanged")
+	)
+)
+
+(allow ipc-posix-shm-write-data
+	(ipc-posix-name "com.apple.AppleDatabaseChanged")
+)
+
+(allow lsopen)
+
+(allow mach-lookup
+	(require-any
+		(global-name "com.apple.SecurityServer")
+		(global-name "com.apple.analyticsd")
+		(global-name "com.apple.apsd")
+		(global-name "com.apple.coreservices.launchservicesd")
+		(global-name "com.apple.coreservices.quarantine-resolver")
+		(global-name "com.apple.frontboard.systemappservices")
+		(global-name "com.apple.logd")
+		(global-name "com.apple.lsd.mapdb")
+		(global-name "com.apple.lsd.open")
+		(global-name "com.apple.ocspd")
+		(global-name "com.apple.runningboard")
+		(global-name "com.apple.system.notification_center")
+		(global-name "com.apple.usernotifications.listener")
+	)
+)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(allow signal
+	(target self)
+)
+
+(allow sysctl-read
+	(require-any
+		(sysctl-name "hw.activecpu")
+		(sysctl-name "hw.machine")
+		(sysctl-name "hw.memsize")
+		(sysctl-name "hw.ncpu")
+		(sysctl-name "hw.osenvironment")
+		(sysctl-name "hw.pagesize_compat")
+		(sysctl-name "hw.target")
+		(sysctl-name "kern.bootargs")
+		(sysctl-name "kern.boottime")
+		(sysctl-name "kern.hostname")
+		(sysctl-name "kern.maxfilesperproc")
+		(sysctl-name "kern.osproductversion")
+		(sysctl-name "kern.osrelease")
+		(sysctl-name "kern.ostype")
+		(sysctl-name "kern.osvariant_status")
+		(sysctl-name "kern.osversion")
+		(sysctl-name "kern.proc.pid.*")
+		(sysctl-name "kern.secure_kernel")
+		(sysctl-name "kern.version")
+		(sysctl-name "vm.footprint_suspend")
+		(sysctl-name "vm.malloc_ranges")
+	)
+)
+
+(allow system-audit)
+
+(allow system-fsctl
+	(fsctl-command HFSIOC_SET_HOTFILE_STATE)
+)
+
+(allow user-preference-read
+	(require-any
+		(preference-domain "com.apple.LaunchServices")
+		(preference-domain "com.apple.inputmethodkit")
+		(preference-domain "com.apple.inputsources")
+		(preference-domain "com.apple.webkit.webpushd")
+		(preference-domain "kCFPreferencesAnyApplication")
+	)
+)
+
+(allow managed-preference-read
+	(require-any
+		(preference-domain "com.apple.LaunchServices")
+		(preference-domain "com.apple.inputmethodkit")
+		(preference-domain "com.apple.inputsources")
+		(preference-domain "com.apple.webkit.webpushd")
+		(preference-domain "kCFPreferencesAnyApplication")
+	)
+)
+
+(allow user-preference-write
+	(preference-domain "com.apple.webkit.webpushd")
+)

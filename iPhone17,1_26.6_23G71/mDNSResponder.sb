@@ -1,0 +1,578 @@
+(version 1)
+(%extends-builtin "baseline")
+(disable-callouts)
+(enable-profile-flag "common-rules")
+(enable-profile-flag "common-syscall-rules")
+(enable-profile-flag "common-apple-internal-rules")
+(enable-profile-flag "common-apple-signed-executable-rules")
+(enable-profile-flag "common-mach-lookups")
+(enable-profile-flag "common-sysctl-rules")
+(enable-profile-flag "common-pluginkit-support")
+(enable-profile-flag "generic-sandbox-extension-support")
+(enable-profile-flag "common-debugging-rules")
+(enable-profile-flag "common-device-access")
+(enable-profile-flag "common-preferences-rules")
+(enable-profile-flag "common-mobilegestalt-rules")
+(enable-profile-flag "common-containermanagerd-rules")
+(enable-profile-flag "common-system-logging-rules")
+(enable-profile-flag "common-managed-configuration-read-rules")
+(enable-profile-flag "common-exception-entitlement-rules")
+
+;; (default) inherited from parent profile "baseline"
+
+(allow consume-extension)
+
+(allow darwin-notification-post)
+
+(allow dynamic-code-generation)
+
+(allow file-clone)
+
+(allow file-graft)
+
+(allow file-ioctl
+	(require-any
+		(literal "/dev/aes_0")
+		(literal "/dev/bpf*")
+		(literal "/dev/dtracehelper")
+	)
+)
+
+(allow file-issue-extension
+	(require-all
+		(require-any
+			(subpath "/System/Cryptexes")
+			(subpath "/private/preboot/Cryptexes")
+		)
+		(extension-class "com.apple.app-sandbox.read")
+	)
+)
+(deny file-issue-extension
+	(require-all
+		(require-not (extension "com.apple.app-sandbox.read"))
+		(require-not (extension "com.apple.app-sandbox.read-write"))
+		(require-not (extension "com.apple.security.exception.files.absolute-path.read-only"))
+		(require-not (extension "com.apple.security.exception.files.absolute-path.read-write"))
+		(require-any
+			(require-any
+				(literal "/System/Library/Caches/apticket.der")
+				(subpath "/System/Library/Caches/com.apple.factorydata")
+				(subpath "/System/Library/Caches/com.apple.kernelcaches")
+			)
+			(require-any
+				(literal "/usr/standalone/firmware/apticket.der")
+				(subpath "/private/var/hardware/FactoryData")
+			)
+		)
+	)
+)
+
+(allow file-link)
+
+(allow file-lock)
+
+(allow file-map-executable
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-map-executable
+	(require-any
+		(subpath "/System/Cryptexes")
+		(subpath "/private/preboot/Cryptexes")
+	)
+)
+(allow file-map-executable
+	(require-all
+		(system-attribute carrier-build)
+		(require-any
+			(subpath "/AppleInternal")
+			(subpath "/usr/local/lib")
+		)
+	)
+)
+
+(allow file-read*
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/private/var/db/mds")
+		(regex #"^/private/var/db/mds/[0-9]+(/|$)")
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/private/var/tmp/mds")
+		(regex #"^/private/var/tmp/mds/[0-9]+(/|$)")
+	)
+)
+(allow file-read*
+	(require-all
+		(file-mode #o0004)
+		(require-any
+			(subpath "/System")
+			(subpath "/usr/lib")
+			(subpath "/usr/share")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/AppleInternal")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read*
+	(require-all
+		(process-attribute is-apple-signed-executable)
+		(require-any
+			(literal "/System")
+			(literal "/private")
+			(literal "/private/preboot")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/usr/local/lib")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read*
+	(require-any
+		(literal "/Library/Preferences/com.apple.networkd.plist")
+		(literal "/Library/Preferences/com.apple.networkextension.uuidcache.plist")
+		(literal "/dev/aes_0")
+		(literal "/dev/dtracehelper")
+		(literal "/dev/null")
+		(literal "/dev/random")
+		(literal "/dev/urandom")
+		(literal "/dev/zero")
+		(literal "/private/preboot/cryptex1/current/RestoreVersion.plist")
+		(literal "/private/preboot/cryptex1/current/SystemVersion.plist")
+		(literal "/private/var/db/DarwinDirectory/local/recordStore.data")
+		(literal "/private/var/db/com.apple.networkextension.tracker-info")
+		(literal "/private/var/preferences/com.apple.networkd.plist")
+		(literal "/private/var/preferences/com.apple.networkextension.[-a-z_A-Z0-9]")
+		(literal "/private/var/run/mDNSResponder")
+		(literal "/private/var/tmp/mDNSResponder")
+		(regex #"/private/var/preferences/com.apple.networkextension.([-a-z_A-Z0-9])+\.plist")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.mDNSResponder")
+		(subpath "/")
+		(subpath "/Library/Caches/com.apple.mDNSResponder")
+		(subpath "/System/Cryptexes")
+		(subpath "/private/preboot/Cryptexes")
+		(subpath "/private/var/folders/[^/]+/[^/]+/-Caches-/mds")
+		(subpath "/private/var/folders/[^/]+/[^/]+/C/mds")
+		(subpath "/private/var/log/mDNSResponder")
+		(subpath "/private/var/tmp/com.apple.mDNSResponder")
+	)
+)
+(deny file-read*
+	(require-any
+		(literal "/System/Library/Caches/apticket.der")
+		(literal "/usr/standalone/firmware/apticket.der")
+		(subpath "/System/Library/Caches/com.apple.factorydata")
+		(subpath "/System/Library/Caches/com.apple.kernelcaches")
+		(subpath "/private/var/hardware/FactoryData")
+	)
+)
+
+(allow file-read-data
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-read-data
+	(require-all
+		(subpath "/private/var/db/mds")
+		(regex #"^/private/var/db/mds/[0-9]+(/|$)")
+	)
+)
+(allow file-read-data
+	(require-all
+		(subpath "/private/var/tmp/mds")
+		(regex #"^/private/var/tmp/mds/[0-9]+(/|$)")
+	)
+)
+(allow file-read-data
+	(require-all
+		(file-mode #o0004)
+		(require-any
+			(subpath "/System")
+			(subpath "/usr/lib")
+			(subpath "/usr/share")
+		)
+	)
+)
+(allow file-read-data
+	(require-all
+		(subpath "/AppleInternal")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read-data
+	(require-all
+		(process-attribute is-apple-signed-executable)
+		(require-any
+			(literal "/System")
+			(literal "/private")
+			(literal "/private/preboot")
+		)
+	)
+)
+(allow file-read-data
+	(require-all
+		(subpath "/usr/local/lib")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read-data
+	(require-any
+		(literal "/Library/Keychains/System.keychain")
+		(literal "/Library/Preferences/SystemConfiguration/com.apple.PowerManagement.plist")
+		(literal "/Library/Preferences/com.apple.networkd.plist")
+		(literal "/Library/Preferences/com.apple.networkextension.uuidcache.plist")
+		(literal "/dev/aes_0")
+		(literal "/dev/console")
+		(literal "/dev/dtracehelper")
+		(literal "/dev/null")
+		(literal "/dev/random")
+		(literal "/dev/urandom")
+		(literal "/dev/zero")
+		(literal "/private/etc/hosts")
+		(literal "/private/preboot/cryptex1/current/RestoreVersion.plist")
+		(literal "/private/preboot/cryptex1/current/SystemVersion.plist")
+		(literal "/private/var/db/DarwinDirectory/local/recordStore.data")
+		(literal "/private/var/db/com.apple.networkextension.tracker-info")
+		(literal "/private/var/db/crls/crlcache.db")
+		(literal "/private/var/preferences/SystemConfiguration/preferences.plist")
+		(literal "/private/var/preferences/com.apple.networkd.plist")
+		(literal "/private/var/preferences/com.apple.networkextension.[-a-z_A-Z0-9]")
+		(literal "/private/var/run/mDNSResponder")
+		(literal "/private/var/tmp/mDNSResponder")
+		(literal "/usr/sbin")
+		(regex #"/private/var/preferences/com.apple.networkextension.([-a-z_A-Z0-9])+\.plist")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.mDNSResponder")
+		(subpath "/")
+		(subpath "/Library/Caches/com.apple.mDNSResponder")
+		(subpath "/System/Cryptexes")
+		(subpath "/System/Library/Preferences/Logging")
+		(subpath "/private/preboot/Cryptexes")
+		(subpath "/private/var/db/mds")
+		(subpath "/private/var/db/timezone")
+		(subpath "/private/var/folders/[^/]+/[^/]+/-Caches-/mds")
+		(subpath "/private/var/folders/[^/]+/[^/]+/C/mds")
+		(subpath "/private/var/log/mDNSResponder")
+		(subpath "/private/var/preferences/Logging")
+		(subpath "/private/var/tmp/com.apple.mDNSResponder")
+		(subpath "/private/var/tmp/mds")
+	)
+)
+(deny file-read-data
+	(with no-report)
+	(subpath "/Library/Keychains")
+)
+(deny file-read-data
+	(require-any
+		(literal "/System/Library/Caches/apticket.der")
+		(literal "/usr/standalone/firmware/apticket.der")
+		(subpath "/System/Library/Caches/com.apple.factorydata")
+		(subpath "/System/Library/Caches/com.apple.kernelcaches")
+		(subpath "/private/var/hardware/FactoryData")
+	)
+)
+
+(allow file-read-metadata)
+
+(allow file-test-existence)
+
+(allow file-ungraft)
+
+(allow file-write*
+	(require-all
+		(subpath "/private/var/db/mds")
+		(regex #"^/private/var/db/mds/[0-9]+(/|$)")
+	)
+)
+(allow file-write*
+	(require-all
+		(subpath "/private/var/tmp/mds")
+		(regex #"^/private/var/tmp/mds/[0-9]+(/|$)")
+	)
+)
+(allow file-write*
+	(require-any
+		(literal "/private/var/run/mDNSResponder")
+		(literal "/private/var/tmp/mDNSResponder")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.mDNSResponder")
+		(subpath "/Library/Caches/com.apple.mDNSResponder")
+		(subpath "/cores")
+		(subpath "/private/var/folders/[^/]+/[^/]+/-Caches-/mds")
+		(subpath "/private/var/folders/[^/]+/[^/]+/C/mds")
+		(subpath "/private/var/log/mDNSResponder")
+		(subpath "/private/var/tmp/com.apple.mDNSResponder")
+	)
+)
+
+(allow file-write-data
+	(require-all
+		(subpath "/private/var/db/mds")
+		(regex #"^/private/var/db/mds/[0-9]+(/|$)")
+	)
+)
+(allow file-write-data
+	(require-all
+		(subpath "/private/var/tmp/mds")
+		(regex #"^/private/var/tmp/mds/[0-9]+(/|$)")
+	)
+)
+(allow file-write-data
+	(require-any
+		(literal "/dev/aes_0")
+		(literal "/dev/console")
+		(literal "/dev/dtracehelper")
+		(literal "/dev/null")
+		(literal "/dev/zero")
+		(literal "/private/var/run/mDNSResponder")
+		(literal "/private/var/tmp/mDNSResponder")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.mDNSResponder")
+		(subpath "/Library/Caches/com.apple.mDNSResponder")
+		(subpath "/cores")
+		(subpath "/private/var/folders/[^/]+/[^/]+/-Caches-/mds")
+		(subpath "/private/var/folders/[^/]+/[^/]+/C/mds")
+		(subpath "/private/var/log/mDNSResponder")
+		(subpath "/private/var/tmp/com.apple.mDNSResponder")
+	)
+)
+
+(deny file-write-setugid)
+
+(allow file-write-unlink
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(subpath "/private/var/db/mds")
+		(regex #"^/private/var/db/mds/[0-9]+(/|$)")
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(subpath "/private/var/tmp/mds")
+		(regex #"^/private/var/tmp/mds/[0-9]+(/|$)")
+	)
+)
+(allow file-write-unlink
+	(require-any
+		(literal "/private/var/run/mDNSResponder")
+		(literal "/private/var/tmp/mDNSResponder")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.mDNSResponder")
+		(subpath "/Library/Caches/com.apple.mDNSResponder")
+		(subpath "/cores")
+		(subpath "/private/var/folders/[^/]+/[^/]+/-Caches-/mds")
+		(subpath "/private/var/folders/[^/]+/[^/]+/C/mds")
+		(subpath "/private/var/log/mDNSResponder")
+		(subpath "/private/var/tmp/com.apple.mDNSResponder")
+	)
+)
+
+(allow fs-quota*)
+
+(allow fs-snapshot-mount)
+
+(allow iokit-get-properties)
+
+(allow iokit-open-user-client
+	(require-any
+		(extension "com.apple.security.exception.iokit-user-client-class")
+		(iokit-registry-entry-class "AppleMobileFileIntegrityUserClient")
+		(iokit-registry-entry-class "IO80211APIUserClient")
+		(iokit-registry-entry-class "NVEthernetUserClientMDNS")
+		(iokit-registry-entry-class "RootDomainUserClient")
+		(iokit-registry-entry-class "mDNSOffloadUserClient")
+		(iokit-registry-entry-class "wlDNSOffloadUserClient")
+	)
+)
+
+(allow iokit-open-service)
+
+(allow ipc-posix-shm*)
+
+(deny job-creation)
+
+(deny lsopen
+	(profile-flag "deny-lsopen")
+)
+
+(allow mach-bootstrap)
+
+(allow mach-cross-domain-lookup)
+
+(allow mach-derive-port)
+
+(allow mach-lookup
+	(require-any
+		(extension "com.apple.security.exception.mach-lookup.global-name")
+		(extension "com.apple.security.exception.mach-lookup.local-name")
+		(global-name "com.apple.CoreServices.coreservicesd")
+		(global-name "com.apple.DeviceAccess.xpc")
+		(global-name "com.apple.PowerManagement.control")
+		(global-name "com.apple.SecurityServer")
+		(global-name "com.apple.StatusKit.presence")
+		(global-name "com.apple.SystemConfiguration.DNSConfiguration")
+		(global-name "com.apple.SystemConfiguration.NetworkInformation")
+		(global-name "com.apple.SystemConfiguration.SCNetworkReachability")
+		(global-name "com.apple.SystemConfiguration.configd")
+		(global-name "com.apple.SystemConfiguration.helper")
+		(global-name "com.apple.analyticsd")
+		(global-name "com.apple.awacs")
+		(global-name "com.apple.awdd")
+		(global-name "com.apple.bluetoothd")
+		(global-name "com.apple.bsd.dirhelper")
+		(global-name "com.apple.cfnetwork.AuthBrokerAgent")
+		(global-name "com.apple.cfnetwork.cfnetworkagent")
+		(global-name "com.apple.cfprefsd.agent")
+		(global-name "com.apple.cfprefsd.daemon")
+		(global-name "com.apple.cfprefsd.daemon.system")
+		(global-name "com.apple.coreservices.quarantine-resolver")
+		(global-name "com.apple.diagnosticd")
+		(global-name "com.apple.distributed_notifications.2")
+		(global-name "com.apple.distributed_notifications@1v3")
+		(global-name "com.apple.dnssd.service")
+		(global-name "com.apple.logd")
+		(global-name "com.apple.lsd.advertisingidentifiers")
+		(global-name "com.apple.lsd.mapdb")
+		(global-name "com.apple.lsd.openurl")
+		(global-name "com.apple.mDNSResponderHelper")
+		(global-name "com.apple.mDNSResponder_Helper")
+		(global-name "com.apple.mobilegestalt.xpc")
+		(global-name "com.apple.nehelper")
+		(global-name "com.apple.nesessionmanager")
+		(global-name "com.apple.nesessionmanager.content-filter")
+		(global-name "com.apple.networkd_privileged")
+		(global-name "com.apple.ocspd")
+		(global-name "com.apple.powerlog.plxpclogger.xpc")
+		(global-name "com.apple.securityd")
+		(global-name "com.apple.server.bluetooth")
+		(global-name "com.apple.server.bluetooth.classic.xpc")
+		(global-name "com.apple.server.bluetooth.general.xpc")
+		(global-name "com.apple.server.bluetooth.le.att.xpc")
+		(global-name "com.apple.system.DirectoryService.libinfo_v1")
+		(global-name "com.apple.system.logger")
+		(global-name "com.apple.system.notification_center")
+		(global-name "com.apple.tccd")
+		(global-name "com.apple.trustd")
+		(global-name "com.apple.usymptomsd")
+		(global-name "com.apple.webcontentfilter.dns")
+		(global-name "com.apple.wifi.manager")
+		(global-name "com.apple.wifip2pd")
+		(local-name "com.apple.cfprefsd.agent")
+		(xpc-service-name "*")
+	)
+)
+(deny mach-lookup
+	(xpc-service-name "com.apple.WebKit.*")
+)
+
+(allow mach-register
+	(require-any
+		(extension "com.apple.security.exception.mach-register.global-name")
+		(extension "com.apple.security.exception.mach-register.local-name")
+		(global-name "com.apple.d2d.ipc")
+	)
+)
+
+(allow mach-task-exception-port-set)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(allow mach-task-special-port*)
+
+(allow necp-client-open)
+
+(allow network*)
+
+(allow nvram*)
+
+(allow process-codesigning)
+
+(allow process-info*)
+
+(allow process-iopolicy*)
+
+(allow sandbox-check)
+
+(allow signal
+	(target self)
+)
+
+(allow socket-ioctl)
+
+(allow socket-option-get)
+
+(allow socket-option-set)
+
+(allow syscall-unix)
+
+(allow syscall-mach)
+
+(allow syscall-mig)
+
+(allow sysctl*
+	(sysctl-name "net.inet.tcp.info")
+)
+
+(allow sysctl-read)
+
+(allow system-fcntl)
+
+(allow system-info
+	(info-type "net.link.addr")
+)
+
+(deny system-kas-info)
+
+(allow system-mac-syscall)
+
+(allow system-memorystatus-control)
+
+(allow system-necp-client-action)
+
+(allow system-privilege)
+
+(allow system-socket)
+
+(allow user-preference-read
+	(preference-domain "com.apple.mDNSResponder")
+)
+
+(allow managed-preference-read
+	(preference-domain "com.apple.mDNSResponder")
+)
+
+(allow exception-entitlement)
+
+(allow process-exec-update-label)

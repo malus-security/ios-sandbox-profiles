@@ -1,0 +1,960 @@
+(version 1)
+(%extends-builtin "baseline")
+(enable-profile-flag "common-apple-internal-rules")
+(enable-profile-flag "common-exception-entitlement-rules")
+
+;; (default) inherited from parent profile "baseline"
+
+(allow consume-extension)
+
+(deny dynamic-code-generation
+	(with no-report)
+)
+
+(allow file-clone
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(subpath "${FRONT_USER_HOME}")
+			(subpath "${HOME}")
+		)
+		(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/")
+		(extension "com.apple.app-sandbox.read-write")
+	)
+)
+(allow file-clone
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+")
+		(extension "com.apple.app-sandbox.read-write")
+	)
+)
+
+(allow file-graft)
+
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read")
+		(subpath "/private/var/mobile/tmp/tie-cloud-app")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read-write")
+		(subpath "/private/var/mobile/tmp/tie-cloud-app")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.aned.read-only")
+		(subpath "/private/var/mobile/tmp/tie-cloud-app")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.mediaserverd.read-write")
+		(subpath "/private/var/mobile/tmp/tie-cloud-app")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.mediaserverd.read")
+		(require-any
+			(require-all
+				(extension-class "com.apple.mediaserverd.read")
+				(require-any
+					(subpath "/private/var/BMCSupport")
+					(subpath "/private/var/BMCSupportInternalAdditions")
+					(subpath "/private/var/DarwinDataCenterSupportImage")
+					(subpath "/private/var/PrivateCloudSupport")
+					(subpath "/private/var/PrivateCloudSupportInternalAdditions")
+					(subpath "/private/var/ServerRestoreSupport")
+				)
+			)
+			(subpath "/private/var/mobile/tmp/tie-cloud-app")
+		)
+	)
+)
+
+(allow file-lock)
+
+(allow file-map-executable
+	(require-all
+		(extension "com.apple.sandbox.executable")
+		(subpath "/[^/]+/SC_Info")
+	)
+)
+(allow file-map-executable
+	(require-any
+		(subpath "/System/Cryptexes")
+		(subpath "/System/Library")
+		(subpath "/private/preboot/Cryptexes")
+		(subpath "/private/var/BMCSupport")
+		(subpath "/private/var/BMCSupportInternalAdditions")
+		(subpath "/private/var/DarwinDataCenterSupportImage")
+		(subpath "/private/var/PrivateCloudSupport")
+		(subpath "/private/var/PrivateCloudSupportInternalAdditions")
+		(subpath "/private/var/ServerRestoreSupport")
+		(subpath "/usr/lib")
+	)
+)
+(deny file-map-executable
+	(require-all
+		(extension "com.apple.sandbox.executable")
+		(subpath "/[^/]+/SC_Info")
+	)
+)
+
+(allow file-read*
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+")
+		(extension "com.apple.app-sandbox.read")
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+(allow file-read*
+	(require-all
+		(literal "/System")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+(allow file-read*
+	(require-all
+		(literal "/private")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+(allow file-read*
+	(require-all
+		(file-mode #o0004)
+		(require-any
+			(subpath "/System")
+			(subpath "/private/var/db/timezone")
+			(subpath "/usr/lib")
+			(subpath "/usr/share")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(subpath "${FRONT_USER_HOME}")
+			(subpath "${HOME}")
+		)
+		(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/")
+		(require-any
+			(extension "com.apple.app-sandbox.read")
+			(extension "com.apple.app-sandbox.read-write")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(literal "/private/preboot")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+(allow file-read*
+	(require-any
+		(extension "com.apple.sandbox.executable")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences_m.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.UIKit.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.avfoundation.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.coreaudio.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.coremedia.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.corevideo.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/kCFPreferencesAnyApplication.plist")
+		(literal "/dev/null")
+		(literal "/dev/random")
+		(literal "/dev/urandom")
+		(literal "/dev/zero")
+		(literal "/private/etc/fstab")
+		(literal "/private/etc/group")
+		(literal "/private/etc/hosts")
+		(literal "/private/etc/passwd")
+		(literal "/private/etc/protocols")
+		(literal "/private/etc/services")
+		(literal "/private/preboot/cryptex1/current/RestoreVersion.plist")
+		(literal "/private/preboot/cryptex1/current/SystemVersion.plist")
+		(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences.plist")
+		(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences_m.plist")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.UIKit.plist")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.avfoundation.plist")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.coreaudio.plist")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.coremedia.plist")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.corevideo.plist")
+		(literal "/private/var/Managed Preferences/mobile/kCFPreferencesAnyApplication.plist")
+		(literal "/private/var/preferences/Logging/com.apple.diagnosticd.filter.plist")
+		(subpath "/")
+		(subpath "/System/Cryptexes")
+		(subpath "/private/preboot/Cryptexes")
+		(subpath "/private/var/BMCSupport")
+		(subpath "/private/var/BMCSupportInternalAdditions")
+		(subpath "/private/var/DarwinDataCenterSupportImage")
+		(subpath "/private/var/PrivateCloudSupport")
+		(subpath "/private/var/PrivateCloudSupportInternalAdditions")
+		(subpath "/private/var/ServerRestoreSupport")
+		(subpath "/private/var/db/secureconfig")
+		(subpath "/private/var/mobile/tmp/tie-cloud-app")
+	)
+)
+(deny file-read*
+	(with no-report)
+	(require-any
+		(literal "/dev")
+		(literal "/private/var")
+		(subpath "/AppleInternal/Library/VideoCodecs")
+		(subpath "/private/var/MobileSoftwareUpdate")
+		(subpath "/private/var/hardware")
+		(subpath "/private/var/wireless/baseband_data")
+		(subpath "/private/xarts")
+		(subpath "/usr/standalone/firmware")
+	)
+)
+
+(allow file-read-data
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+")
+		(extension "com.apple.app-sandbox.read")
+	)
+)
+(allow file-read-data
+	(require-all
+		(subpath "/")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+(allow file-read-data
+	(require-all
+		(literal "/System")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+(allow file-read-data
+	(require-all
+		(literal "/private")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+(allow file-read-data
+	(require-all
+		(file-mode #o0004)
+		(require-any
+			(subpath "/System")
+			(subpath "/private/var/db/timezone")
+			(subpath "/usr/lib")
+			(subpath "/usr/share")
+		)
+	)
+)
+(allow file-read-data
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(subpath "${FRONT_USER_HOME}")
+			(subpath "${HOME}")
+		)
+		(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/")
+		(require-any
+			(extension "com.apple.app-sandbox.read")
+			(extension "com.apple.app-sandbox.read-write")
+		)
+	)
+)
+(allow file-read-data
+	(require-all
+		(literal "/private/preboot")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+(allow file-read-data
+	(require-any
+		(extension "com.apple.sandbox.executable")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences_m.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.UIKit.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.avfoundation.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.coreaudio.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.coremedia.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.corevideo.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/kCFPreferencesAnyApplication.plist")
+		(literal "/dev/null")
+		(literal "/dev/random")
+		(literal "/dev/urandom")
+		(literal "/dev/zero")
+		(literal "/private/etc/fstab")
+		(literal "/private/etc/group")
+		(literal "/private/etc/hosts")
+		(literal "/private/etc/passwd")
+		(literal "/private/etc/protocols")
+		(literal "/private/etc/services")
+		(literal "/private/preboot/cryptex1/current/RestoreVersion.plist")
+		(literal "/private/preboot/cryptex1/current/SystemVersion.plist")
+		(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences.plist")
+		(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences_m.plist")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.UIKit.plist")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.avfoundation.plist")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.coreaudio.plist")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.coremedia.plist")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.corevideo.plist")
+		(literal "/private/var/Managed Preferences/mobile/kCFPreferencesAnyApplication.plist")
+		(literal "/private/var/preferences/Logging/com.apple.diagnosticd.filter.plist")
+		(subpath "/")
+		(subpath "/System/Cryptexes")
+		(subpath "/private/preboot/Cryptexes")
+		(subpath "/private/var/BMCSupport")
+		(subpath "/private/var/BMCSupportInternalAdditions")
+		(subpath "/private/var/DarwinDataCenterSupportImage")
+		(subpath "/private/var/PrivateCloudSupport")
+		(subpath "/private/var/PrivateCloudSupportInternalAdditions")
+		(subpath "/private/var/ServerRestoreSupport")
+		(subpath "/private/var/db/secureconfig")
+		(subpath "/private/var/mobile/tmp/tie-cloud-app")
+	)
+)
+(deny file-read-data
+	(with no-report)
+	(require-any
+		(literal "/dev")
+		(literal "/private/var")
+		(subpath "/AppleInternal/Library/VideoCodecs")
+		(subpath "/private/var/MobileSoftwareUpdate")
+		(subpath "/private/var/hardware")
+		(subpath "/private/var/wireless/baseband_data")
+		(subpath "/private/xarts")
+		(subpath "/usr/standalone/firmware")
+	)
+)
+(deny file-read-data
+	(require-all
+		(subpath "/[^/]+/SC_Info")
+		(extension "com.apple.sandbox.executable")
+	)
+)
+
+(allow file-read-metadata)
+(deny file-read-metadata
+	(with no-report)
+	(literal "/private/var/run/syslog")
+)
+
+(allow file-test-existence)
+
+(allow file-ungraft)
+
+(allow file-write*
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+")
+		(extension "com.apple.app-sandbox.read-write")
+	)
+)
+(allow file-write*
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(require-all
+				(require-any
+					(subpath "${FRONT_USER_HOME}")
+					(subpath "${HOME}")
+				)
+				(require-any
+					(require-all
+						(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/")
+						(require-any
+							(extension "com.apple.app-sandbox.read-write")
+							(subpath "/private/var/mobile/tmp/tie-cloud-app")
+						)
+					)
+					(subpath "/private/var/mobile/tmp/tie-cloud-app")
+				)
+			)
+			(subpath "/private/var/mobile/tmp/tie-cloud-app")
+		)
+	)
+)
+
+(allow file-write-data
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+")
+		(extension "com.apple.app-sandbox.read-write")
+	)
+)
+(allow file-write-data
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(require-all
+				(require-any
+					(subpath "${FRONT_USER_HOME}")
+					(subpath "${HOME}")
+				)
+				(require-any
+					(require-all
+						(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/")
+						(require-any
+							(extension "com.apple.app-sandbox.read-write")
+							(subpath "/private/var/mobile/tmp/tie-cloud-app")
+						)
+					)
+					(subpath "/private/var/mobile/tmp/tie-cloud-app")
+				)
+			)
+			(subpath "/private/var/mobile/tmp/tie-cloud-app")
+		)
+	)
+)
+(allow file-write-data
+	(require-any
+		(literal "/dev/null")
+		(literal "/dev/zero")
+	)
+)
+
+(deny file-write-setugid)
+
+(allow iokit-get-properties
+	(require-all
+		(iokit-property "platform-name")
+		(iokit-registry-entry-class "IOPlatformExpertDevice")
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(iokit-property "iommu-present")
+		(iokit-registry-entry-class "IOPlatformDevice")
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(iokit-property "product-id")
+		(iokit-registry-entry-class "IOPlatformDevice")
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(iokit-property "artwork-scale-factor")
+		(iokit-registry-entry-class "IOPlatformDevice")
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(require-any
+			(iokit-property "artwork-device-idiom")
+			(iokit-property "artwork-device-subtype")
+			(iokit-property "artwork-display-gamut")
+			(iokit-property "artwork-dynamic-displaymode")
+			(iokit-property "compatible-device-fallback")
+			(iokit-property "device-perf-memory-class")
+			(iokit-property "graphics-featureset-class")
+			(iokit-property "graphics-featureset-fallbacks")
+			(iokit-property "product-description")
+		)
+		(iokit-registry-entry-class "IOPlatformDevice")
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(iokit-property "soc-generation")
+		(iokit-registry-entry-class "IOPlatformDevice")
+	)
+)
+
+(allow iokit-open-user-client
+	(extension "com.apple.security.exception.iokit-user-client-class")
+)
+(deny iokit-open-user-client
+	(with no-report)
+)
+
+(allow iokit-open-service
+	(%entitlement-is-present "com.apple.security.exception.iokit-user-client-class")
+)
+
+(allow ipc-posix-shm-read-data
+	(ipc-posix-name "apple.shm.notification_center")
+)
+
+(deny job-creation)
+
+(deny lsopen
+	(profile-flag "deny-lsopen")
+)
+
+(allow mach-bootstrap
+	(apply-message-filter
+		(allow mach-message-send)
+	)
+)
+
+(allow mach-derive-port)
+
+(allow mach-lookup
+	(require-any
+		(extension "com.apple.security.exception.mach-lookup.global-name")
+		(extension "com.apple.security.exception.mach-lookup.local-name")
+		(global-name "com.apple.cloudos.cb_bridged")
+		(global-name "com.apple.logd")
+		(global-name "com.apple.logd.events")
+		(global-name "com.apple.system.notification_center")
+	)
+)
+(deny mach-lookup
+	(with no-report)
+	(require-any
+		(global-name "com.apple.CARenderServer")
+		(global-name "com.apple.analyticsd")
+		(global-name "com.apple.audio.AudioComponentRegistrar")
+		(global-name "com.apple.coremedia.mediaparserd.utilities")
+		(global-name "com.apple.mobileassetd.v2")
+		(global-name "com.apple.mobilegestalt.xpc")
+		(global-name "com.apple.powerlog.plxpclogger.xpc")
+		(global-name "com.apple.system.logger")
+	)
+)
+(deny mach-lookup
+	(xpc-service-name "*")
+)
+
+(allow mach-register
+	(require-any
+		(extension "com.apple.security.exception.mach-register.global-name")
+		(extension "com.apple.security.exception.mach-register.local-name")
+	)
+)
+
+(allow mach-task-exception-port-set)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(deny mach-task-special-port*)
+
+(allow mach-task-special-port-get
+	(target self)
+)
+(deny mach-task-special-port-get)
+
+(deny necp-client-open)
+
+(deny network-outbound
+	(with no-report)
+	(literal "/private/var/run/syslog")
+)
+
+(allow process-codesigning)
+
+(allow process-info-codesignature)
+
+(allow process-info-dirtycontrol
+	(target self)
+)
+
+(allow process-info-pidinfo
+	(target self)
+)
+
+(allow process-info-setcontrol
+	(target self)
+)
+
+(allow process-iopolicy*)
+
+(allow process-legacy-codesigning-blob-get)
+
+(allow process-legacy-codesigning-cdhash-get)
+
+(allow process-legacy-codesigning-entitlements-blob-get)
+
+(allow process-legacy-codesigning-entitlements-der-blob-get)
+
+(allow process-legacy-codesigning-identity-get)
+
+(allow process-legacy-codesigning-status-get)
+
+(allow process-legacy-codesigning-status-set)
+
+(allow process-legacy-codesigning-teamid-get)
+
+(allow process-legacy-codesigning-text-offset-get)
+
+(allow sandbox-check)
+
+(allow signal
+	(target self)
+)
+
+(allow syscall-unix
+	(syscall-number
+		SYS___disable_threadsignal
+		SYS___mac_syscall
+		SYS___pthread_kill
+		SYS___pthread_sigmask
+		SYS___semwait_signal_nocancel
+		SYS_abort_with_payload
+		SYS_access
+		SYS_bsdthread_create
+		SYS_bsdthread_ctl
+		SYS_bsdthread_register
+		SYS_bsdthread_terminate
+		SYS_chflags
+		SYS_chmod
+		SYS_chmod_extended
+		SYS_chown
+		SYS_clonefileat
+		SYS_close
+		SYS_close_nocancel
+		SYS_connect
+		SYS_crossarch_trap
+		SYS_csops
+		SYS_csops_audittoken
+		SYS_dup
+		SYS_exit
+		SYS_fchflags
+		SYS_fchmod
+		SYS_fchmod_extended
+		SYS_fchmodat
+		SYS_fchown
+		SYS_fchownat
+		SYS_fclonefileat
+		SYS_fcntl
+		SYS_fcntl_nocancel
+		SYS_ffsctl
+		SYS_fremovexattr
+		SYS_fsctl
+		SYS_fsetxattr
+		SYS_fsgetpath
+		SYS_fstat64
+		SYS_fstatat
+		SYS_fstatat64
+		SYS_fstatfs64
+		SYS_futimes
+		SYS_getattrlist
+		SYS_getattrlistbulk
+		SYS_getdirentries64
+		SYS_getegid
+		SYS_getentropy
+		SYS_geteuid
+		SYS_getfsstat
+		SYS_getfsstat64
+		SYS_getgid
+		SYS_getpid
+		SYS_getrlimit
+		SYS_gettid
+		SYS_gettimeofday
+		SYS_getuid
+		SYS_getxattr
+		SYS_ioctl
+		SYS_issetugid
+		SYS_kdebug_trace64
+		SYS_kdebug_trace_string
+		SYS_kdebug_typefilter
+		SYS_kevent_id
+		SYS_kevent_qos
+		SYS_kill
+		SYS_kqueue_workloop_ctl
+		SYS_lchown
+		SYS_listxattr
+		SYS_lseek
+		SYS_lstat64
+		SYS_madvise
+		SYS_map_with_linking_np
+		SYS_memorystatus_control
+		SYS_mkdir
+		SYS_mmap
+		SYS_mprotect
+		SYS_munmap
+		SYS_objc_bp_assist_cfg_np
+		SYS_open
+		SYS_open_nocancel
+		SYS_openat
+		SYS_openat_nocancel
+		SYS_os_fault_with_payload
+		SYS_pathconf
+		SYS_persona
+		SYS_pid_resume
+		SYS_pid_suspend
+		SYS_pread
+		SYS_proc_info
+		SYS_process_policy
+		SYS_psynch_cvbroad
+		SYS_psynch_cvclrprepost
+		SYS_psynch_cvsignal
+		SYS_psynch_cvwait
+		SYS_psynch_mutexdrop
+		SYS_psynch_mutexwait
+		SYS_psynch_rw_rdlock
+		SYS_psynch_rw_unlock
+		SYS_psynch_rw_wrlock
+		SYS_pwrite
+		SYS_pwrite_nocancel
+		SYS_pwritev
+		SYS_pwritev_nocancel
+		SYS_read
+		SYS_read_nocancel
+		SYS_readlink
+		SYS_removexattr
+		SYS_rename
+		SYS_setrlimit
+		SYS_setxattr
+		SYS_shared_region_check_np
+		SYS_shared_region_map_and_slide_2_np
+		SYS_shm_open
+		SYS_sigaction
+		SYS_sigaltstack
+		SYS_sigprocmask
+		SYS_sigsuspend_nocancel
+		SYS_socket
+		SYS_stat64
+		SYS_stat64_extended
+		SYS_statfs64
+		SYS_sysctl
+		SYS_sysctlbyname
+		SYS_terminate_with_payload
+		SYS_thread_selfid
+		SYS_ulock_wait
+		SYS_ulock_wait2
+		SYS_ulock_wake
+		SYS_umask
+		SYS_unlink
+		SYS_unlinkat
+		SYS_utimes
+		SYS_workq_kernreturn
+		SYS_workq_open
+		SYS_write
+		SYS_write_nocancel
+		SYS_writev
+		SYS_writev_nocancel)
+)
+(deny syscall-unix
+	(with no-report)
+	(syscall-number SYS_iopolicysys)
+)
+(deny syscall-unix
+	(syscall-number SYS_necp_client_action SYS_necp_open)
+)
+
+(allow syscall-mach
+	(machtrap-number
+		MSC__kernelrpc_mach_vm_allocate_trap
+		MSC__kernelrpc_mach_vm_purgable_control_trap
+		MSC__kernelrpc_mach_vm_deallocate_trap
+		MSC__kernelrpc_mach_vm_protect_trap
+		MSC__kernelrpc_mach_vm_map_trap
+		MSC__kernelrpc_mach_port_allocate_trap
+		MSC__kernelrpc_mach_port_deallocate_trap
+		MSC__kernelrpc_mach_port_mod_refs_trap
+		MSC__kernelrpc_mach_port_insert_right_trap
+		MSC__kernelrpc_mach_port_insert_member_trap
+		MSC__kernelrpc_mach_port_extract_member_trap
+		MSC__kernelrpc_mach_port_construct_trap
+		MSC__kernelrpc_mach_port_destruct_trap
+		MSC_mach_reply_port
+		MSC_task_self_trap
+		MSC_host_self_trap
+		MSC_semaphore_signal_trap
+		MSC_semaphore_wait_trap
+		MSC_semaphore_timedwait_trap
+		MSC__kernelrpc_mach_port_guard_trap
+		MSC_mach_generate_activity_id
+		MSC_mach_msg2_trap
+		MSC_thread_get_special_reply_port
+		MSC_swtch_pri
+		MSC_syscall_thread_switch
+		MSC_host_create_mach_voucher_trap
+		MSC__kernelrpc_mach_port_type_trap
+		MSC__kernelrpc_mach_port_request_notification_trap
+		MSC_mach_timebase_info_trap
+		MSC_mk_timer_create
+		MSC_mk_timer_destroy
+		MSC_iokit_user_client_trap)
+)
+
+(allow syscall-mig
+	(kernel-mig-routine
+		host_info
+		host_get_io_master
+		host_get_clock_service
+		host_request_notification
+		host_get_special_port
+		clock_get_time
+		mach_exception_raise
+		mach_exception_raise_state
+		mach_exception_raise_state_identity
+		io_iterator_next
+		io_registry_entry_from_path
+		io_registry_entry_get_property_bytes
+		io_connect_method
+		io_connect_async_method
+		io_registry_entry_get_registry_entry_id
+		io_server_version
+		io_registry_entry_get_property_bin_buf
+		mach_port_get_refs
+		mach_port_request_notification
+		mach_port_set_attributes
+		mach_port_get_context_from_user
+		mach_port_is_connection_for_service
+		task_threads_from_user
+		mach_ports_lookup
+		task_info_from_user
+		task_get_special_port_from_user
+		task_set_special_port
+		semaphore_create
+		semaphore_destroy
+		thread_info
+		thread_policy_set
+		vm_copy
+		mach_make_memory_entry_64
+		vm_reallocate
+		mach_vm_copy
+		mach_vm_map_external
+		mach_vm_region
+		_mach_make_memory_entry
+		mach_vm_reallocate
+		task_restartable_ranges_register
+		task_restartable_ranges_synchronize)
+)
+(allow syscall-mig
+	(require-all
+		(require-not (kernel-mig-routine mach_memory_entry_ownership))
+		(require-not (kernel-mig-routine mach_port_deallocate))
+		(require-not (kernel-mig-routine mach_vm_remap_external))
+		(require-not (kernel-mig-routine thread_resume))
+		(require-not (kernel-mig-routine thread_suspend))
+		(require-not (kernel-mig-routine thread_terminate))
+		(require-not (state-flag "blastdoor-post-launch"))
+		(require-any
+			(kernel-mig-routine io_service_get_matching_service_bin)
+			(kernel-mig-routine io_service_get_matching_services_bin)
+			(kernel-mig-routine io_service_open_extended)
+			(kernel-mig-routine mach_vm_range_create)
+		)
+	)
+)
+
+(allow sysctl-read
+	(require-all
+		(require-not (sysctl-name "kern.bootargs"))
+		(require-not (sysctl-name "vm.footprint_suspend"))
+		(require-not (sysctl-name "vm.task_no_footprint_for_debug"))
+		(require-any
+			(require-any
+				(sysctl-name "hw.activecpu")
+				(sysctl-name "hw.pagesize_compat")
+				(sysctl-name "kern.secure_kernel")
+			)
+			(require-any
+				(sysctl-name "hw.cachelinesize")
+				(sysctl-name "hw.perflevel*")
+				(sysctl-name "kern.hv_vmm_present")
+			)
+			(require-any
+				(sysctl-name "hw.logicalcpu")
+				(sysctl-name "hw.nperflevels")
+			)
+			(require-any
+				(sysctl-name "hw.machine")
+				(sysctl-name "hw.memsize")
+				(sysctl-name "kern.osproductversion")
+			)
+			(require-any
+				(sysctl-name "hw.model")
+				(sysctl-name "hw.physicalcpu_max")
+			)
+			(require-any
+				(sysctl-name "kern.hostname")
+				(sysctl-name "kern.osrelease")
+				(sysctl-name "kern.version")
+			)
+			(require-any
+				(sysctl-name "kern.maxfilesperproc")
+				(sysctl-name "kern.osversion")
+			)
+			(sysctl-name "hw.cpufamily")
+			(sysctl-name "hw.l2cachesize")
+			(sysctl-name "hw.logicalcpu_max")
+			(sysctl-name "hw.ncpu")
+			(sysctl-name "hw.optional.neon_fp16")
+			(sysctl-name "hw.osenvironment")
+			(sysctl-name "hw.physicalcpu")
+			(sysctl-name "hw.product")
+			(sysctl-name "hw.target")
+			(sysctl-name "kern.bootsessionuuid")
+			(sysctl-name "kern.osreleasetype")
+			(sysctl-name "kern.ostype")
+			(sysctl-name "kern.osvariant_status")
+			(sysctl-name "machdep.ptrauth_enabled")
+			(sysctl-name "security.mac.lockdown_mode_state")
+			(sysctl-name "sysctl.name2oid")
+			(sysctl-name "vm.malloc_ranges")
+		)
+	)
+)
+
+(allow system-fcntl
+	(fcntl-command
+		F_GETFD
+		F_SETFD
+		F_NOCACHE
+		F_GETPATH
+		F_GETPROTECTIONCLASS
+		F_SETPROTECTIONCLASS
+		F_SINGLE_WRITER
+		F_ADDFILESIGS_RETURN
+		F_CHECK_LV
+		F_SPECULATIVE_READ)
+)
+
+(allow system-fsctl
+	(fsctl-command FSIOC_EVAL_ROOTAUTH)
+)
+
+(deny system-kas-info)
+
+(allow system-mac-syscall)
+
+(allow system-memorystatus-control
+	(memorystatus-control-command MEMORYSTATUS_CMD_INCREASE_JETSAM_TASK_LIMIT)
+)
+(deny system-memorystatus-control)
+
+(deny system-necp-client-action)
+
+(deny system-privilege
+	(with no-report)
+	(privilege-id PRIV_GLOBAL_PROC_INFO)
+)
+
+(allow system-suspend-resume)
+
+(allow user-preference-read
+	(require-any
+		(extension "com.apple.security.exception.shared-preference.read-only")
+		(preference-domain "com.apple.cloudos.cloudOSInfo")
+	)
+)
+
+(allow managed-preference-read
+	(require-any
+		(extension "com.apple.security.exception.shared-preference.read-only")
+		(preference-domain "com.apple.cloudos.cloudOSInfo")
+	)
+)
+
+(allow exception-entitlement)
+
+(allow process-exec-update-label)

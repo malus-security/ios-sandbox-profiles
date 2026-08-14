@@ -1,0 +1,735 @@
+(version 1)
+(%extends-builtin "restrictive-extension")
+(enable-profile-flag "restrictive-extension")
+
+;; (default) inherited from parent profile "restrictive-extension"
+
+(allow consume-extension)
+
+(allow darwin-notification-post)
+
+(allow file-clone)
+
+(allow file-graft)
+
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read")
+		(require-any
+			(subpath "/System/Cryptexes")
+			(subpath "/private/preboot/Cryptexes")
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.mediaserverd.read")
+		(require-any
+			(extension "com.apple.security.exception.files.absolute-path.read-only")
+			(extension "com.apple.security.exception.files.absolute-path.read-write")
+			(extension "com.apple.security.exception.files.home-relative-path.read-only")
+			(extension "com.apple.security.exception.files.home-relative-path.read-write")
+			(require-all
+				(extension "com.apple.assets.read")
+				(require-any
+					(subpath "${HOME}/Library/Assets")
+					(subpath "/private/var/MobileAsset")
+				)
+			)
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.mediaserverd.read-write")
+		(require-any
+			(extension "com.apple.security.exception.files.absolute-path.read-write")
+			(extension "com.apple.security.exception.files.home-relative-path.read-write")
+		)
+	)
+)
+
+(allow file-link)
+(deny file-link
+	(require-all
+		(subpath "${HOME}/Media")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+
+(allow file-lock)
+
+(allow file-map-executable
+	(require-any
+		(subpath "/System/Cryptexes")
+		(subpath "/private/preboot/Cryptexes")
+	)
+)
+
+(allow file-read*
+	(with report)
+	(require-all
+		(literal "${HOME}/Media/PhotoData/Photos.sqlite*")
+		(process-attribute is-platform-binary)
+		(extension "com.apple.tcc.kTCCServicePhotos")
+	)
+)
+(allow file-read*
+	(require-all
+		(extension "com.apple.app-sandbox.read")
+		(require-any
+			(literal "${HOME}/Media/PhotoData/syncInfo.plist")
+			(require-any
+				(subpath "${HOME}/Media/PhotoData/CPLAssets")
+				(subpath "${HOME}/Media/PhotoData/Metadata")
+				(subpath "${HOME}/Media/PhotoData/Mutations")
+				(subpath "${HOME}/Media/PhotoData/Sync")
+				(subpath "${HOME}/Media/PhotoData/Thumbnails")
+			)
+			(subpath "${HOME}/Media/DCIM")
+			(subpath "${HOME}/Media/PhotoData/PhotoCloudSharingData")
+			(subpath "${HOME}/Media/PhotoStreamsData")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/private/var")
+		(subpath "${FRONT_USER_HOME}")
+		(require-any
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*/carrier\.plist$")
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*\.png$")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/private/var")
+		(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+/GeoServices($|/)")
+		(subpath "${FRONT_USER_HOME}")
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/System/Library/Carrier Bundles")
+		(require-any
+			(regex #"^/System/Library/Carrier Bundles/.*/carrier\.plist$")
+			(regex #"^/System/Library/Carrier Bundles/.*\.png$")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(extension "com.apple.assets.read")
+		(require-any
+			(subpath "${HOME}/Library/Assets")
+			(subpath "/private/var/MobileAsset")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(process-attribute is-apple-signed-executable)
+		(require-any
+			(literal "/System")
+			(literal "/private")
+			(literal "/private/preboot")
+		)
+	)
+)
+(allow file-read*
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/ConfigurationProfiles/EffectiveUserSettings.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.carrier.plist")
+		(literal "${FRONT_USER_HOME}/Library/UserConfigurationProfiles/EffectiveUserSettings.plist")
+		(literal "${HOME}/Library/Caches/Checkpoint.plist")
+		(literal "/private/preboot/cryptex1/current/RestoreVersion.plist")
+		(literal "/private/preboot/cryptex1/current/SystemVersion.plist")
+		(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles/EffectiveUserSettings.plist")
+		(subpath "${FRONT_USER_HOME}/Library/Caches/GeoServices")
+		(subpath "${FRONT_USER_HOME}/Library/Carrier Bundles/Overlay")
+		(subpath "${HOME}/Library/Caches/com.apple.keyboards")
+		(subpath "${HOME}/Library/Fonts")
+		(subpath "/")
+		(subpath "/Library/Audio/Tunings/Generic/Haptics")
+		(subpath "/System/Cryptexes")
+		(subpath "/private/preboot/Cryptexes")
+		(subpath "/private/var/containers/Data/System/com.apple.geod")
+	)
+)
+(deny file-read*
+	(require-any
+		(literal "${ANY_USER_HOME}/Library/Caches/GeoServices/tguid.bin")
+		(literal "/usr/sbin/fairplayd")
+		(subpath "${HOME}/Library/FairPlay")
+	)
+)
+
+(allow file-read-metadata
+	(with report)
+	(require-all
+		(literal "${HOME}/Media/PhotoData/Photos.sqlite*")
+		(process-attribute is-platform-binary)
+		(extension "com.apple.tcc.kTCCServicePhotos")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(extension "com.apple.app-sandbox.read")
+		(require-any
+			(literal "${HOME}/Media/PhotoData/syncInfo.plist")
+			(require-any
+				(subpath "${HOME}/Media/PhotoData/CPLAssets")
+				(subpath "${HOME}/Media/PhotoData/Metadata")
+				(subpath "${HOME}/Media/PhotoData/Mutations")
+				(subpath "${HOME}/Media/PhotoData/Sync")
+				(subpath "${HOME}/Media/PhotoData/Thumbnails")
+			)
+			(subpath "${HOME}/Media/DCIM")
+			(subpath "${HOME}/Media/PhotoData/PhotoCloudSharingData")
+			(subpath "${HOME}/Media/PhotoStreamsData")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "/private/var")
+		(subpath "${FRONT_USER_HOME}")
+		(require-any
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*/carrier\.plist$")
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*\.png$")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "/private/var")
+		(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+/GeoServices($|/)")
+		(subpath "${FRONT_USER_HOME}")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "/System/Library/Carrier Bundles")
+		(require-any
+			(regex #"^/System/Library/Carrier Bundles/.*/carrier\.plist$")
+			(regex #"^/System/Library/Carrier Bundles/.*\.png$")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(extension "com.apple.assets.read")
+		(require-any
+			(subpath "${HOME}/Library/Assets")
+			(subpath "/private/var/MobileAsset")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(process-attribute is-apple-signed-executable)
+		(require-any
+			(literal "${FRONT_USER_HOME}/Library/DeviceRegistry")
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+$")
+				(subpath "${FRONT_USER_HOME}")
+			)
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(process-attribute is-apple-signed-executable)
+		(require-any
+			(literal "/System")
+			(literal "/private")
+			(literal "/private/preboot")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/ConfigurationProfiles/EffectiveUserSettings.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.carrier.plist")
+		(literal "${FRONT_USER_HOME}/Library/UserConfigurationProfiles/EffectiveUserSettings.plist")
+		(literal "${HOME}")
+		(literal "${HOME}/Library/Caches/Checkpoint.plist")
+		(literal "${HOME}/Library/Preferences")
+		(literal "/private/preboot/cryptex1/current/RestoreVersion.plist")
+		(literal "/private/preboot/cryptex1/current/SystemVersion.plist")
+		(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles/EffectiveUserSettings.plist")
+		(subpath "${FRONT_USER_HOME}/Library/Caches/GeoServices")
+		(subpath "${FRONT_USER_HOME}/Library/Carrier Bundles")
+		(subpath "${FRONT_USER_HOME}/Library/Carrier Bundles/Overlay")
+		(subpath "${HOME}/Library/Caches/com.apple.keyboards")
+		(subpath "${HOME}/Library/Fonts")
+		(subpath "/")
+		(subpath "/Library/Audio/Tunings/Generic/Haptics")
+		(subpath "/System/Cryptexes")
+		(subpath "/private/preboot/Cryptexes")
+		(subpath "/private/var/containers/Data/System/com.apple.geod")
+	)
+)
+(deny file-read-metadata
+	(require-any
+		(literal "${ANY_USER_HOME}/Library/Caches/GeoServices/tguid.bin")
+		(literal "/usr/sbin/fairplayd")
+		(subpath "${HOME}/Library/FairPlay")
+	)
+)
+
+(allow file-test-existence
+	(require-all
+		(process-attribute is-apple-signed-executable)
+		(require-any
+			(literal "/System")
+			(literal "/private")
+			(literal "/private/preboot")
+		)
+	)
+)
+(allow file-test-existence
+	(require-any
+		(subpath "/")
+		(subpath "/System/Cryptexes")
+		(subpath "/private/preboot/Cryptexes")
+	)
+)
+
+(allow file-ungraft)
+
+(deny file-write*
+	(literal "${ANY_USER_HOME}/Library/Caches/GeoServices/tguid.bin")
+)
+
+(allow file-write-create
+	(require-all
+		(process-attribute is-apple-signed-executable)
+		(vnode-type DIRECTORY)
+		(require-any
+			(literal "${FRONT_USER_HOME}/Library/DeviceRegistry")
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+$")
+				(subpath "${FRONT_USER_HOME}")
+			)
+		)
+	)
+)
+(deny file-write-create
+	(literal "${ANY_USER_HOME}/Library/Caches/GeoServices/tguid.bin")
+)
+
+(deny file-write-setugid)
+
+(allow fs-quota*)
+
+(allow fs-snapshot-mount)
+
+(allow iokit-get-properties
+	(require-all
+		(iokit-property "Size")
+		(iokit-registry-entry-class "IOMedia")
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(iokit-registry-entry-class "IOPlatformDevice")
+		(require-any
+			(iokit-property "front-cam-offset-from-center")
+			(iokit-property "iommu-present")
+			(iokit-property "product-id")
+			(iokit-property "soc-generation")
+			(require-any
+				(iokit-property "disable-globe-map")
+				(iokit-property "multiuser-sessions")
+			)
+		)
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(iokit-registry-entry-class "IOService")
+		(require-any
+			(iokit-property "IOSurfaceAcceleratorCapabilitiesDict")
+			(iokit-property "software-behavior")
+		)
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(iokit-property "IOSurfaceAcceleratorCapabilitiesDict")
+		(iokit-registry-entry-class "IOService")
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(iokit-registry-entry-class "AppleJPEGDriver")
+		(require-any
+			(iokit-property "AppleJPEGNumCores")
+			(iokit-property "AppleJPEGSupportsAppleInterchangeFormats")
+			(iokit-property "AppleJPEGSupportsRSTLogging")
+		)
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(iokit-registry-entry-class "IOAcceleratorES")
+		(require-any
+			(iokit-property "BaseAddressAlignmentRequirement")
+			(require-any
+				(iokit-property "MetalPluginClassName")
+				(iokit-property "MetalPluginName")
+			)
+		)
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(iokit-property "DeviceProperties")
+		(require-any
+			(iokit-registry-entry-class "H11ANEIn")
+			(iokit-registry-entry-class "H1xANELoadBalancer")
+		)
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(iokit-registry-entry-class "AppleJPEGDriver")
+		(require-any
+			(iokit-property "AppleJPEGNumCores")
+			(iokit-property "AppleJPEGSupportsAppleInterchangeFormats")
+		)
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(iokit-property "ane-type")
+		(require-any
+			(iokit-registry-entry-class "AppleARMIODevice")
+			(iokit-registry-entry-class "IOPlatformExpertDevice")
+		)
+	)
+)
+
+(allow iokit-open-user-client
+	(require-all
+		(iokit-registry-entry-class "ANEClientHintsUserClient")
+		(%entitlement-is-bool-true "com.apple.private.ane.allow-set-client-hints")
+	)
+)
+(allow iokit-open-user-client
+	(require-all
+		(system-attribute virtual-device)
+		(iokit-registry-entry-class "IOSurfaceAcceleratorParavirtClient")
+	)
+)
+(allow iokit-open-user-client
+	(require-any
+		(iokit-connection "IOGPU")
+		(iokit-connection "IOGraphicsAccelerator2")
+		(iokit-registry-entry-class "AGXCommandQueue")
+		(iokit-registry-entry-class "AGXDevice")
+		(iokit-registry-entry-class "AGXDeviceUserClient")
+		(iokit-registry-entry-class "AGXSharedUserClient")
+		(iokit-registry-entry-class "AppleJPEGDriverUserClient")
+		(iokit-registry-entry-class "AppleKeyStoreUserClient")
+		(iokit-registry-entry-class "AppleVirtIONeuralEngineDeviceUserClient")
+		(iokit-registry-entry-class "H11ANEInDirectPathClient")
+		(iokit-registry-entry-class "H1xANELoadBalancerDirectPathClient")
+		(iokit-registry-entry-class "IOAccelContext")
+		(iokit-registry-entry-class "IOAccelContext2")
+		(iokit-registry-entry-class "IOAccelDevice")
+		(iokit-registry-entry-class "IOAccelDevice2")
+		(iokit-registry-entry-class "IOAccelSharedUserClient")
+		(iokit-registry-entry-class "IOAccelSharedUserClient2")
+		(iokit-registry-entry-class "IOAccelSubmitter2")
+		(iokit-registry-entry-class "IOGPUDeviceUserClient")
+		(iokit-registry-entry-class "IOMobileFramebufferUserClient")
+		(iokit-registry-entry-class "IOSurfaceAcceleratorClient")
+		(iokit-registry-entry-class "IOSurfaceRootUserClient")
+	)
+)
+
+(allow iokit-open-service)
+
+(allow iokit-set-properties
+	(require-all
+		(iokit-registry-entry-class "ANEClientHintsUserClient")
+		(%entitlement-is-bool-true "com.apple.private.ane.allow-set-client-hints")
+		(require-any
+			(iokit-property "ANEHintClientSessionStart")
+			(iokit-property "ANEHintClientSessionStop")
+		)
+	)
+)
+
+(allow ipc-posix-shm-read-data
+	(require-all
+		(ipc-posix-name "apple.shm.notification_center")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+
+(deny job-creation)
+
+(allow mach-bootstrap)
+
+(allow mach-cross-domain-lookup)
+
+(allow mach-derive-port)
+
+(allow mach-lookup
+	(require-all
+		(process-attribute is-apple-signed-executable)
+		(global-name "com.apple.system.notification_center")
+	)
+)
+(allow mach-lookup
+	(require-any
+		(global-name "com.apple.CameraOverlayAngel.application-service")
+		(global-name "com.apple.PersistentURLTranslator.Gatekeeper")
+		(global-name "com.apple.PointerUI.pointeruid.service")
+		(global-name "com.apple.TextInput")
+		(global-name "com.apple.TextInput.emoji")
+		(global-name "com.apple.TextInput.image-cache-server")
+		(global-name "com.apple.TextInput.lexicon-server")
+		(global-name "com.apple.TextInput.preferences")
+		(global-name "com.apple.TextInput.rdt")
+		(global-name "com.apple.TextInput.shortcuts")
+		(global-name "com.apple.airplay.apsynccontroller.xpc")
+		(global-name "com.apple.airplay.endpoint.xpc")
+		(global-name "com.apple.appleneuralengine")
+		(global-name "com.apple.assetsd.changehub")
+		(global-name "com.apple.assistant.analytics")
+		(global-name "com.apple.assistant.dictation")
+		(global-name "com.apple.audio.AURemoteIOServer")
+		(global-name "com.apple.audio.AudioComponentRegistrar")
+		(global-name "com.apple.audio.AudioSession")
+		(global-name "com.apple.audio.SystemSoundServer-iOS")
+		(global-name "com.apple.audio.hapticd")
+		(global-name "com.apple.audioanalyticsd")
+		(global-name "com.apple.coremedia.admin")
+		(global-name "com.apple.coremedia.bytestream.xpc")
+		(global-name "com.apple.coremedia.capturesession")
+		(global-name "com.apple.coremedia.capturesource")
+		(global-name "com.apple.coremedia.endpoint.xpc")
+		(global-name "com.apple.coremedia.endpointremotecontrolsession.xpc")
+		(global-name "com.apple.coremedia.externalstoragedevicemanager.xpc")
+		(global-name "com.apple.coremedia.figcontentkeyboss.xpc")
+		(global-name "com.apple.coremedia.mediaparserd.formatreader.xpc")
+		(global-name "com.apple.coremedia.mediaparserd.jsonparser.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.asset.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.assetcacheinspector.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.assetimagegenerator.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.audiodeviceclock.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.audioprocessingtap.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.bytestream.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.cpeprotector.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.customurlloader.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.figcontentkeyboss.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.figcontentkeysession.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.figcpecryptor.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.figmetriceventtimeline.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.formatreader.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.player.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.remaker.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.samplebufferaudiorenderer.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.samplebufferrendersynchronizer.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.samplegenerator.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.sandboxserver.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.videocompositor.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.videoqueue")
+		(global-name "com.apple.coremedia.mediaplaybackd.videotarget.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.visualcontext.xpc")
+		(global-name "com.apple.coremedia.remotequeue")
+		(global-name "com.apple.coremedia.routediscoverer.xpc")
+		(global-name "com.apple.coremedia.routingcontext.xpc")
+		(global-name "com.apple.coremedia.routingsessionmanager.xpc")
+		(global-name "com.apple.coremedia.sandboxserver")
+		(global-name "com.apple.coremedia.sandboxserver.xpc")
+		(global-name "com.apple.coremedia.sts")
+		(global-name "com.apple.coremedia.systemcontroller.xpc")
+		(global-name "com.apple.coremedia.videocodecd.compressionsession")
+		(global-name "com.apple.coremedia.videocodecd.compressionsession.xpc")
+		(global-name "com.apple.coremedia.videocodecd.decompressionsession")
+		(global-name "com.apple.coremedia.videocodecd.decompressionsession.xpc")
+		(global-name "com.apple.coremedia.volumecontroller.xpc")
+		(global-name "com.apple.cvhwa.xpc")
+		(global-name "com.apple.cvmsServ")
+		(global-name "com.apple.fontservicesd")
+		(global-name "com.apple.frontboard.systemappservices")
+		(global-name "com.apple.geoanalyticsd")
+		(global-name "com.apple.geod")
+		(global-name "com.apple.gpumemd.source")
+		(global-name "com.apple.inputanalyticsd")
+		(global-name "com.apple.inputservice.input-ui-host")
+		(global-name "com.apple.itunescloudd.xpc")
+		(global-name "com.apple.itunesstored.xpc")
+		(global-name "com.apple.locationd.registration")
+		(global-name "com.apple.locationd.spi")
+		(global-name "com.apple.locationd.synchronous")
+		(global-name "com.apple.logd")
+		(global-name "com.apple.logd.events")
+		(global-name "com.apple.mediaanalysisd.analysis")
+		(global-name "com.apple.mediaexperience.endpoint.xpc")
+		(global-name "com.apple.mediaexperience.systemmediacastingcontroller.xpc")
+		(global-name "com.apple.mediaremoted.xpc")
+		(global-name "com.apple.mediaserverd")
+		(global-name "com.apple.mobileasset.autoasset")
+		(global-name "com.apple.mobileassetd")
+		(global-name "com.apple.mobileassetd.v2")
+		(global-name "com.apple.mobilecheckpoint.checkpointd")
+		(global-name "com.apple.nano.nanoregistry.paireddeviceregistry")
+		(global-name "com.apple.nanomaps.xpc.GeoServices")
+		(global-name "com.apple.pairedsyncd.syncstate")
+		(global-name "com.apple.pegasus")
+		(global-name "com.apple.photos.service")
+		(global-name "com.apple.powerlog.plxpclogger.xpc")
+		(global-name "com.apple.privacyaccountingd")
+		(global-name "com.apple.springboard.backgroundappservices")
+		(global-name "com.apple.springboard.services")
+		(global-name "com.apple.tccd")
+		(global-name "com.apple.timesync.expositor")
+		(global-name "com.apple.timesync.manager")
+		(global-name "com.apple.timesync.ptp.manager")
+		(xpc-service-name "com.apple.AGXCompilerService*")
+		(xpc-service-name "com.apple.ImageIOXPCService")
+		(xpc-service-name "com.apple.MTLCompilerService")
+		(xpc-service-name "com.apple.audio.AudioConverterService")
+		(xpc-service-name "com.apple.audio.AudioConverterService.HighCapacity")
+		(xpc-service-name "com.apple.audio.analytics.service")
+		(xpc-service-name "com.apple.intents.intents-helper")
+	)
+)
+
+(allow mach-task-exception-port-set)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(allow mach-task-special-port*)
+
+(allow necp-client-open)
+
+(allow nvram*)
+
+(allow process-codesigning)
+
+(allow process-info-sandbox-container)
+
+(allow process-iopolicy*)
+
+(allow sandbox-check)
+
+(allow signal
+	(target self)
+)
+
+(allow socket-ioctl)
+
+(allow socket-option-get)
+
+(allow socket-option-set)
+
+(allow syscall-unix)
+
+(allow syscall-mach)
+
+(allow syscall-mig)
+
+(allow sysctl-read
+	(require-all
+		(sysctl-name "kern.bootsessionuuid")
+		(signing-identifier "com.apple.*")
+	)
+)
+
+(allow system-fcntl)
+
+(deny system-kas-info)
+
+(allow system-mac-syscall)
+
+(allow system-memorystatus-control)
+
+(allow system-necp-client-action)
+
+(allow system-privilege)
+
+(allow user-preference-read
+	(require-all
+		(preference-domain "com.apple.itunesstored")
+		(process-attribute is-apple-signed-executable)
+		(require-not (%entitlement-is-bool-true "com.apple.itunesstored.private"))
+	)
+)
+(allow user-preference-read
+	(require-any
+		(preference-domain "com.apple.AppSupport")
+		(preference-domain "com.apple.GEO")
+		(preference-domain "com.apple.Metal")
+		(preference-domain "com.apple.MobileAsset")
+		(preference-domain "com.apple.NanoRegistry")
+		(preference-domain "com.apple.UIKit")
+		(preference-domain "com.apple.assistant.support")
+		(preference-domain "com.apple.avfoundation")
+		(preference-domain "com.apple.carrier")
+		(preference-domain "com.apple.coreaudio")
+		(preference-domain "com.apple.coremedia")
+		(preference-domain "com.apple.corevideo")
+		(preference-domain "com.apple.demo-settings")
+		(preference-domain "com.apple.iokit.IOMobileGraphicsFamily")
+		(preference-domain "com.apple.locationd")
+		(preference-domain "com.apple.logging")
+		(preference-domain "com.apple.mobileipod")
+		(preference-domain "com.apple.opengl")
+		(preference-domain "com.apple.pairedsync")
+	)
+)
+
+(allow managed-preference-read
+	(require-all
+		(preference-domain "com.apple.itunesstored")
+		(process-attribute is-apple-signed-executable)
+		(require-not (%entitlement-is-bool-true "com.apple.itunesstored.private"))
+	)
+)
+(allow managed-preference-read
+	(require-any
+		(preference-domain "com.apple.AppSupport")
+		(preference-domain "com.apple.GEO")
+		(preference-domain "com.apple.Metal")
+		(preference-domain "com.apple.MobileAsset")
+		(preference-domain "com.apple.NanoRegistry")
+		(preference-domain "com.apple.UIKit")
+		(preference-domain "com.apple.assistant.support")
+		(preference-domain "com.apple.avfoundation")
+		(preference-domain "com.apple.carrier")
+		(preference-domain "com.apple.coreaudio")
+		(preference-domain "com.apple.coremedia")
+		(preference-domain "com.apple.corevideo")
+		(preference-domain "com.apple.demo-settings")
+		(preference-domain "com.apple.iokit.IOMobileGraphicsFamily")
+		(preference-domain "com.apple.locationd")
+		(preference-domain "com.apple.logging")
+		(preference-domain "com.apple.mobileipod")
+		(preference-domain "com.apple.opengl")
+		(preference-domain "com.apple.pairedsync")
+	)
+)
+
+(allow exception-entitlement)
+
+(allow process-exec-update-label)

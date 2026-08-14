@@ -1,0 +1,509 @@
+(version 1)
+(%extends-builtin "baseline")
+(enable-profile-flag "common-rules")
+(enable-profile-flag "common-syscall-rules")
+(enable-profile-flag "common-apple-internal-rules")
+(enable-profile-flag "common-apple-signed-executable-rules")
+(enable-profile-flag "common-mach-lookups")
+(enable-profile-flag "common-sysctl-rules")
+(enable-profile-flag "common-pluginkit-support")
+(enable-profile-flag "generic-sandbox-extension-support")
+(enable-profile-flag "common-debugging-rules")
+(enable-profile-flag "common-device-access")
+(enable-profile-flag "common-preferences-rules")
+(enable-profile-flag "common-mobilegestalt-rules")
+(enable-profile-flag "common-containermanagerd-rules")
+(enable-profile-flag "common-system-logging-rules")
+(enable-profile-flag "common-managed-configuration-read-rules")
+(enable-profile-flag "common-exception-entitlement-rules")
+
+;; (default) inherited from parent profile "baseline"
+
+(allow consume-extension)
+
+(allow darwin-notification-post)
+
+(allow dynamic-code-generation)
+
+(allow file-clone)
+
+(allow file-graft)
+
+(allow file-issue-extension
+	(extension-class "com.apple.tcc.*")
+)
+(deny file-issue-extension
+	(require-all
+		(require-not (extension "com.apple.app-sandbox.read"))
+		(require-not (extension "com.apple.app-sandbox.read-write"))
+		(require-not (extension "com.apple.security.exception.files.absolute-path.read-only"))
+		(require-not (extension "com.apple.security.exception.files.absolute-path.read-write"))
+		(require-any
+			(require-any
+				(literal "/System/Library/Caches/apticket.der")
+				(subpath "/System/Library/Caches/com.apple.factorydata")
+				(subpath "/System/Library/Caches/com.apple.kernelcaches")
+			)
+			(require-any
+				(literal "/usr/standalone/firmware/apticket.der")
+				(subpath "/private/var/hardware/FactoryData")
+			)
+		)
+	)
+)
+
+(allow file-link)
+
+(allow file-lock)
+
+(allow file-map-executable
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-map-executable
+	(require-all
+		(system-attribute carrier-build)
+		(require-any
+			(subpath "/AppleInternal")
+			(subpath "/usr/local/lib")
+		)
+	)
+)
+
+(allow file-read*)
+(deny file-read*
+	(require-any
+		(literal "/System/Library/Caches/apticket.der")
+		(literal "/usr/standalone/firmware/apticket.der")
+		(subpath "/System/Library/Caches/com.apple.factorydata")
+		(subpath "/System/Library/Caches/com.apple.kernelcaches")
+		(subpath "/private/var/hardware/FactoryData")
+	)
+)
+
+(allow file-test-existence)
+
+(allow file-ungraft)
+
+(allow file-write*
+	(require-all
+		(subpath "/private/var")
+		(subpath "${FRONT_USER_HOME}")
+		(require-any
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+/CompanionSync/(nms\.)?com\.apple\.private\.alloy\.tccd\.sync")
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+/com\.apple\.tccd($|/)")
+		)
+	)
+)
+(allow file-write*
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync")
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync/statistics.db")
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync/statistics.db-journal")
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync/statistics.db-shm")
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync/statistics.db-wal")
+		(literal "${HOME}/Library/Logs/awd/awd-tccd.log*")
+		(subpath "${FRONT_USER_HOME}/Library/Logs/CompanionSync/TransportLogs")
+		(subpath "${FRONT_USER_HOME}/Library/Logs/CrashReporter/DiagnosticLogs/CompanionSync/TransportLogs")
+		(subpath "${HOME}/Library/TCC")
+		(subpath "/private/var/mobile/tmp/com.apple.tccd")
+		(subpath "/private/var/tmp/com.apple.tccd")
+	)
+)
+
+(allow file-write-create
+	(require-all
+		(subpath "/private/var")
+		(subpath "${FRONT_USER_HOME}")
+		(require-any
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+/CompanionSync/(nms\.)?com\.apple\.private\.alloy\.tccd\.sync")
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+/com\.apple\.tccd($|/)")
+		)
+	)
+)
+(allow file-write-create
+	(require-all
+		(vnode-type DIRECTORY)
+		(require-any
+			(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync")
+			(literal "${FRONT_USER_HOME}/Library/Logs/CrashReporter/DiagnosticLogs")
+			(literal "${FRONT_USER_HOME}/Library/Logs/CrashReporter/DiagnosticLogs/CompanionSync")
+			(literal "${HOME}/Library/Logs/awd")
+			(require-all
+				(process-attribute is-apple-signed-executable)
+				(require-any
+					(literal "${FRONT_USER_HOME}/Library/DeviceRegistry")
+					(require-all
+						(subpath "/private/var")
+						(subpath "${FRONT_USER_HOME}")
+						(require-any
+							(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+$")
+							(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+/CompanionSync$")
+						)
+					)
+				)
+			)
+			(require-all
+				(subpath "/private/var")
+				(subpath "${FRONT_USER_HOME}")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+/CompanionSync$")
+			)
+		)
+	)
+)
+(allow file-write-create
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync")
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync/statistics.db")
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync/statistics.db-journal")
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync/statistics.db-shm")
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync/statistics.db-wal")
+		(literal "${HOME}/Library/Logs/awd/awd-tccd.log*")
+		(subpath "${FRONT_USER_HOME}/Library/Logs/CompanionSync/TransportLogs")
+		(subpath "${FRONT_USER_HOME}/Library/Logs/CrashReporter/DiagnosticLogs/CompanionSync/TransportLogs")
+		(subpath "${HOME}/Library/TCC")
+		(subpath "/private/var/mobile/tmp/com.apple.tccd")
+		(subpath "/private/var/tmp/com.apple.tccd")
+	)
+)
+
+(allow file-write-mode
+	(require-all
+		(subpath "/private/var")
+		(subpath "${FRONT_USER_HOME}")
+		(require-any
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+/CompanionSync/(nms\.)?com\.apple\.private\.alloy\.tccd\.sync")
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+/com\.apple\.tccd($|/)")
+		)
+	)
+)
+(allow file-write-mode
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(require-all
+				(subpath "${FRONT_USER_HOME}")
+				(require-any
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+/CompanionSync$")
+					(subpath "/private/var/tmp/com.apple.tccd")
+				)
+			)
+			(subpath "/private/var/tmp/com.apple.tccd")
+		)
+	)
+)
+(allow file-write-mode
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync")
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync/statistics.db")
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync/statistics.db-journal")
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync/statistics.db-shm")
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync/statistics.db-wal")
+		(literal "${HOME}/Library/Logs/awd/awd-tccd.log*")
+		(subpath "${FRONT_USER_HOME}/Library/Logs/CompanionSync/TransportLogs")
+		(subpath "${FRONT_USER_HOME}/Library/Logs/CrashReporter/DiagnosticLogs/CompanionSync/TransportLogs")
+		(subpath "${HOME}/Library/TCC")
+		(subpath "/private/var/mobile/tmp/com.apple.tccd")
+	)
+)
+
+(allow file-write-owner
+	(require-all
+		(subpath "/private/var")
+		(subpath "${FRONT_USER_HOME}")
+		(require-any
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+/CompanionSync/(nms\.)?com\.apple\.private\.alloy\.tccd\.sync")
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+/com\.apple\.tccd($|/)")
+		)
+	)
+)
+(allow file-write-owner
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(require-all
+				(subpath "${FRONT_USER_HOME}")
+				(require-any
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+/CompanionSync$")
+					(subpath "/private/var/tmp/com.apple.tccd")
+				)
+			)
+			(subpath "/private/var/tmp/com.apple.tccd")
+		)
+	)
+)
+(allow file-write-owner
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync")
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync/statistics.db")
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync/statistics.db-journal")
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync/statistics.db-shm")
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync/statistics.db-wal")
+		(literal "${HOME}/Library/Logs/awd/awd-tccd.log*")
+		(subpath "${FRONT_USER_HOME}/Library/Logs/CompanionSync/TransportLogs")
+		(subpath "${FRONT_USER_HOME}/Library/Logs/CrashReporter/DiagnosticLogs/CompanionSync/TransportLogs")
+		(subpath "${HOME}/Library/TCC")
+		(subpath "/private/var/mobile/tmp/com.apple.tccd")
+	)
+)
+
+(deny file-write-setugid)
+
+(allow file-write-unlink
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(subpath "/private/var")
+		(subpath "${FRONT_USER_HOME}")
+		(require-any
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+/CompanionSync/(nms\.)?com\.apple\.private\.alloy\.tccd\.sync")
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+/com\.apple\.tccd($|/)")
+		)
+	)
+)
+(allow file-write-unlink
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync")
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync/statistics.db")
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync/statistics.db-journal")
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync/statistics.db-shm")
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync/statistics.db-wal")
+		(literal "${HOME}/Library/Logs/awd/awd-tccd.log*")
+		(subpath "${FRONT_USER_HOME}/Library/Logs/CompanionSync/TransportLogs")
+		(subpath "${FRONT_USER_HOME}/Library/Logs/CrashReporter/DiagnosticLogs/CompanionSync/TransportLogs")
+		(subpath "${HOME}/Library/TCC")
+		(subpath "/private/var/mobile/tmp/com.apple.tccd")
+		(subpath "/private/var/tmp/com.apple.tccd")
+	)
+)
+
+(allow file-write-xattr
+	(require-all
+		(xattr "com.apple.metadata:com_apple_backup_excludeItem")
+		(subpath "/private/var")
+		(subpath "${FRONT_USER_HOME}")
+		(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+/CompanionSync$")
+	)
+)
+(allow file-write-xattr
+	(require-all
+		(subpath "/private/var")
+		(subpath "${FRONT_USER_HOME}")
+		(require-any
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+/CompanionSync/(nms\.)?com\.apple\.private\.alloy\.tccd\.sync")
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+/com\.apple\.tccd($|/)")
+		)
+	)
+)
+(allow file-write-xattr
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync")
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync/statistics.db")
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync/statistics.db-journal")
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync/statistics.db-shm")
+		(literal "${FRONT_USER_HOME}/Library/Logs/CompanionSync/statistics.db-wal")
+		(literal "${HOME}/Library/Logs/awd/awd-tccd.log*")
+		(subpath "${FRONT_USER_HOME}/Library/Logs/CompanionSync/TransportLogs")
+		(subpath "${FRONT_USER_HOME}/Library/Logs/CrashReporter/DiagnosticLogs/CompanionSync/TransportLogs")
+		(subpath "${HOME}/Library/TCC")
+		(subpath "/private/var/mobile/tmp/com.apple.tccd")
+		(subpath "/private/var/tmp/com.apple.tccd")
+	)
+)
+
+(allow fs-quota*)
+
+(allow fs-snapshot-mount)
+
+(allow generic-issue-extension
+	(extension-class "com.apple.tcc.*")
+)
+
+(allow iokit-get-properties)
+
+(allow iokit-open-user-client
+	(require-any
+		(extension "com.apple.security.exception.iokit-user-client-class")
+		(iokit-registry-entry-class "AppleKeyStoreUserClient")
+		(iokit-registry-entry-class "RootDomainUserClient")
+	)
+)
+
+(allow iokit-open-service)
+
+(allow ipc-posix-sem*
+	(ipc-posix-name "com.apple.tccd")
+)
+
+(allow ipc-posix-shm-read-data
+	(require-all
+		(ipc-posix-name "apple.shm.notification_center")
+		(require-not (%entitlement-is-bool-true "com.apple.security.on-demand-install-capable"))
+	)
+)
+
+(deny job-creation)
+
+(deny lsopen
+	(profile-flag "deny-lsopen")
+)
+
+(allow mach-bootstrap)
+
+(allow mach-cross-domain-lookup)
+
+(allow mach-derive-port)
+
+(allow mach-lookup
+	(require-all
+		(global-name "com.apple.system.notification_center")
+		(%entitlement-is-bool-true "com.apple.security.on-demand-install-capable")
+	)
+)
+(allow mach-lookup
+	(require-any
+		(extension "com.apple.security.exception.mach-lookup.global-name")
+		(extension "com.apple.security.exception.mach-lookup.local-name")
+		(global-name "com.apple.FileCoordination")
+		(global-name "com.apple.PowerManagement.control")
+		(global-name "com.apple.SBUserNotification")
+		(global-name "com.apple.appconduitd.application-manager")
+		(global-name "com.apple.appconduitd.device-connection")
+		(global-name "com.apple.appprotectiond.guard")
+		(global-name "com.apple.appprotectiond.read")
+		(global-name "com.apple.assertiond.applicationstateconnection")
+		(global-name "com.apple.awdd")
+		(global-name "com.apple.backboard.systemservices")
+		(global-name "com.apple.companionappd")
+		(global-name "com.apple.frontboard.systemappservices")
+		(global-name "com.apple.iconservices")
+		(global-name "com.apple.iconservices.store")
+		(global-name "com.apple.identityservicesd.embedded.auth")
+		(global-name "com.apple.iokit.powerdxpc")
+		(global-name "com.apple.librariand")
+		(global-name "com.apple.lsd.advertisingidentifiers")
+		(global-name "com.apple.lsd.openurl")
+		(global-name "com.apple.marco")
+		(global-name "com.apple.mobile.keybagd.UserManager.xpc")
+		(global-name "com.apple.mobile.keybagd.xpc")
+		(global-name "com.apple.nano.nanoregistry.paireddeviceregistry")
+		(global-name "com.apple.pairedsyncd.syncstate")
+		(global-name "com.apple.pluginkit.pkd")
+		(global-name "com.apple.powerlog.plxpclogger.xpc")
+		(global-name "com.apple.springboard.backgroundappservices")
+		(global-name "com.apple.springboard.services")
+		(global-name "com.apple.tccd")
+		(global-name "com.apple.timed.xpc")
+		(global-name "com.apple.usernotifications.listener")
+		(global-name "com.apple.usernotifications.usernotificationservice")
+		(xpc-service-name "*")
+	)
+)
+(deny mach-lookup
+	(require-any
+		(xpc-service-name "com.apple.CoreGraphics.CGPDFService")
+		(xpc-service-name "com.apple.WebKit.*")
+	)
+)
+
+(allow mach-register
+	(require-any
+		(extension "com.apple.security.exception.mach-register.global-name")
+		(extension "com.apple.security.exception.mach-register.local-name")
+	)
+)
+
+(allow mach-task-exception-port-set)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(allow mach-task-special-port*)
+
+(allow necp-client-open)
+
+(allow nvram*)
+
+(allow process-codesigning)
+
+(allow process-info*)
+
+(allow process-iopolicy*)
+
+(allow sandbox-check)
+
+(allow signal)
+
+(allow socket-ioctl)
+
+(allow socket-option-get)
+
+(allow socket-option-set)
+
+(allow syscall-unix)
+
+(allow syscall-mach)
+
+(allow syscall-mig)
+
+(allow sysctl-read)
+
+(allow system-fcntl)
+
+(deny system-kas-info)
+
+(allow system-mac-syscall)
+
+(allow system-memorystatus-control)
+
+(allow system-necp-client-action)
+
+(allow system-privilege)
+
+(allow user-preference-read
+	(require-any
+		(preference-domain "com.apple.NanoRegistry")
+		(preference-domain "com.apple.companionsync")
+		(preference-domain "com.apple.conference")
+		(preference-domain "com.apple.demo-settings")
+		(preference-domain "com.apple.ids")
+		(preference-domain "com.apple.logging")
+		(preference-domain "com.apple.marco")
+		(preference-domain "com.apple.pairedsync")
+		(preference-domain "com.apple.springboard")
+	)
+)
+
+(allow managed-preference-read
+	(require-any
+		(preference-domain "com.apple.NanoRegistry")
+		(preference-domain "com.apple.companionsync")
+		(preference-domain "com.apple.conference")
+		(preference-domain "com.apple.demo-settings")
+		(preference-domain "com.apple.ids")
+		(preference-domain "com.apple.logging")
+		(preference-domain "com.apple.marco")
+		(preference-domain "com.apple.pairedsync")
+		(preference-domain "com.apple.springboard")
+	)
+)
+
+(allow exception-entitlement)
+
+(allow process-exec-update-label)

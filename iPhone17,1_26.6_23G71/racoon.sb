@@ -1,0 +1,298 @@
+(version 1)
+(deny default)
+
+(allow file-ioctl
+	(require-any
+		(literal "/dev/aes_0")
+		(literal "/dev/dtracehelper")
+		(literal "/dev/sha1_0")
+		(literal "/private/etc/master.passwd")
+		(literal "/private/var/preferences/SystemConfiguration/com.apple.ipsec.plist")
+		(subpath "/private/etc/racoon")
+		(subpath "/private/var/run/racoon")
+	)
+)
+
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read")
+		(require-any
+			(subpath "/System/Cryptexes")
+			(subpath "/private/preboot/Cryptexes")
+		)
+	)
+)
+
+(allow file-read*
+	(require-all
+		(file-mode #o0004)
+		(require-any
+			(subpath "/System")
+			(subpath "/usr/lib")
+			(subpath "/usr/sbin")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(require-not (subpath "/usr/appleinternal/lib"))
+		(require-not (subpath "/usr/local/lib"))
+		(require-any
+			(require-all
+				(literal "/System")
+				(process-attribute is-apple-signed-executable)
+			)
+			(require-all
+				(literal "/private")
+				(process-attribute is-apple-signed-executable)
+			)
+			(require-all
+				(literal "/private/preboot")
+				(process-attribute is-apple-signed-executable)
+			)
+		)
+	)
+)
+(allow file-read*
+	(require-any
+		(extension "com.apple.sandbox.executable")
+		(literal "/AppleInternal/Library/Preferences/Logging/Subsystems/com.apple.networkextension.plist")
+		(literal "/Library/Managed Preferences")
+		(literal "/Library/Managed Preferences/mobile")
+		(literal "/Library/Preferences")
+		(literal "/dev/aes_0")
+		(literal "/dev/dtracehelper")
+		(literal "/dev/null")
+		(literal "/dev/random")
+		(literal "/dev/sha1_0")
+		(literal "/dev/urandom")
+		(literal "/dev/zero")
+		(literal "/private/etc/master.passwd")
+		(literal "/private/preboot/cryptex1/current/RestoreVersion.plist")
+		(literal "/private/preboot/cryptex1/current/SystemVersion.plist")
+		(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/com.apple.MobileGestalt.plist")
+		(literal "/private/var/db/DarwinDirectory/local/recordStore.data")
+		(literal "/private/var/db/icu")
+		(literal "/private/var/log/racoon.log")
+		(literal "/private/var/run/racoon.pid")
+		(literal "/private/var/run/racoon.sock")
+		(subpath "/")
+		(subpath "/System/Cryptexes")
+		(subpath "/private/etc/racoon")
+		(subpath "/private/preboot/Cryptexes")
+		(subpath "/private/var/Managed Preferences/mobile")
+		(subpath "/private/var/db/timezone")
+		(subpath "/private/var/preferences")
+		(subpath "/private/var/root")
+		(subpath "/private/var/run/racoon")
+		(subpath "/usr/share")
+	)
+)
+
+(allow file-read-metadata
+	(require-all
+		(file-mode #o0004)
+		(require-any
+			(subpath "/System")
+			(subpath "/usr/lib")
+			(subpath "/usr/sbin")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(require-not (subpath "/usr/appleinternal/lib"))
+		(require-not (subpath "/usr/local/lib"))
+		(require-any
+			(require-all
+				(literal "/System")
+				(process-attribute is-apple-signed-executable)
+			)
+			(require-all
+				(literal "/private")
+				(process-attribute is-apple-signed-executable)
+			)
+			(require-all
+				(literal "/private/preboot")
+				(process-attribute is-apple-signed-executable)
+			)
+		)
+	)
+)
+(allow file-read-metadata
+	(require-any
+		(extension "com.apple.sandbox.executable")
+		(literal "/AppleInternal/Library/Preferences/Logging/Subsystems/com.apple.networkextension.plist")
+		(literal "/Library/Managed Preferences")
+		(literal "/Library/Managed Preferences/mobile")
+		(literal "/Library/Preferences")
+		(literal "/dev/aes_0")
+		(literal "/dev/dtracehelper")
+		(literal "/dev/null")
+		(literal "/dev/random")
+		(literal "/dev/sha1_0")
+		(literal "/dev/urandom")
+		(literal "/dev/zero")
+		(literal "/etc")
+		(literal "/private/etc/localtime")
+		(literal "/private/etc/master.passwd")
+		(literal "/private/preboot/cryptex1/current/RestoreVersion.plist")
+		(literal "/private/preboot/cryptex1/current/SystemVersion.plist")
+		(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/com.apple.MobileGestalt.plist")
+		(literal "/private/var/db/DarwinDirectory/local/recordStore.data")
+		(literal "/private/var/db/icu")
+		(literal "/private/var/log/racoon.log")
+		(literal "/private/var/run/racoon.pid")
+		(literal "/private/var/run/racoon.sock")
+		(literal "/tmp")
+		(literal "/var")
+		(subpath "/")
+		(subpath "/System/Cryptexes")
+		(subpath "/private/etc/racoon")
+		(subpath "/private/preboot/Cryptexes")
+		(subpath "/private/var/Managed Preferences/mobile")
+		(subpath "/private/var/db/timezone")
+		(subpath "/private/var/preferences")
+		(subpath "/private/var/root")
+		(subpath "/private/var/run/racoon")
+		(subpath "/usr/share")
+	)
+)
+
+(allow file-write*
+	(require-all
+		(subpath "/cores")
+		(require-not (file-mode #o0000))
+	)
+)
+(allow file-write*
+	(require-any
+		(literal "/private/var/log/racoon.log")
+		(literal "/private/var/run/racoon.pid")
+		(literal "/private/var/run/racoon.sock")
+	)
+)
+
+(allow file-write-data
+	(require-all
+		(subpath "/cores")
+		(require-not (file-mode #o0000))
+	)
+)
+(allow file-write-data
+	(require-any
+		(literal "/dev/aes_0")
+		(literal "/dev/dtracehelper")
+		(literal "/dev/null")
+		(literal "/dev/sha1_0")
+		(literal "/dev/zero")
+		(literal "/private/var/log/racoon.log")
+		(literal "/private/var/run/racoon.pid")
+		(literal "/private/var/run/racoon.sock")
+	)
+)
+
+(allow iokit-open-user-client
+	(iokit-registry-entry-class "RootDomainUserClient")
+)
+
+(allow ipc-posix-shm-read-data
+	(require-any
+		(ipc-posix-name "apple.cfprefs.*")
+		(ipc-posix-name "apple.shm.notification_center")
+	)
+)
+
+(allow mach-lookup
+	(require-all
+		(require-not (xpc-service-name "com.apple.WebKit.*"))
+		(require-any
+			(global-name "com.apple.cfprefsd.agent")
+			(global-name "com.apple.diagnosticd")
+			(global-name "com.apple.logd")
+			(global-name "com.apple.system.DirectoryService.libinfo_v1")
+			(local-name "com.apple.cfprefsd.agent")
+			(require-any
+				(global-name "com.apple.cfprefsd.daemon")
+				(global-name "com.apple.cfprefsd.daemon.system")
+			)
+			(xpc-service-name "*")
+		)
+	)
+)
+(allow mach-lookup
+	(require-any
+		(global-name "com.apple.SystemConfiguration.configd")
+		(global-name "com.apple.aggregated")
+		(global-name "com.apple.commcenter.xpc")
+		(global-name "com.apple.nehelper")
+		(global-name "com.apple.ocspd")
+		(global-name "com.apple.securityd")
+		(global-name "com.apple.system.libinfo.muser")
+		(global-name "com.apple.system.logger")
+		(global-name "com.apple.system.notification_center")
+		(global-name "com.apple.trustd")
+	)
+)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(allow network*
+	(require-any
+		(literal "/private/var/run/racoon.sock")
+		(local udp "*:4500")
+		(local udp "*:500")
+		(remote udp "*:*")
+	)
+)
+
+(allow network-outbound
+	(require-any
+		(control-name "com.apple.flow-divert")
+		(control-name "com.apple.net.ipsec_control")
+		(literal "/private/var/run/asl_input")
+		(literal "/private/var/run/racoon.sock")
+		(literal "/private/var/run/syslog")
+		(local udp "*:4500")
+		(local udp "*:500")
+		(remote udp "*:*")
+	)
+)
+
+(allow signal
+	(target self)
+)
+
+(allow sysctl*
+	(require-all
+		(require-not (sysctl-name "vm.footprint_suspend"))
+		(require-not (sysctl-name "vm.task_no_footprint_for_debug"))
+		(require-not (sysctl-name "net.inet.ipsec.debug"))
+		(require-any
+			(sysctl-name "kern.ipc.maxsockbuf")
+			(sysctl-name "net.inet.ipsec.esp_port")
+		)
+	)
+)
+
+(allow sysctl-read)
+
+(allow system-info
+	(info-type "net.link.addr")
+)
+
+(allow system-socket)
+
+(allow managed-preference-read
+	(preference-domain "kCFPreferencesAnyApplication")
+)

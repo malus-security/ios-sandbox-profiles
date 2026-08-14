@@ -1,0 +1,463 @@
+(version 1)
+(%extends-builtin "baseline")
+(enable-profile-flag "autobox-client")
+(enable-profile-flag "common-rules")
+(enable-profile-flag "common-syscall-rules")
+(enable-profile-flag "common-apple-internal-rules")
+(enable-profile-flag "common-apple-signed-executable-rules")
+(enable-profile-flag "common-mach-lookups")
+(enable-profile-flag "common-sysctl-rules")
+(enable-profile-flag "common-pluginkit-support")
+(enable-profile-flag "generic-sandbox-extension-support")
+(enable-profile-flag "common-debugging-rules")
+(enable-profile-flag "common-device-access")
+(enable-profile-flag "common-preferences-rules")
+(enable-profile-flag "common-mobilegestalt-rules")
+(enable-profile-flag "common-containermanagerd-rules")
+(enable-profile-flag "common-system-logging-rules")
+(enable-profile-flag "common-managed-configuration-read-rules")
+(enable-profile-flag "common-exception-entitlement-rules")
+
+;; (default) inherited from parent profile "baseline"
+
+(allow consume-extension)
+
+(allow darwin-notification-post)
+
+(allow dynamic-code-generation)
+
+(allow file-clone)
+
+(allow file-graft)
+
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read")
+		(require-any
+			(subpath "${PROCESS_TEMP_DIR}/com.apple.ptpd")
+			(subpath "/private/var/tmp/com.apple.ptpd")
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read-write")
+		(require-any
+			(subpath "${PROCESS_TEMP_DIR}/com.apple.ptpd")
+			(subpath "/private/var/tmp/com.apple.ptpd")
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.aned.read-only")
+		(require-any
+			(subpath "${PROCESS_TEMP_DIR}/com.apple.ptpd")
+			(subpath "/private/var/tmp/com.apple.ptpd")
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.mediaserverd.read-write")
+		(require-any
+			(subpath "${PROCESS_TEMP_DIR}/com.apple.ptpd")
+			(subpath "/private/var/tmp/com.apple.ptpd")
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.mediaserverd.read")
+		(require-any
+			(require-any
+				(subpath "${PROCESS_TEMP_DIR}/com.apple.ptpd")
+				(subpath "/private/var/tmp/com.apple.ptpd")
+			)
+			(subpath "${HOME}/Library/Caches/com.apple.metal")
+			(subpath "${HOME}/Library/Caches/com.apple.ptpd")
+			(subpath "${HOME}/Media/DCIM")
+			(subpath "${HOME}/Media/PhotoData")
+			(subpath "${HOME}/Media/Photos")
+		)
+	)
+)
+(deny file-issue-extension
+	(require-all
+		(require-not (extension "com.apple.app-sandbox.read"))
+		(require-not (extension "com.apple.app-sandbox.read-write"))
+		(require-not (extension "com.apple.security.exception.files.absolute-path.read-only"))
+		(require-not (extension "com.apple.security.exception.files.absolute-path.read-write"))
+		(require-any
+			(require-any
+				(literal "/System/Library/Caches/apticket.der")
+				(subpath "/System/Library/Caches/com.apple.factorydata")
+				(subpath "/System/Library/Caches/com.apple.kernelcaches")
+			)
+			(require-any
+				(literal "/usr/standalone/firmware/apticket.der")
+				(subpath "/private/var/hardware/FactoryData")
+			)
+		)
+	)
+)
+
+(allow file-link)
+
+(allow file-lock)
+
+(allow file-map-executable
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-map-executable
+	(require-all
+		(system-attribute carrier-build)
+		(require-any
+			(subpath "/AppleInternal")
+			(subpath "/usr/local/lib")
+		)
+	)
+)
+
+(allow file-read*)
+(deny file-read*
+	(require-any
+		(literal "${ANY_USER_HOME}*")
+		(literal "/System/Library/Caches/apticket.der")
+		(literal "/usr/standalone/firmware/apticket.der")
+		(subpath "/System/Library/Caches/com.apple.factorydata")
+		(subpath "/System/Library/Caches/com.apple.kernelcaches")
+		(subpath "/private/var/hardware/FactoryData")
+	)
+)
+
+(allow file-test-existence)
+
+(allow file-ungraft)
+
+(allow file-write*
+	(require-all
+		(vnode-type REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.metal")
+	)
+)
+(allow file-write*
+	(require-all
+		(vnode-type DIRECTORY)
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.metal")
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.ptpd")
+		)
+	)
+)
+(allow file-write*
+	(require-any
+		(literal "${HOME}/Library/Logs/ptpd.log")
+		(subpath "${HOME}/Library/Caches/com.apple.metal")
+		(subpath "${HOME}/Library/Caches/com.apple.ptpd")
+		(subpath "${HOME}/Library/Logs/CrashReporter/DiagnosticLogs/Photos")
+		(subpath "${HOME}/Media")
+		(subpath "${HOME}/Media/DCIM")
+		(subpath "${HOME}/Media/PhotoData")
+		(subpath "${HOME}/Media/Photos")
+		(subpath "${PROCESS_TEMP_DIR}")
+		(subpath "/private/var/tmp")
+	)
+)
+(deny file-write*
+	(literal "${ANY_USER_HOME}*")
+)
+
+(allow file-write-create
+	(require-all
+		(vnode-type REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.metal")
+	)
+)
+(allow file-write-create
+	(require-all
+		(vnode-type DIRECTORY)
+		(require-any
+			(literal "${HOME}/Library/Caches")
+			(literal "${HOME}/Library/Logs/CrashReporter")
+			(literal "${HOME}/Library/Logs/CrashReporter/DiagnosticLogs")
+		)
+	)
+)
+(allow file-write-create
+	(require-all
+		(vnode-type DIRECTORY)
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.metal")
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.ptpd")
+		)
+	)
+)
+(allow file-write-create
+	(require-any
+		(literal "${HOME}/Library/Logs/ptpd.log")
+		(subpath "${HOME}/Library/Caches/com.apple.metal")
+		(subpath "${HOME}/Library/Caches/com.apple.ptpd")
+		(subpath "${HOME}/Library/Logs/CrashReporter/DiagnosticLogs/Photos")
+		(subpath "${HOME}/Media")
+		(subpath "${HOME}/Media/DCIM")
+		(subpath "${HOME}/Media/PhotoData")
+		(subpath "${HOME}/Media/Photos")
+		(subpath "${PROCESS_TEMP_DIR}")
+		(subpath "/private/var/tmp")
+	)
+)
+(deny file-write-create
+	(literal "${ANY_USER_HOME}*")
+)
+
+(deny file-write-setugid)
+
+(allow file-write-unlink
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(vnode-type REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.metal")
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(vnode-type DIRECTORY)
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.metal")
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.ptpd")
+		)
+	)
+)
+(allow file-write-unlink
+	(require-any
+		(literal "${HOME}/Library/Logs/ptpd.log")
+		(subpath "${HOME}/Library/Caches/com.apple.metal")
+		(subpath "${HOME}/Library/Caches/com.apple.ptpd")
+		(subpath "${HOME}/Library/Logs/CrashReporter/DiagnosticLogs/Photos")
+		(subpath "${HOME}/Media")
+		(subpath "${HOME}/Media/DCIM")
+		(subpath "${HOME}/Media/PhotoData")
+		(subpath "${HOME}/Media/Photos")
+		(subpath "${PROCESS_TEMP_DIR}")
+		(subpath "/private/var/tmp")
+	)
+)
+(deny file-write-unlink
+	(literal "${ANY_USER_HOME}*")
+)
+
+(allow fs-quota*)
+
+(allow fs-snapshot-mount)
+
+(allow iokit-get-properties)
+
+(allow iokit-open-user-client
+	(require-all
+		(system-attribute virtual-device)
+		(iokit-registry-entry-class "IOSurfaceAcceleratorParavirtClient")
+	)
+)
+(allow iokit-open-user-client
+	(require-any
+		(extension "com.apple.security.exception.iokit-user-client-class")
+		(iokit-registry-entry-class "AGXCommandQueue")
+		(iokit-registry-entry-class "AGXDevice")
+		(iokit-registry-entry-class "AGXDeviceUserClient")
+		(iokit-registry-entry-class "AGXGLContext")
+		(iokit-registry-entry-class "AGXSharedUserClient")
+		(iokit-registry-entry-class "AppleJPEGDriverUserClient")
+		(iokit-registry-entry-class "AppleKeyStoreUserClient")
+		(iokit-registry-entry-class "IOMobileFramebufferUserClient")
+		(iokit-registry-entry-class "IOSurfaceAcceleratorClient")
+		(iokit-registry-entry-class "IOSurfaceRootUserClient")
+		(iokit-registry-entry-class "IOUSBDeviceInterfaceUserClient")
+		(iokit-registry-entry-class "RootDomainUserClient")
+	)
+)
+
+(allow iokit-open-service
+	(require-any
+		(%entitlement-is-present "com.apple.security.exception.iokit-user-client-class")
+		(iokit-registry-entry-class "AGXAcceleratorG*")
+		(iokit-registry-entry-class "AppleCLCD*")
+		(iokit-registry-entry-class "AppleKeyStore")
+		(iokit-registry-entry-class "AppleParavirtDisplay*")
+		(iokit-registry-entry-class "AppleParavirtGPU*")
+		(iokit-registry-entry-class "IOPMrootDomain")
+	)
+)
+
+(allow ipc-posix-shm-read-data
+	(require-all
+		(ipc-posix-name "apple.shm.notification_center")
+		(require-not (%entitlement-is-bool-true "com.apple.security.on-demand-install-capable"))
+	)
+)
+
+(deny job-creation)
+
+(deny lsopen
+	(profile-flag "deny-lsopen")
+)
+
+(allow mach-bootstrap)
+
+(allow mach-cross-domain-lookup)
+
+(allow mach-derive-port)
+
+(allow mach-lookup
+	(require-all
+		(global-name "com.apple.system.notification_center")
+		(%entitlement-is-bool-true "com.apple.security.on-demand-install-capable")
+	)
+)
+(allow mach-lookup
+	(require-any
+		(extension "com.apple.security.exception.mach-lookup.global-name")
+		(extension "com.apple.security.exception.mach-lookup.local-name")
+		(global-name "com.apple.PowerManagement.control")
+		(global-name "com.apple.SystemConfiguration.configd")
+		(global-name "com.apple.accountsd.accountmanager")
+		(global-name "com.apple.coremedia.admin")
+		(global-name "com.apple.coremedia.cameraviewfinder")
+		(global-name "com.apple.coremedia.decompressionsession")
+		(global-name "com.apple.coremedia.mediaplaybackd.asset.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.assetimagegenerator.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.customurlloader.xpc")
+		(global-name "com.apple.coremedia.videocodecd.decompressionsession")
+		(global-name "com.apple.coremedia.videocodecd.decompressionsession.xpc")
+		(global-name "com.apple.iokit.powerdxpc")
+		(global-name "com.apple.lsd.advertisingidentifiers")
+		(global-name "com.apple.lsd.openurl")
+		(global-name "com.apple.mobileasset.autoasset")
+		(global-name "com.apple.mobileassetd")
+		(global-name "com.apple.mobileassetd.v2")
+		(global-name "com.apple.mobilecheckpoint.checkpointd")
+		(global-name "com.apple.photos.service")
+		(global-name "com.apple.powerlog.plxpclogger.xpc")
+		(global-name "com.apple.tccd")
+	)
+)
+(deny mach-lookup
+	(require-any
+		(xpc-service-name "com.apple.CoreGraphics.CGPDFService")
+		(xpc-service-name "com.apple.WebKit.*")
+	)
+)
+
+(allow mach-register
+	(require-any
+		(extension "com.apple.security.exception.mach-register.global-name")
+		(extension "com.apple.security.exception.mach-register.local-name")
+	)
+)
+
+(allow mach-task-exception-port-set)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(allow mach-task-special-port*)
+
+(allow necp-client-open)
+
+(allow network-outbound
+	(require-any
+		(control-name "com.apple.flow-divert")
+		(literal "/private/var/run/lockdown.sock")
+	)
+)
+
+(allow nvram*)
+
+(allow process-codesigning)
+
+(allow process-info*)
+
+(allow process-iopolicy*)
+
+(allow sandbox-check)
+
+(allow signal
+	(target self)
+)
+
+(allow socket-option-get)
+
+(allow socket-option-set)
+
+(allow sysctl-read)
+
+(allow system-info
+	(info-type "net.link.addr")
+)
+
+(deny system-kas-info)
+
+(with-filter (mac-policy-name "Sandbox")
+	(allow system-mac-syscall
+		(mac-syscall-number 5)
+	)
+)
+
+(allow system-memorystatus-control)
+
+(allow system-privilege)
+
+(allow user-preference-read
+	(require-any
+		(preference-domain "com.apple.ImageCaptureFramework")
+		(preference-domain "com.apple.MobileAsset")
+		(preference-domain "com.apple.UIKit")
+		(preference-domain "com.apple.camera")
+		(preference-domain "com.apple.coremedia")
+		(preference-domain "com.apple.iclouddrive.features")
+		(preference-domain "com.apple.iokit.IOMobileGraphicsFamily")
+		(preference-domain "com.apple.mobileslideshow")
+	)
+)
+
+(allow managed-preference-read
+	(require-any
+		(preference-domain "com.apple.ImageCaptureFramework")
+		(preference-domain "com.apple.MobileAsset")
+		(preference-domain "com.apple.UIKit")
+		(preference-domain "com.apple.camera")
+		(preference-domain "com.apple.coremedia")
+		(preference-domain "com.apple.iclouddrive.features")
+		(preference-domain "com.apple.iokit.IOMobileGraphicsFamily")
+		(preference-domain "com.apple.mobileslideshow")
+	)
+)
+
+(allow user-preference-write
+	(require-any
+		(preference-domain "com.apple.ImageCaptureFramework")
+		(preference-domain "com.apple.mobileslideshow")
+	)
+)
+
+(allow exception-entitlement)
+
+(allow process-exec-update-label)

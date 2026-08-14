@@ -1,0 +1,532 @@
+(version 1)
+(%extends-builtin "baseline")
+(enable-profile-flag "common-rules")
+(enable-profile-flag "common-syscall-rules")
+(enable-profile-flag "common-apple-internal-rules")
+(enable-profile-flag "common-apple-signed-executable-rules")
+(enable-profile-flag "common-mach-lookups")
+(enable-profile-flag "common-sysctl-rules")
+(enable-profile-flag "common-pluginkit-support")
+(enable-profile-flag "generic-sandbox-extension-support")
+(enable-profile-flag "common-debugging-rules")
+(enable-profile-flag "common-device-access")
+(enable-profile-flag "common-preferences-rules")
+(enable-profile-flag "common-mobilegestalt-rules")
+(enable-profile-flag "common-containermanagerd-rules")
+(enable-profile-flag "common-system-logging-rules")
+(enable-profile-flag "common-managed-configuration-read-rules")
+(enable-profile-flag "common-exception-entitlement-rules")
+
+;; (default) inherited from parent profile "baseline"
+
+(allow consume-extension)
+
+(allow darwin-notification-post)
+
+(allow dynamic-code-generation)
+
+(allow file-clone)
+
+(allow file-graft)
+
+(deny file-issue-extension
+	(require-all
+		(require-not (extension "com.apple.app-sandbox.read"))
+		(require-not (extension "com.apple.app-sandbox.read-write"))
+		(require-not (extension "com.apple.security.exception.files.absolute-path.read-only"))
+		(require-not (extension "com.apple.security.exception.files.absolute-path.read-write"))
+		(require-any
+			(require-any
+				(literal "/System/Library/Caches/apticket.der")
+				(subpath "/System/Library/Caches/com.apple.factorydata")
+				(subpath "/System/Library/Caches/com.apple.kernelcaches")
+			)
+			(require-any
+				(literal "/usr/standalone/firmware/apticket.der")
+				(subpath "/private/var/hardware/FactoryData")
+			)
+		)
+	)
+)
+
+(allow file-link)
+(deny file-link
+	(require-all
+		(subpath "${HOME}/Media")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+
+(allow file-lock)
+
+(allow file-map-executable
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-map-executable
+	(require-all
+		(system-attribute carrier-build)
+		(require-any
+			(subpath "/AppleInternal")
+			(subpath "/usr/local/lib")
+		)
+	)
+)
+
+(allow file-read*
+	(with report)
+	(require-all
+		(literal "${HOME}/Media/PhotoData/Photos.sqlite*")
+		(process-attribute is-platform-binary)
+		(extension "com.apple.tcc.kTCCServicePhotos")
+	)
+)
+(allow file-read*
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-read*
+	(require-all
+		(extension "com.apple.tcc.kTCCServicePhotos")
+		(require-any
+			(literal "${HOME}/Media/PhotoData/syncInfo.plist")
+			(require-any
+				(subpath "${HOME}/Media/PhotoData/CPLAssets")
+				(subpath "${HOME}/Media/PhotoData/Metadata")
+				(subpath "${HOME}/Media/PhotoData/Mutations")
+				(subpath "${HOME}/Media/PhotoData/Sync")
+				(subpath "${HOME}/Media/PhotoData/Thumbnails")
+			)
+			(subpath "${HOME}/Media/DCIM")
+			(subpath "${HOME}/Media/PhotoData/PhotoCloudSharingData")
+			(subpath "${HOME}/Media/PhotoStreamsData")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/AppleInternal")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/usr/local/lib")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read*
+	(require-any
+		(literal "${FRONT_USER_HOME}/Media/MediaAnalysis")
+		(literal "${FRONT_USER_HOME}/Media/MediaAnalysis/mediaanalysis.db")
+		(literal "${FRONT_USER_HOME}/Media/MediaAnalysis/mediaanalysis.db-journal")
+		(literal "${FRONT_USER_HOME}/Media/MediaAnalysis/mediaanalysis.db-shm")
+		(literal "${FRONT_USER_HOME}/Media/MediaAnalysis/mediaanalysis.db-wal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/CPL/storage")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/CPL/storage/store.cloudphotodb")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/CPL/storage/store.cloudphotodb-journal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/CPL/storage/store.cloudphotodb-shm")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/CPL/storage/store.cloudphotodb-wal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Caches/search/psi.sqlite-journal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Caches/search/psi.sqlite-wal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Photos.sqlite")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Photos.sqlite-journal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Photos.sqlite-wal")
+		(literal "${HOME}/Library/Caches/Checkpoint.plist")
+		(subpath "${FRONT_USER_HOME}/Library/Logs")
+		(subpath "${FRONT_USER_HOME}/Library/Photos")
+		(subpath "${FRONT_USER_HOME}/Library/com.apple.nsurlsessiond")
+		(subpath "${FRONT_USER_HOME}/Media/DCIM")
+		(subpath "${FRONT_USER_HOME}/Media/PhotoData")
+		(subpath "${FRONT_USER_HOME}/Media/PhotoStreamData")
+		(subpath "${FRONT_USER_HOME}/Media/Photos")
+		(subpath "${PROCESS_TEMP_DIR}")
+		(subpath "/private/var/db/diagnostics")
+		(subpath "/private/var/db/uuidtext")
+		(subpath "/private/var/logs/CrashReporter")
+		(subpath "/private/var/tmp")
+	)
+)
+(deny file-read*
+	(require-any
+		(literal "/System/Library/Caches/apticket.der")
+		(literal "/usr/sbin/fairplayd")
+		(literal "/usr/standalone/firmware/apticket.der")
+		(subpath "${FRONT_USER_HOME}/Media")
+		(subpath "${HOME}/Library/FairPlay")
+		(subpath "/System/Library/Caches/com.apple.factorydata")
+		(subpath "/System/Library/Caches/com.apple.kernelcaches")
+		(subpath "/private/var/hardware/FactoryData")
+	)
+)
+
+(allow file-read-metadata
+	(with report)
+	(require-all
+		(literal "${HOME}/Media/PhotoData/Photos.sqlite*")
+		(process-attribute is-platform-binary)
+		(extension "com.apple.tcc.kTCCServicePhotos")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(extension "com.apple.tcc.kTCCServicePhotos")
+		(require-any
+			(literal "${HOME}/Media/PhotoData/syncInfo.plist")
+			(require-any
+				(subpath "${HOME}/Media/PhotoData/CPLAssets")
+				(subpath "${HOME}/Media/PhotoData/Metadata")
+				(subpath "${HOME}/Media/PhotoData/Mutations")
+				(subpath "${HOME}/Media/PhotoData/Sync")
+				(subpath "${HOME}/Media/PhotoData/Thumbnails")
+			)
+			(subpath "${HOME}/Media/DCIM")
+			(subpath "${HOME}/Media/PhotoData/PhotoCloudSharingData")
+			(subpath "${HOME}/Media/PhotoStreamsData")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "/AppleInternal")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "/usr/local/lib")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read-metadata
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/Logs/CrashReporter")
+		(literal "${FRONT_USER_HOME}/Library/Logs/CrashReporter/DiagnosticLogs")
+		(literal "${FRONT_USER_HOME}/Media/MediaAnalysis")
+		(literal "${FRONT_USER_HOME}/Media/MediaAnalysis/mediaanalysis.db")
+		(literal "${FRONT_USER_HOME}/Media/MediaAnalysis/mediaanalysis.db-journal")
+		(literal "${FRONT_USER_HOME}/Media/MediaAnalysis/mediaanalysis.db-shm")
+		(literal "${FRONT_USER_HOME}/Media/MediaAnalysis/mediaanalysis.db-wal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/CPL/storage")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/CPL/storage/store.cloudphotodb")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/CPL/storage/store.cloudphotodb-journal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/CPL/storage/store.cloudphotodb-shm")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/CPL/storage/store.cloudphotodb-wal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Caches/search/psi.sqlite-journal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Caches/search/psi.sqlite-wal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Photos.sqlite")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Photos.sqlite-journal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Photos.sqlite-wal")
+		(literal "${HOME}")
+		(literal "${HOME}/Library/Caches/Checkpoint.plist")
+		(literal "${HOME}/Library/Preferences")
+		(subpath "${FRONT_USER_HOME}/Library/Logs")
+		(subpath "${FRONT_USER_HOME}/Library/Photos")
+		(subpath "${FRONT_USER_HOME}/Library/com.apple.nsurlsessiond")
+		(subpath "${FRONT_USER_HOME}/Media/DCIM")
+		(subpath "${FRONT_USER_HOME}/Media/PhotoData")
+		(subpath "${FRONT_USER_HOME}/Media/PhotoStreamData")
+		(subpath "${FRONT_USER_HOME}/Media/Photos")
+		(subpath "${PROCESS_TEMP_DIR}")
+		(subpath "/private/var/db/diagnostics")
+		(subpath "/private/var/db/uuidtext")
+		(subpath "/private/var/logs/CrashReporter")
+		(subpath "/private/var/tmp")
+	)
+)
+(deny file-read-metadata
+	(require-any
+		(literal "/System/Library/Caches/apticket.der")
+		(literal "/usr/sbin/fairplayd")
+		(literal "/usr/standalone/firmware/apticket.der")
+		(subpath "${FRONT_USER_HOME}/Media")
+		(subpath "${HOME}/Library/FairPlay")
+		(subpath "/System/Library/Caches/com.apple.factorydata")
+		(subpath "/System/Library/Caches/com.apple.kernelcaches")
+		(subpath "/private/var/hardware/FactoryData")
+	)
+)
+
+(allow file-test-existence)
+
+(allow file-ungraft)
+
+(allow file-write*
+	(require-any
+		(literal "${FRONT_USER_HOME}/Media/MediaAnalysis")
+		(literal "${FRONT_USER_HOME}/Media/MediaAnalysis/mediaanalysis.db")
+		(literal "${FRONT_USER_HOME}/Media/MediaAnalysis/mediaanalysis.db-journal")
+		(literal "${FRONT_USER_HOME}/Media/MediaAnalysis/mediaanalysis.db-shm")
+		(literal "${FRONT_USER_HOME}/Media/MediaAnalysis/mediaanalysis.db-wal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/CPL/storage")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/CPL/storage/store.cloudphotodb")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/CPL/storage/store.cloudphotodb-journal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/CPL/storage/store.cloudphotodb-shm")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/CPL/storage/store.cloudphotodb-wal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Caches/search")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Caches/search/psi.sqlite")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Caches/search/psi.sqlite-journal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Caches/search/psi.sqlite-shm")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Caches/search/psi.sqlite-wal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Photos.sqlite")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Photos.sqlite-journal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Photos.sqlite-shm")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Photos.sqlite-wal")
+		(subpath "${FRONT_USER_HOME}/Library/Logs/CrashReporter/DiagnosticLogs/photos")
+		(subpath "${PROCESS_TEMP_DIR}")
+		(subpath "/private/var/tmp")
+	)
+)
+(deny file-write*
+	(subpath "${FRONT_USER_HOME}/Media")
+)
+
+(allow file-write-create
+	(require-all
+		(vnode-type DIRECTORY)
+		(require-any
+			(literal "${FRONT_USER_HOME}/Library/Logs/CrashReporter")
+			(literal "${FRONT_USER_HOME}/Library/Logs/CrashReporter/DiagnosticLogs")
+		)
+	)
+)
+(allow file-write-create
+	(require-any
+		(literal "${FRONT_USER_HOME}/Media/MediaAnalysis")
+		(literal "${FRONT_USER_HOME}/Media/MediaAnalysis/mediaanalysis.db")
+		(literal "${FRONT_USER_HOME}/Media/MediaAnalysis/mediaanalysis.db-journal")
+		(literal "${FRONT_USER_HOME}/Media/MediaAnalysis/mediaanalysis.db-shm")
+		(literal "${FRONT_USER_HOME}/Media/MediaAnalysis/mediaanalysis.db-wal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/CPL/storage")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/CPL/storage/store.cloudphotodb")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/CPL/storage/store.cloudphotodb-journal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/CPL/storage/store.cloudphotodb-shm")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/CPL/storage/store.cloudphotodb-wal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Caches/search")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Caches/search/psi.sqlite")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Caches/search/psi.sqlite-journal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Caches/search/psi.sqlite-shm")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Caches/search/psi.sqlite-wal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Photos.sqlite")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Photos.sqlite-journal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Photos.sqlite-shm")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Photos.sqlite-wal")
+		(subpath "${FRONT_USER_HOME}/Library/Logs/CrashReporter/DiagnosticLogs/photos")
+		(subpath "${PROCESS_TEMP_DIR}")
+		(subpath "/private/var/tmp")
+	)
+)
+(deny file-write-create
+	(subpath "${FRONT_USER_HOME}/Media")
+)
+
+(deny file-write-setugid)
+
+(allow file-write-unlink
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+	)
+)
+(allow file-write-unlink
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/Logs/CrashReporter/DiagnosticLogs/sysdiagnose/sysdiagnose_*")
+		(literal "${FRONT_USER_HOME}/Media/MediaAnalysis")
+		(literal "${FRONT_USER_HOME}/Media/MediaAnalysis/mediaanalysis.db")
+		(literal "${FRONT_USER_HOME}/Media/MediaAnalysis/mediaanalysis.db-journal")
+		(literal "${FRONT_USER_HOME}/Media/MediaAnalysis/mediaanalysis.db-shm")
+		(literal "${FRONT_USER_HOME}/Media/MediaAnalysis/mediaanalysis.db-wal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/CPL/storage")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/CPL/storage/store.cloudphotodb")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/CPL/storage/store.cloudphotodb-journal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/CPL/storage/store.cloudphotodb-shm")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/CPL/storage/store.cloudphotodb-wal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Caches/search")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Caches/search/psi.sqlite")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Caches/search/psi.sqlite-journal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Caches/search/psi.sqlite-shm")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Caches/search/psi.sqlite-wal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Photos.sqlite")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Photos.sqlite-journal")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Photos.sqlite-shm")
+		(literal "${FRONT_USER_HOME}/Media/PhotoData/Photos.sqlite-wal")
+		(subpath "${FRONT_USER_HOME}/Library/Logs/CrashReporter/DiagnosticLogs/photos")
+		(subpath "${PROCESS_TEMP_DIR}")
+		(subpath "/private/var/tmp")
+	)
+)
+(deny file-write-unlink
+	(subpath "${FRONT_USER_HOME}/Media")
+)
+
+(allow fs-quota*)
+
+(allow fs-snapshot-mount)
+
+(allow iokit-get-properties)
+
+(allow iokit-open-user-client
+	(extension "com.apple.security.exception.iokit-user-client-class")
+)
+
+(allow iokit-open-service)
+
+(allow ipc-posix-shm-read-data
+	(require-all
+		(ipc-posix-name "apple.shm.notification_center")
+		(require-not (%entitlement-is-bool-true "com.apple.security.on-demand-install-capable"))
+	)
+)
+
+(deny job-creation)
+
+(deny lsopen
+	(profile-flag "deny-lsopen")
+)
+
+(allow mach-bootstrap)
+
+(allow mach-cross-domain-lookup)
+
+(allow mach-derive-port)
+
+(allow mach-lookup
+	(require-all
+		(global-name "com.apple.system.notification_center")
+		(%entitlement-is-bool-true "com.apple.security.on-demand-install-capable")
+	)
+)
+(allow mach-lookup
+	(require-any
+		(extension "com.apple.security.exception.mach-lookup.global-name")
+		(extension "com.apple.security.exception.mach-lookup.local-name")
+		(global-name "com.apple.PersistentURLTranslator.Gatekeeper")
+		(global-name "com.apple.SystemConfiguration.configd")
+		(global-name "com.apple.assetsd.changehub")
+		(global-name "com.apple.cloudphotod")
+		(global-name "com.apple.cloudphotod.daemon")
+		(global-name "com.apple.lsd.advertisingidentifiers")
+		(global-name "com.apple.lsd.openurl")
+		(global-name "com.apple.mobilecheckpoint.checkpointd")
+		(global-name "com.apple.photoanalysisd")
+		(global-name "com.apple.photos.service")
+		(global-name "com.apple.sysdiagnose.service.xpc")
+		(global-name "com.apple.tccd")
+		(xpc-service-name "*")
+	)
+)
+(deny mach-lookup
+	(require-any
+		(xpc-service-name "com.apple.CoreGraphics.CGPDFService")
+		(xpc-service-name "com.apple.WebKit.*")
+	)
+)
+
+(allow mach-register
+	(require-any
+		(extension "com.apple.security.exception.mach-register.global-name")
+		(extension "com.apple.security.exception.mach-register.local-name")
+	)
+)
+
+(allow mach-task-exception-port-set)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(allow mach-task-special-port*)
+
+(allow necp-client-open)
+
+(allow nvram*)
+
+(allow process-codesigning)
+
+(allow process-info*)
+
+(allow process-iopolicy*)
+
+(allow sandbox-check)
+
+(allow signal
+	(target self)
+)
+
+(allow socket-ioctl)
+
+(allow socket-option-get)
+
+(allow socket-option-set)
+
+(allow syscall-unix)
+
+(allow syscall-mach)
+
+(allow syscall-mig)
+
+(allow system-fcntl)
+
+(allow system-fsctl
+	(fsctl-command APFSIOC_GET_PURGEABLE_FILE_FLAGS)
+)
+
+(deny system-kas-info)
+
+(allow system-mac-syscall)
+
+(allow system-memorystatus-control)
+
+(allow system-necp-client-action)
+
+(allow system-privilege)
+
+(allow user-preference-read
+	(require-any
+		(preference-domain "com.apple.assetsd")
+		(preference-domain "com.apple.camera")
+		(preference-domain "com.apple.cloudphotod")
+		(preference-domain "com.apple.mobileslideshow")
+		(preference-domain "com.apple.photoanalysisd")
+	)
+)
+
+(allow managed-preference-read
+	(require-any
+		(preference-domain "com.apple.assetsd")
+		(preference-domain "com.apple.camera")
+		(preference-domain "com.apple.cloudphotod")
+		(preference-domain "com.apple.mobileslideshow")
+		(preference-domain "com.apple.photoanalysisd")
+	)
+)
+
+(allow exception-entitlement)
+
+(allow process-exec-update-label)

@@ -1,0 +1,489 @@
+(version 1)
+(%extends-builtin "baseline")
+(enable-profile-flag "common-rules")
+(enable-profile-flag "common-syscall-rules")
+(enable-profile-flag "common-apple-internal-rules")
+(enable-profile-flag "common-apple-signed-executable-rules")
+(enable-profile-flag "common-mach-lookups")
+(enable-profile-flag "common-sysctl-rules")
+(enable-profile-flag "common-pluginkit-support")
+(enable-profile-flag "generic-sandbox-extension-support")
+(enable-profile-flag "common-debugging-rules")
+(enable-profile-flag "common-device-access")
+(enable-profile-flag "common-preferences-rules")
+(enable-profile-flag "common-mobilegestalt-rules")
+(enable-profile-flag "common-containermanagerd-rules")
+(enable-profile-flag "common-system-logging-rules")
+(enable-profile-flag "common-managed-configuration-read-rules")
+(enable-profile-flag "common-exception-entitlement-rules")
+
+;; (default) inherited from parent profile "baseline"
+
+(allow consume-extension)
+
+(allow darwin-notification-post)
+
+(allow dynamic-code-generation)
+
+(allow file-clone)
+
+(allow file-graft)
+
+(allow file-issue-extension
+	(extension "com.apple.afc.root")
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read")
+		(subpath "${HOME}/Library/Caches/com.apple.afc")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read-write")
+		(subpath "${HOME}/Library/Caches/com.apple.afc")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(subpath "${HOME}/Library/Caches/com.apple.afc")
+		(require-any
+			(extension-class "com.apple.mediaserverd.read")
+			(extension-class "com.apple.mediaserverd.read-write")
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.aned.read-only")
+		(subpath "${HOME}/Library/Caches/com.apple.afc")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.mediaserverd.read-write")
+		(subpath "${HOME}/Library/Caches/com.apple.afc")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.mediaserverd.read")
+		(subpath "${HOME}/Library/Caches/com.apple.afc")
+	)
+)
+
+(allow file-link)
+
+(allow file-lock)
+
+(allow file-map-executable
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-map-executable
+	(require-all
+		(system-attribute carrier-build)
+		(require-any
+			(subpath "/AppleInternal")
+			(subpath "/usr/local/lib")
+		)
+	)
+)
+
+(allow file-read*
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-read*
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.afc")
+	)
+)
+(allow file-read*
+	(require-all
+		(system-attribute carrier-build)
+		(require-any
+			(subpath "/AppleInternal")
+			(subpath "/usr/local/lib")
+		)
+	)
+)
+(allow file-read*
+	(require-any
+		(extension "com.apple.afc.root")
+		(literal "/AFCDEBUG")
+		(literal "/Library/Preferences/SystemConfiguration/com.apple.afc.DeviceInfo.plist")
+		(literal "/private/var/preferences/com.apple.security.plist")
+		(literal "/usr/standalone/firmware/apticket.der")
+		(subpath "${HOME}/Library/Caches/com.apple.afc")
+		(subpath "/private/preboot")
+		(subpath "/private/var/hardware/FactoryData")
+	)
+)
+
+(allow file-read-metadata
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.afc")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(system-attribute carrier-build)
+		(require-any
+			(subpath "/AppleInternal")
+			(subpath "/usr/local/lib")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-any
+		(extension "com.apple.afc.root")
+		(literal "${HOME}")
+		(literal "${HOME}/Library/Caches")
+		(literal "${HOME}/Library/Preferences")
+		(literal "${HOME}/Media/Photos")
+		(literal "/AFCDEBUG")
+		(literal "/Library/Preferences")
+		(literal "/Library/Preferences/SystemConfiguration")
+		(literal "/Library/Preferences/SystemConfiguration/com.apple.afc.DeviceInfo.plist")
+		(literal "/private")
+		(literal "/private/var")
+		(literal "/private/var/preferences/com.apple.security.plist")
+		(literal "/usr/standalone/firmware/apticket.der")
+		(subpath "${HOME}/Library/Caches/com.apple.afc")
+		(subpath "/private/preboot")
+		(subpath "/private/var/hardware/FactoryData")
+	)
+)
+
+(allow file-test-existence)
+
+(allow file-ungraft)
+
+(allow file-write*
+	(with report)
+	(require-all
+		(subpath "${HOME}/Media/MediaAnalysis")
+		(extension "com.apple.afc.root")
+	)
+)
+(allow file-write*
+	(with report)
+	(require-all
+		(subpath "${HOME}/Media/PhotoData")
+		(extension "com.apple.afc.root")
+	)
+)
+(allow file-write*
+	(with report)
+	(require-all
+		(subpath "${HOME}/Media/DCIM")
+		(extension "com.apple.afc.root")
+	)
+)
+(allow file-write*
+	(with report)
+	(require-all
+		(subpath "${HOME}/Media/PhotoStreamsData")
+		(extension "com.apple.afc.root")
+	)
+)
+(allow file-write*
+	(with report)
+	(require-all
+		(subpath "${HOME}/Media/Photos")
+		(extension "com.apple.afc.root")
+	)
+)
+(allow file-write*
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.afc")
+	)
+)
+(allow file-write*
+	(require-any
+		(extension "com.apple.afc.root")
+		(subpath "${HOME}/Library/Caches/com.apple.afc")
+		(subpath "${HOME}/Media/Photos/Sync")
+		(subpath "${HOME}/Media/Photos/Thumbs")
+	)
+)
+
+(allow file-write-create
+	(with report)
+	(require-all
+		(subpath "${HOME}/Media/MediaAnalysis")
+		(extension "com.apple.afc.root")
+	)
+)
+(allow file-write-create
+	(with report)
+	(require-all
+		(subpath "${HOME}/Media/PhotoData")
+		(extension "com.apple.afc.root")
+	)
+)
+(allow file-write-create
+	(with report)
+	(require-all
+		(subpath "${HOME}/Media/DCIM")
+		(extension "com.apple.afc.root")
+	)
+)
+(allow file-write-create
+	(with report)
+	(require-all
+		(subpath "${HOME}/Media/PhotoStreamsData")
+		(extension "com.apple.afc.root")
+	)
+)
+(allow file-write-create
+	(with report)
+	(require-all
+		(subpath "${HOME}/Media/Photos")
+		(extension "com.apple.afc.root")
+	)
+)
+(allow file-write-create
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.afc")
+	)
+)
+(allow file-write-create
+	(require-all
+		(vnode-type DIRECTORY)
+		(require-any
+			(literal "${HOME}/Library/Caches")
+			(literal "${HOME}/Media/Photos")
+		)
+	)
+)
+(allow file-write-create
+	(require-any
+		(extension "com.apple.afc.root")
+		(subpath "${HOME}/Library/Caches/com.apple.afc")
+		(subpath "${HOME}/Media/Photos/Sync")
+		(subpath "${HOME}/Media/Photos/Thumbs")
+	)
+)
+
+(deny file-write-setugid)
+
+(allow file-write-unlink
+	(with report)
+	(require-all
+		(subpath "${HOME}/Media/MediaAnalysis")
+		(extension "com.apple.afc.root")
+	)
+)
+(allow file-write-unlink
+	(with report)
+	(require-all
+		(subpath "${HOME}/Media/PhotoData")
+		(extension "com.apple.afc.root")
+	)
+)
+(allow file-write-unlink
+	(with report)
+	(require-all
+		(subpath "${HOME}/Media/DCIM")
+		(extension "com.apple.afc.root")
+	)
+)
+(allow file-write-unlink
+	(with report)
+	(require-all
+		(subpath "${HOME}/Media/PhotoStreamsData")
+		(extension "com.apple.afc.root")
+	)
+)
+(allow file-write-unlink
+	(with report)
+	(require-all
+		(subpath "${HOME}/Media/Photos")
+		(extension "com.apple.afc.root")
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.afc")
+	)
+)
+(allow file-write-unlink
+	(require-any
+		(extension "com.apple.afc.root")
+		(subpath "${HOME}/Library/Caches/com.apple.afc")
+		(subpath "${HOME}/Media/Photos/Sync")
+		(subpath "${HOME}/Media/Photos/Thumbs")
+	)
+)
+
+(allow fs-quota*)
+
+(allow fs-snapshot-mount)
+
+(allow iokit-get-properties)
+
+(allow iokit-open-user-client
+	(extension "com.apple.security.exception.iokit-user-client-class")
+)
+
+(allow iokit-open-service)
+
+(allow ipc-posix-shm-read-data
+	(require-all
+		(ipc-posix-name "apple.shm.notification_center")
+		(require-not (%entitlement-is-bool-true "com.apple.security.on-demand-install-capable"))
+	)
+)
+
+(deny job-creation)
+
+(deny lsopen
+	(profile-flag "deny-lsopen")
+)
+
+(allow mach-bootstrap)
+
+(allow mach-cross-domain-lookup)
+
+(allow mach-derive-port)
+
+(allow mach-lookup
+	(require-all
+		(global-name "com.apple.system.notification_center")
+		(%entitlement-is-bool-true "com.apple.security.on-demand-install-capable")
+	)
+)
+(allow mach-lookup
+	(require-any
+		(extension "com.apple.security.exception.mach-lookup.global-name")
+		(extension "com.apple.security.exception.mach-lookup.local-name")
+		(global-name "com.apple.FileCoordination")
+		(global-name "com.apple.lsd.advertisingidentifiers")
+		(global-name "com.apple.lsd.openurl")
+		(global-name "com.apple.mobile.heartbeat")
+		(global-name "com.apple.mobileactivationd")
+		(global-name "com.apple.securityd")
+		(global-name "com.apple.tccd")
+		(global-name "com.apple.trustd")
+		(global-name "com.apple.xpchelper")
+		(xpc-service-name "*")
+	)
+)
+(deny mach-lookup
+	(require-any
+		(xpc-service-name "com.apple.CoreGraphics.CGPDFService")
+		(xpc-service-name "com.apple.WebKit.*")
+	)
+)
+
+(allow mach-register
+	(require-any
+		(extension "com.apple.security.exception.mach-register.global-name")
+		(extension "com.apple.security.exception.mach-register.local-name")
+	)
+)
+
+(allow mach-task-exception-port-set)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(allow mach-task-special-port*)
+
+(allow necp-client-open)
+
+(allow network-outbound
+	(require-any
+		(control-name "com.apple.flow-divert")
+		(literal "/private/var/run/lockdown/checkin*")
+	)
+)
+
+(allow nvram*)
+
+(allow process-codesigning)
+
+(allow process-info*)
+
+(allow process-iopolicy*)
+
+(allow sandbox-check)
+
+(allow signal
+	(target self)
+)
+
+(allow socket-ioctl)
+
+(allow socket-option-get)
+
+(allow socket-option-set)
+
+(allow syscall-unix)
+
+(allow syscall-mach)
+
+(allow syscall-mig)
+
+(allow sysctl-read
+	(sysctl-name "kern.maxvnodes")
+)
+
+(allow system-fcntl)
+
+(deny system-kas-info)
+
+(allow system-mac-syscall)
+
+(allow system-memorystatus-control)
+
+(allow system-necp-client-action)
+
+(allow system-privilege)
+
+(allow user-preference-read
+	(preference-domain "com.apple.afc")
+)
+
+(allow managed-preference-read
+	(preference-domain "com.apple.afc")
+)
+
+(allow exception-entitlement)
+
+(allow process-exec-update-label)

@@ -1,0 +1,1969 @@
+(version 1)
+(%extends-builtin "baseline")
+(enable-profile-flag "autobox-client")
+(enable-profile-flag "common-rules")
+(enable-profile-flag "common-syscall-rules")
+(enable-profile-flag "common-apple-internal-rules")
+(enable-profile-flag "common-apple-signed-executable-rules")
+(enable-profile-flag "common-mach-lookups")
+(enable-profile-flag "common-sysctl-rules")
+(enable-profile-flag "common-pluginkit-support")
+(enable-profile-flag "generic-sandbox-extension-support")
+(enable-profile-flag "common-debugging-rules")
+(enable-profile-flag "common-device-access")
+(enable-profile-flag "common-preferences-rules")
+(enable-profile-flag "common-mobilegestalt-rules")
+(enable-profile-flag "common-containermanagerd-rules")
+(enable-profile-flag "common-system-logging-rules")
+(enable-profile-flag "common-managed-configuration-read-rules")
+(enable-profile-flag "common-exception-entitlement-rules")
+
+;; (default) inherited from parent profile "baseline"
+
+(allow consume-extension)
+
+(allow darwin-notification-post)
+
+(allow dynamic-code-generation)
+
+(allow file-clone)
+
+(allow file-graft)
+
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read")
+		(subpath "/private/var/tmp/com.apple.progressd")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read-write")
+		(subpath "/private/var/tmp/com.apple.progressd")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.aned.read-only")
+		(subpath "/private/var/tmp/com.apple.progressd")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.mediaserverd.read-write")
+		(subpath "/private/var/tmp/com.apple.progressd")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.quicklook.readonly")
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.mediaserverd.read")
+		(require-any
+			(require-all
+				(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+				(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+			)
+			(require-all
+				(extension "com.apple.librarian.ubiquity-container")
+				(require-any
+					(require-all
+						(subpath "/private/var")
+						(require-any
+							(require-all
+								(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Shared/AppGroup/[^/]+/File Provider Storage(/|$)")
+								(require-any
+									(subpath "${FRONT_USER_HOME}")
+									(subpath "${HOME}/Library/Caches/com.apple.AppleAccount")
+								)
+							)
+							(subpath "${HOME}/Library/Caches/com.apple.AppleAccount")
+						)
+					)
+					(subpath "${HOME}/Library/Caches/com.apple.AppleAccount")
+					(subpath "${HOME}/Library/Mobile Documents")
+					(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+					(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/File Provider Storage")
+				)
+			)
+			(require-all
+				(extension-class "com.apple.mediaserverd.read")
+				(require-any
+					(extension "com.apple.security.exception.files.absolute-path.read-only")
+					(extension "com.apple.security.exception.files.absolute-path.read-write")
+					(extension "com.apple.security.exception.files.home-relative-path.read-only")
+					(extension "com.apple.security.exception.files.home-relative-path.read-write")
+					(require-all
+						(extension-class "com.apple.mediaserverd.read")
+						(require-any
+							(require-all
+								(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+								(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+							)
+							(require-all
+								(extension "com.apple.librarian.ubiquity-container")
+								(require-any
+									(require-all
+										(subpath "/private/var")
+										(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Shared/AppGroup/[^/]+/File Provider Storage(/|$)")
+										(subpath "${FRONT_USER_HOME}")
+									)
+									(subpath "${HOME}/Library/Mobile Documents")
+									(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+									(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/File Provider Storage")
+								)
+							)
+						)
+					)
+				)
+			)
+			(require-any
+				(subpath "${HOME}/Library//private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+				(subpath "${HOME}/Library/HTTPStorages/com.apple.progressd")
+				(subpath "${HOME}/Library/HTTPStorages/com.apple.progressd/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+				(subpath "${HOME}/Library/Mobile Documents/iCloud~com~apple~homeroom")
+				(subpath "${HOME}/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+				(subpath "${PROCESS_TEMP_DIR}/com.apple.progressd")
+				(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+			)
+			(require-any
+				(subpath "${HOME}/Library/Caches/ClassKit")
+				(subpath "${HOME}/Library/Caches/com.apple.progressd")
+			)
+			(subpath "${HOME}/Library/Caches/com.apple.AppleAccount")
+			(subpath "/private/var/tmp/com.apple.progressd")
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.sharing.airdrop.readonly")
+		(require-any
+			(require-all
+				(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+				(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+			)
+			(require-all
+				(extension "com.apple.librarian.ubiquity-container")
+				(require-any
+					(require-all
+						(subpath "/private/var")
+						(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Shared/AppGroup/[^/]+/File Provider Storage(/|$)")
+						(subpath "${FRONT_USER_HOME}")
+					)
+					(subpath "${HOME}/Library/Mobile Documents")
+					(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+					(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/File Provider Storage")
+				)
+			)
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.mediaserverd.read-write")
+		(require-any
+			(subpath "${HOME}/Library/Caches/ClassKit")
+			(subpath "${HOME}/Library/Caches/com.apple.progressd")
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.nsurlsessiond.readonly")
+		(extension "com.apple.sandbox.executable")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.classkit.read-write")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Caches/ClassKit(/|$)")
+				(require-any
+					(subpath "${FRONT_USER_HOME}")
+					(subpath "${HOME}")
+				)
+			)
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Caches/ClassKit")
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension "com.apple.app-sandbox.read-write")
+		(require-any
+			(extension-class "com.apple.app-sandbox.read")
+			(extension-class "com.apple.app-sandbox.read-write")
+			(extension-class "com.apple.mediaserverd.read")
+			(extension-class "com.apple.mediaserverd.read-write")
+			(extension-class "com.apple.sharing.airdrop.readonly")
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.mediaserverd.read")
+		(require-any
+			(require-any
+				(subpath "${HOME}/Library/Caches/ClassKit")
+				(subpath "${HOME}/Library/Caches/com.apple.progressd")
+			)
+			(subpath "${HOME}/Library/Caches/com.apple.AppleAccount")
+		)
+	)
+)
+(deny file-issue-extension
+	(require-all
+		(require-not (extension "com.apple.app-sandbox.read"))
+		(require-not (extension "com.apple.app-sandbox.read-write"))
+		(require-not (extension "com.apple.security.exception.files.absolute-path.read-only"))
+		(require-not (extension "com.apple.security.exception.files.absolute-path.read-write"))
+		(require-any
+			(require-any
+				(literal "/System/Library/Caches/apticket.der")
+				(subpath "/System/Library/Caches/com.apple.factorydata")
+				(subpath "/System/Library/Caches/com.apple.kernelcaches")
+			)
+			(require-any
+				(literal "/usr/standalone/firmware/apticket.der")
+				(subpath "/private/var/hardware/FactoryData")
+			)
+		)
+	)
+)
+
+(allow file-link)
+
+(allow file-lock)
+
+(allow file-map-executable
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-map-executable
+	(require-all
+		(system-attribute carrier-build)
+		(require-any
+			(subpath "/AppleInternal")
+			(subpath "/usr/local/lib")
+		)
+	)
+)
+
+(allow file-read*
+	(require-all
+		(subpath "${HOME}/Library/Application Support/Ubiquity/genstore")
+		(extension "com.apple.librarian.ubiquity-revision")
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(require-all
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Caches/ClassKit")
+				(subpath "${HOME}")
+			)
+			(require-all
+				(subpath "${FRONT_USER_HOME}")
+				(require-any
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/.ClassKit")
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Caches/ClassKit")
+				)
+			)
+			(require-all
+				(subpath "${HOME}")
+				(require-any
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/.ClassKit")
+					(require-all
+						(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Caches/ClassKit")
+						(subpath "${HOME}")
+					)
+				)
+			)
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/Ubiquity/genstore")
+		(extension "com.apple.librarian.ubiquity-revision")
+	)
+)
+(allow file-read*
+	(require-all
+		(%entitlement-is-present "com.apple.private.networkextension.configuration")
+		(literal "/private/var/preferences/com.apple.networkextension.plist")
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/private/var")
+		(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Application Support/iCloudDrive/[^/]+/session/r(/|$)")
+		(require-any
+			(subpath "${FRONT_USER_HOME}")
+			(subpath "${HOME}")
+		)
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/iCloudDrive/[^/]+/session/r")
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read*
+	(require-all
+		(extension "com.apple.librarian.ubiquity-container")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Shared/AppGroup/[^/]+/File Provider Storage(/|$)")
+				(subpath "${FRONT_USER_HOME}")
+			)
+			(subpath "${HOME}/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/File Provider Storage")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/AppleInternal")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/CloudDocs/session/r")
+		(vnode-type REGULAR-FILE)
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read*
+	(require-all
+		(literal "/private/var/preferences/com.apple.networkextension.uuidcache.plist")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "${HOME}/Library/Application Support/CloudDocs/session/r")
+		(vnode-type REGULAR-FILE)
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/usr/local/lib")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read*
+	(require-all
+		(vnode-type REGULAR-FILE)
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/ClassKit")
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.progressd")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(vnode-type DIRECTORY)
+		(require-any
+			(require-any
+				(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/ClassKit")
+				(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.progressd")
+			)
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.AppleAccount")
+		)
+	)
+)
+(allow file-read*
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/ClassKit/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Caches/ClassKit*")
+		(literal "${FRONT_USER_HOME}/Library/ConfigurationProfiles/EffectiveUserSettings.plist")
+		(literal "${FRONT_USER_HOME}/Library/UserConfigurationProfiles/EffectiveUserSettings.plist")
+		(literal "${FRONT_USER_HOME}/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Caches/ClassKit*")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.SystemConfiguration.plist")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/.ClassKit*")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Caches/ClassKit*")
+		(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles/EffectiveUserSettings.plist")
+		(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.nsurlstoragedresources/Library/dafsaData.bin")
+		(literal "/private/var/db/com.apple.networkextension.tracker-info")
+		(literal "/private/var/preferences/com.apple.NetworkStatistics.plist")
+		(literal "/private/var/preferences/com.apple.networkd.plist")
+		(literal "/private/var/preferences/com.apple.security.plist")
+		(subpath "${FRONT_USER_HOME}/Library/ClassKit")
+		(subpath "${HOME}/Library//private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${HOME}/Library/Caches/ClassKit")
+		(subpath "${HOME}/Library/Caches/com.apple.AppleAccount")
+		(subpath "${HOME}/Library/Caches/com.apple.progressd")
+		(subpath "${HOME}/Library/HTTPStorages/com.apple.progressd")
+		(subpath "${HOME}/Library/HTTPStorages/com.apple.progressd/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${HOME}/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${HOME}/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.progressd")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "/private/var/tmp/com.apple.progressd")
+	)
+)
+(deny file-read*
+	(require-any
+		(literal "/System/Library/Caches/apticket.der")
+		(literal "/usr/standalone/firmware/apticket.der")
+		(subpath "/System/Library/Caches/com.apple.factorydata")
+		(subpath "/System/Library/Caches/com.apple.kernelcaches")
+		(subpath "/private/var/hardware/FactoryData")
+	)
+)
+
+(allow file-read-data
+	(require-all
+		(subpath "${HOME}/Library/Application Support/Ubiquity/genstore")
+		(extension "com.apple.librarian.ubiquity-revision")
+	)
+)
+(allow file-read-data
+	(require-all
+		(subpath "${HOME}/Library/Application Support/CloudDocs/session/r")
+		(vnode-type REGULAR-FILE)
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read-data
+	(require-all
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+	)
+)
+(allow file-read-data
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/Ubiquity/genstore")
+		(extension "com.apple.librarian.ubiquity-revision")
+	)
+)
+(allow file-read-data
+	(require-all
+		(%entitlement-is-present "com.apple.private.networkextension.configuration")
+		(literal "/private/var/preferences/com.apple.networkextension.plist")
+	)
+)
+(allow file-read-data
+	(require-all
+		(vnode-type REGULAR-FILE)
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/ClassKit")
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.progressd")
+		)
+	)
+)
+(allow file-read-data
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/iCloudDrive/[^/]+/session/r")
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read-data
+	(require-all
+		(extension "com.apple.librarian.ubiquity-container")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Shared/AppGroup/[^/]+/File Provider Storage(/|$)")
+				(subpath "${FRONT_USER_HOME}")
+			)
+			(subpath "${HOME}/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/File Provider Storage")
+		)
+	)
+)
+(allow file-read-data
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-read-data
+	(require-all
+		(literal "/private/var/preferences/com.apple.networkextension.uuidcache.plist")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+(allow file-read-data
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(require-all
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Caches/ClassKit")
+				(subpath "${HOME}")
+			)
+			(require-all
+				(subpath "${FRONT_USER_HOME}")
+				(require-any
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/.ClassKit")
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Caches/ClassKit")
+				)
+			)
+			(require-all
+				(subpath "${HOME}")
+				(require-any
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/.ClassKit")
+					(require-all
+						(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Caches/ClassKit")
+						(subpath "${HOME}")
+					)
+				)
+			)
+		)
+	)
+)
+(allow file-read-data
+	(require-all
+		(subpath "/private/var")
+		(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Application Support/iCloudDrive/[^/]+/session/r(/|$)")
+		(require-any
+			(subpath "${FRONT_USER_HOME}")
+			(subpath "${HOME}")
+		)
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read-data
+	(require-all
+		(subpath "/AppleInternal")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read-data
+	(require-all
+		(subpath "/usr/local/lib")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read-data
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/CloudDocs/session/r")
+		(vnode-type REGULAR-FILE)
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read-data
+	(require-all
+		(vnode-type SYMLINK)
+		(require-any
+			(require-all
+				(require-any
+					(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/PerUID")
+					(subpath "/private/var/.DocumentRevisions-V100/PerUID")
+					(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/PerUID")
+				)
+				(extension "com.apple.revisiond.revision")
+			)
+			(require-all
+				(require-any
+					(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/staging")
+					(subpath "/private/var/.DocumentRevisions-V100/staging")
+					(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/staging")
+				)
+				(require-any
+					(extension "com.apple.revisiond.staging")
+					(require-all
+						(require-any
+							(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/PerUID")
+							(subpath "/private/var/.DocumentRevisions-V100/PerUID")
+							(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/PerUID")
+						)
+						(extension "com.apple.revisiond.revision")
+					)
+				)
+			)
+		)
+	)
+)
+(allow file-read-data
+	(require-all
+		(vnode-type DIRECTORY)
+		(require-any
+			(require-any
+				(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/ClassKit")
+				(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.progressd")
+			)
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.AppleAccount")
+		)
+	)
+)
+(allow file-read-data
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(require-any
+			(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/staging")
+			(subpath "/private/var/.DocumentRevisions-V100/staging")
+			(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/staging")
+		)
+		(require-any
+			(extension "com.apple.revisiond.staging")
+			(require-all
+				(require-any
+					(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/PerUID")
+					(subpath "/private/var/.DocumentRevisions-V100/PerUID")
+					(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/PerUID")
+				)
+				(extension "com.apple.revisiond.revision")
+			)
+		)
+	)
+)
+(allow file-read-data
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/ClassKit/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Caches/ClassKit*")
+		(literal "${FRONT_USER_HOME}/Library/ConfigurationProfiles/EffectiveUserSettings.plist")
+		(literal "${FRONT_USER_HOME}/Library/UserConfigurationProfiles/EffectiveUserSettings.plist")
+		(literal "${FRONT_USER_HOME}/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Caches/ClassKit*")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.SystemConfiguration.plist")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/.ClassKit*")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Caches/ClassKit*")
+		(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles/EffectiveUserSettings.plist")
+		(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.nsurlstoragedresources/Library/dafsaData.bin")
+		(literal "/private/var/db/com.apple.networkextension.tracker-info")
+		(literal "/private/var/preferences/com.apple.NetworkStatistics.plist")
+		(literal "/private/var/preferences/com.apple.networkd.plist")
+		(literal "/private/var/preferences/com.apple.security.plist")
+		(subpath "${FRONT_USER_HOME}/Library/ClassKit")
+		(subpath "${HOME}/Library//private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${HOME}/Library/Caches/ClassKit")
+		(subpath "${HOME}/Library/Caches/com.apple.AppleAccount")
+		(subpath "${HOME}/Library/Caches/com.apple.progressd")
+		(subpath "${HOME}/Library/HTTPStorages/com.apple.progressd")
+		(subpath "${HOME}/Library/HTTPStorages/com.apple.progressd/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${HOME}/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${HOME}/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.progressd")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "/private/var/tmp/com.apple.progressd")
+	)
+)
+(deny file-read-data
+	(require-any
+		(literal "/System/Library/Caches/apticket.der")
+		(literal "/usr/standalone/firmware/apticket.der")
+		(subpath "/System/Library/Caches/com.apple.factorydata")
+		(subpath "/System/Library/Caches/com.apple.kernelcaches")
+		(subpath "/private/var/hardware/FactoryData")
+	)
+)
+
+(allow file-read-metadata
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/CloudDocs/session/r")
+		(vnode-type REGULAR-FILE)
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(require-any
+			(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/staging")
+			(subpath "/private/var/.DocumentRevisions-V100/staging")
+			(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/staging")
+		)
+		(require-any
+			(extension "com.apple.revisiond.staging")
+			(require-all
+				(require-any
+					(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/PerUID")
+					(subpath "/private/var/.DocumentRevisions-V100/PerUID")
+					(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/PerUID")
+				)
+				(extension "com.apple.revisiond.revision")
+			)
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "/usr/local/lib")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(%entitlement-is-present "com.apple.private.networkextension.configuration")
+		(literal "/private/var/preferences/com.apple.networkextension.plist")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "/private/var")
+		(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Application Support/iCloudDrive/[^/]+/session/r(/|$)")
+		(require-any
+			(subpath "${FRONT_USER_HOME}")
+			(subpath "${HOME}")
+		)
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/iCloudDrive/[^/]+/session/r")
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/Ubiquity/genstore")
+		(extension "com.apple.librarian.ubiquity-revision")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(extension "com.apple.librarian.ubiquity-container")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Shared/AppGroup/[^/]+/File Provider Storage(/|$)")
+				(subpath "${FRONT_USER_HOME}")
+			)
+			(subpath "${HOME}/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/File Provider Storage")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "/AppleInternal")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "${HOME}/Library/Application Support/CloudDocs/session/r")
+		(vnode-type REGULAR-FILE)
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(vnode-type REGULAR-FILE)
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/ClassKit")
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.progressd")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(literal "/private/var/preferences/com.apple.networkextension.uuidcache.plist")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "${HOME}/Library/Application Support/Ubiquity/genstore")
+		(extension "com.apple.librarian.ubiquity-revision")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(vnode-type SYMLINK)
+		(require-any
+			(require-all
+				(require-any
+					(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/PerUID")
+					(subpath "/private/var/.DocumentRevisions-V100/PerUID")
+					(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/PerUID")
+				)
+				(extension "com.apple.revisiond.revision")
+			)
+			(require-all
+				(require-any
+					(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/staging")
+					(subpath "/private/var/.DocumentRevisions-V100/staging")
+					(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/staging")
+				)
+				(require-any
+					(extension "com.apple.revisiond.staging")
+					(require-all
+						(require-any
+							(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/PerUID")
+							(subpath "/private/var/.DocumentRevisions-V100/PerUID")
+							(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/PerUID")
+						)
+						(extension "com.apple.revisiond.revision")
+					)
+				)
+			)
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(vnode-type DIRECTORY)
+		(require-any
+			(require-any
+				(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/ClassKit")
+				(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.progressd")
+			)
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.AppleAccount")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(require-all
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Caches/ClassKit")
+				(subpath "${HOME}")
+			)
+			(require-all
+				(subpath "${FRONT_USER_HOME}")
+				(require-any
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/.ClassKit")
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Caches/ClassKit")
+				)
+			)
+			(require-all
+				(subpath "${HOME}")
+				(require-any
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/.ClassKit")
+					(require-all
+						(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Caches/ClassKit")
+						(subpath "${HOME}")
+					)
+				)
+			)
+		)
+	)
+)
+(allow file-read-metadata
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/ClassKit/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Caches/ClassKit*")
+		(literal "${FRONT_USER_HOME}/Library/ConfigurationProfiles/EffectiveUserSettings.plist")
+		(literal "${FRONT_USER_HOME}/Library/UserConfigurationProfiles/EffectiveUserSettings.plist")
+		(literal "${FRONT_USER_HOME}/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Caches/ClassKit*")
+		(literal "${HOME}")
+		(literal "${HOME}/Library")
+		(literal "${HOME}/Library/Caches")
+		(literal "${HOME}/Library/HTTPStorages")
+		(literal "${HOME}/Library/Mobile Documents")
+		(literal "${HOME}/Library/Preferences")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.SystemConfiguration.plist")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/.ClassKit*")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Caches/ClassKit*")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+		(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles/EffectiveUserSettings.plist")
+		(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.nsurlstoragedresources/Library/dafsaData.bin")
+		(literal "/private/var/db/com.apple.networkextension.tracker-info")
+		(literal "/private/var/preferences/com.apple.NetworkStatistics.plist")
+		(literal "/private/var/preferences/com.apple.networkd.plist")
+		(literal "/private/var/preferences/com.apple.security.plist")
+		(subpath "${FRONT_USER_HOME}/Library/ClassKit")
+		(subpath "${HOME}/Library//private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${HOME}/Library/Caches/ClassKit")
+		(subpath "${HOME}/Library/Caches/com.apple.AppleAccount")
+		(subpath "${HOME}/Library/Caches/com.apple.progressd")
+		(subpath "${HOME}/Library/HTTPStorages/com.apple.progressd")
+		(subpath "${HOME}/Library/HTTPStorages/com.apple.progressd/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${HOME}/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${HOME}/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.progressd")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "/private/var/tmp/com.apple.progressd")
+	)
+)
+(deny file-read-metadata
+	(require-any
+		(literal "/System/Library/Caches/apticket.der")
+		(literal "/usr/standalone/firmware/apticket.der")
+		(subpath "/System/Library/Caches/com.apple.factorydata")
+		(subpath "/System/Library/Caches/com.apple.kernelcaches")
+		(subpath "/private/var/hardware/FactoryData")
+	)
+)
+
+(allow file-read-xattr
+	(require-all
+		(subpath "${HOME}/Library/Application Support/Ubiquity/genstore")
+		(extension "com.apple.librarian.ubiquity-revision")
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(subpath "${HOME}/Library/Application Support/CloudDocs/session/r")
+		(vnode-type REGULAR-FILE)
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/Ubiquity/genstore")
+		(extension "com.apple.librarian.ubiquity-revision")
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(%entitlement-is-present "com.apple.private.networkextension.configuration")
+		(literal "/private/var/preferences/com.apple.networkextension.plist")
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(vnode-type REGULAR-FILE)
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/ClassKit")
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.progressd")
+		)
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/iCloudDrive/[^/]+/session/r")
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(extension "com.apple.librarian.ubiquity-container")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Shared/AppGroup/[^/]+/File Provider Storage(/|$)")
+				(subpath "${FRONT_USER_HOME}")
+			)
+			(subpath "${HOME}/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/File Provider Storage")
+		)
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(literal "/private/var/preferences/com.apple.networkextension.uuidcache.plist")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(require-all
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Caches/ClassKit")
+				(subpath "${HOME}")
+			)
+			(require-all
+				(subpath "${FRONT_USER_HOME}")
+				(require-any
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/.ClassKit")
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Caches/ClassKit")
+				)
+			)
+			(require-all
+				(subpath "${HOME}")
+				(require-any
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/.ClassKit")
+					(require-all
+						(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Caches/ClassKit")
+						(subpath "${HOME}")
+					)
+				)
+			)
+		)
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(subpath "/private/var")
+		(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Application Support/iCloudDrive/[^/]+/session/r(/|$)")
+		(require-any
+			(subpath "${FRONT_USER_HOME}")
+			(subpath "${HOME}")
+		)
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(subpath "/AppleInternal")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(subpath "/usr/local/lib")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Application Support/CloudDocs/session/r")
+		(vnode-type REGULAR-FILE)
+		(extension "com.apple.clouddocs.version")
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(vnode-type SYMLINK)
+		(require-any
+			(require-all
+				(require-any
+					(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/PerUID")
+					(subpath "/private/var/.DocumentRevisions-V100/PerUID")
+					(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/PerUID")
+				)
+				(extension "com.apple.revisiond.revision")
+			)
+			(require-all
+				(require-any
+					(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/staging")
+					(subpath "/private/var/.DocumentRevisions-V100/staging")
+					(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/staging")
+				)
+				(require-any
+					(extension "com.apple.revisiond.staging")
+					(require-all
+						(require-any
+							(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/PerUID")
+							(subpath "/private/var/.DocumentRevisions-V100/PerUID")
+							(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/PerUID")
+						)
+						(extension "com.apple.revisiond.revision")
+					)
+				)
+			)
+		)
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(vnode-type DIRECTORY)
+		(require-any
+			(require-any
+				(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/ClassKit")
+				(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.progressd")
+			)
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.AppleAccount")
+		)
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(require-any
+			(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/staging")
+			(subpath "/private/var/.DocumentRevisions-V100/staging")
+			(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/staging")
+		)
+		(require-any
+			(extension "com.apple.revisiond.staging")
+			(require-all
+				(require-any
+					(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/PerUID")
+					(subpath "/private/var/.DocumentRevisions-V100/PerUID")
+					(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/PerUID")
+				)
+				(extension "com.apple.revisiond.revision")
+			)
+		)
+	)
+)
+(allow file-read-xattr
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/ClassKit/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Caches/ClassKit*")
+		(literal "${FRONT_USER_HOME}/Library/ConfigurationProfiles/EffectiveUserSettings.plist")
+		(literal "${FRONT_USER_HOME}/Library/UserConfigurationProfiles/EffectiveUserSettings.plist")
+		(literal "${FRONT_USER_HOME}/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Caches/ClassKit*")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.SystemConfiguration.plist")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/.ClassKit*")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Caches/ClassKit*")
+		(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles/EffectiveUserSettings.plist")
+		(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.nsurlstoragedresources/Library/dafsaData.bin")
+		(literal "/private/var/db/com.apple.networkextension.tracker-info")
+		(literal "/private/var/preferences/com.apple.NetworkStatistics.plist")
+		(literal "/private/var/preferences/com.apple.networkd.plist")
+		(literal "/private/var/preferences/com.apple.security.plist")
+		(subpath "${FRONT_USER_HOME}/Library/ClassKit")
+		(subpath "${HOME}/Library//private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${HOME}/Library/Caches/ClassKit")
+		(subpath "${HOME}/Library/Caches/com.apple.AppleAccount")
+		(subpath "${HOME}/Library/Caches/com.apple.progressd")
+		(subpath "${HOME}/Library/HTTPStorages/com.apple.progressd")
+		(subpath "${HOME}/Library/HTTPStorages/com.apple.progressd/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${HOME}/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${HOME}/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.progressd")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "/private/var/tmp/com.apple.progressd")
+	)
+)
+(deny file-read-xattr
+	(require-any
+		(literal "/System/Library/Caches/apticket.der")
+		(literal "/usr/standalone/firmware/apticket.der")
+		(subpath "/System/Library/Caches/com.apple.factorydata")
+		(subpath "/System/Library/Caches/com.apple.kernelcaches")
+		(subpath "/private/var/hardware/FactoryData")
+	)
+)
+
+(allow file-test-existence)
+
+(allow file-ungraft)
+
+(allow file-write*
+	(require-all
+		(subpath "${HOME}/Library/Mobile Documents")
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+	)
+)
+(allow file-write*
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(require-all
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Caches/ClassKit")
+				(subpath "${HOME}")
+			)
+			(require-all
+				(subpath "${FRONT_USER_HOME}")
+				(require-any
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/.ClassKit")
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Caches/ClassKit")
+				)
+			)
+			(require-all
+				(subpath "${HOME}")
+				(require-any
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/.ClassKit")
+					(require-all
+						(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Caches/ClassKit")
+						(subpath "${HOME}")
+					)
+				)
+			)
+		)
+	)
+)
+(allow file-write*
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+	)
+)
+(allow file-write*
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/File Provider Storage")
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+	)
+)
+(allow file-write*
+	(require-all
+		(vnode-type REGULAR-FILE)
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/ClassKit")
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.progressd")
+		)
+	)
+)
+(allow file-write*
+	(require-all
+		(subpath "/private/var")
+		(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Shared/AppGroup/[^/]+/File Provider Storage(/|$)")
+		(subpath "${FRONT_USER_HOME}")
+		(require-any
+			(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+			(extension "com.apple.librarian.ubiquity-container")
+		)
+	)
+)
+(allow file-write*
+	(require-all
+		(vnode-type SYMLINK)
+		(require-any
+			(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/staging")
+			(subpath "/private/var/.DocumentRevisions-V100/staging")
+			(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/staging")
+		)
+		(extension "com.apple.revisiond.staging")
+	)
+)
+(allow file-write*
+	(require-all
+		(vnode-type DIRECTORY)
+		(require-any
+			(require-all
+				(require-any
+					(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/staging")
+					(subpath "/private/var/.DocumentRevisions-V100/staging")
+					(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/staging")
+				)
+				(extension "com.apple.revisiond.staging")
+			)
+			(require-any
+				(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/ClassKit")
+				(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.progressd")
+			)
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.AppleAccount")
+		)
+	)
+)
+(allow file-write*
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/ClassKit/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Caches/ClassKit*")
+		(literal "${FRONT_USER_HOME}/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Caches/ClassKit*")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/.ClassKit*")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Caches/ClassKit*")
+		(subpath "${FRONT_USER_HOME}/Library/ClassKit")
+		(subpath "${HOME}/Library//private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${HOME}/Library/Caches/ClassKit")
+		(subpath "${HOME}/Library/Caches/com.apple.AppleAccount")
+		(subpath "${HOME}/Library/Caches/com.apple.progressd")
+		(subpath "${HOME}/Library/HTTPStorages/com.apple.progressd")
+		(subpath "${HOME}/Library/HTTPStorages/com.apple.progressd/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${HOME}/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${HOME}/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.progressd")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "/private/var/tmp/com.apple.progressd")
+	)
+)
+
+(allow file-write-create
+	(require-all
+		(subpath "${HOME}/Library/Mobile Documents")
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+	)
+)
+(allow file-write-create
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(require-all
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Caches/ClassKit")
+				(subpath "${HOME}")
+			)
+			(require-all
+				(subpath "${FRONT_USER_HOME}")
+				(require-any
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/.ClassKit")
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Caches/ClassKit")
+				)
+			)
+			(require-all
+				(subpath "${HOME}")
+				(require-any
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/.ClassKit")
+					(require-all
+						(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Caches/ClassKit")
+						(subpath "${HOME}")
+					)
+				)
+			)
+		)
+	)
+)
+(allow file-write-create
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+	)
+)
+(allow file-write-create
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/File Provider Storage")
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+	)
+)
+(allow file-write-create
+	(require-all
+		(subpath "/private/var")
+		(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Shared/AppGroup/[^/]+/File Provider Storage(/|$)")
+		(subpath "${FRONT_USER_HOME}")
+		(require-any
+			(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+			(extension "com.apple.librarian.ubiquity-container")
+		)
+	)
+)
+(allow file-write-create
+	(require-all
+		(vnode-type REGULAR-FILE)
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/ClassKit")
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.progressd")
+		)
+	)
+)
+(allow file-write-create
+	(require-all
+		(vnode-type DIRECTORY)
+		(require-any
+			(literal "${HOME}/Library/Caches")
+			(literal "${HOME}/Library/HTTPStorages")
+		)
+	)
+)
+(allow file-write-create
+	(require-all
+		(vnode-type DIRECTORY)
+		(require-any
+			(literal "${HOME}/Library/Mobile Documents")
+			(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+		)
+	)
+)
+(allow file-write-create
+	(require-all
+		(vnode-type SYMLINK)
+		(require-any
+			(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/staging")
+			(subpath "/private/var/.DocumentRevisions-V100/staging")
+			(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/staging")
+		)
+		(extension "com.apple.revisiond.staging")
+	)
+)
+(allow file-write-create
+	(require-all
+		(vnode-type DIRECTORY)
+		(require-any
+			(require-all
+				(require-any
+					(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/staging")
+					(subpath "/private/var/.DocumentRevisions-V100/staging")
+					(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/staging")
+				)
+				(extension "com.apple.revisiond.staging")
+			)
+			(require-any
+				(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/ClassKit")
+				(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.progressd")
+			)
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.AppleAccount")
+		)
+	)
+)
+(allow file-write-create
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/ClassKit/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Caches/ClassKit*")
+		(literal "${FRONT_USER_HOME}/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Caches/ClassKit*")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/.ClassKit*")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Caches/ClassKit*")
+		(subpath "${FRONT_USER_HOME}/Library/ClassKit")
+		(subpath "${HOME}/Library//private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${HOME}/Library/Caches/ClassKit")
+		(subpath "${HOME}/Library/Caches/com.apple.AppleAccount")
+		(subpath "${HOME}/Library/Caches/com.apple.progressd")
+		(subpath "${HOME}/Library/HTTPStorages/com.apple.progressd")
+		(subpath "${HOME}/Library/HTTPStorages/com.apple.progressd/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${HOME}/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${HOME}/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.progressd")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "/private/var/tmp/com.apple.progressd")
+	)
+)
+(deny file-write-create
+	(with no-report)
+	(literal "${HOME}/Library/Logs/CrashReporter/CFNetwork_*")
+)
+
+(deny file-write-setugid)
+
+(allow file-write-unlink
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(subpath "${HOME}/Library/Mobile Documents")
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(require-all
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Caches/ClassKit")
+				(subpath "${HOME}")
+			)
+			(require-all
+				(subpath "${FRONT_USER_HOME}")
+				(require-any
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/.ClassKit")
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Caches/ClassKit")
+				)
+			)
+			(require-all
+				(subpath "${HOME}")
+				(require-any
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/.ClassKit")
+					(require-all
+						(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/Library/Caches/ClassKit")
+						(subpath "${HOME}")
+					)
+				)
+			)
+		)
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/File Provider Storage")
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(vnode-type REGULAR-FILE)
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/ClassKit")
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.progressd")
+		)
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(subpath "/private/var")
+		(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Shared/AppGroup/[^/]+/File Provider Storage(/|$)")
+		(subpath "${FRONT_USER_HOME}")
+		(require-any
+			(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+			(extension "com.apple.librarian.ubiquity-container")
+		)
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(vnode-type SYMLINK)
+		(require-any
+			(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/staging")
+			(subpath "/private/var/.DocumentRevisions-V100/staging")
+			(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/staging")
+		)
+		(extension "com.apple.revisiond.staging")
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(vnode-type DIRECTORY)
+		(require-any
+			(require-all
+				(require-any
+					(subpath "${FRONT_USER_HOME}/.DocumentRevisions-V100/staging")
+					(subpath "/private/var/.DocumentRevisions-V100/staging")
+					(subpath "/private/var/PersonaVolumes/[^/]+/.DocumentRevisions-V100/staging")
+				)
+				(extension "com.apple.revisiond.staging")
+			)
+			(require-any
+				(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/ClassKit")
+				(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.progressd")
+			)
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.AppleAccount")
+		)
+	)
+)
+(allow file-write-unlink
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/ClassKit/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Caches/ClassKit*")
+		(literal "${FRONT_USER_HOME}/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Caches/ClassKit*")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/.ClassKit*")
+		(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Caches/ClassKit*")
+		(subpath "${FRONT_USER_HOME}/Library/ClassKit")
+		(subpath "${HOME}/Library//private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${HOME}/Library/Caches/ClassKit")
+		(subpath "${HOME}/Library/Caches/com.apple.AppleAccount")
+		(subpath "${HOME}/Library/Caches/com.apple.progressd")
+		(subpath "${HOME}/Library/HTTPStorages/com.apple.progressd")
+		(subpath "${HOME}/Library/HTTPStorages/com.apple.progressd/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${HOME}/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${HOME}/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "${PROCESS_TEMP_DIR}/com.apple.progressd")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents/iCloud~com~apple~homeroom")
+		(subpath "/private/var/tmp/com.apple.progressd")
+	)
+)
+
+(allow fs-quota*)
+
+(allow fs-snapshot-mount)
+
+(allow iokit-get-properties)
+
+(allow iokit-open-user-client
+	(require-any
+		(extension "com.apple.security.exception.iokit-user-client-class")
+		(iokit-registry-entry-class "AppleKeyStoreUserClient")
+	)
+)
+
+(allow iokit-open-service
+	(require-any
+		(%entitlement-is-present "com.apple.security.exception.iokit-user-client-class")
+		(iokit-registry-entry-class "AppleKeyStore")
+	)
+)
+
+(allow ipc-posix-shm-read-data
+	(require-all
+		(ipc-posix-name "apple.shm.notification_center")
+		(require-not (%entitlement-is-bool-true "com.apple.security.on-demand-install-capable"))
+	)
+)
+(allow ipc-posix-shm-read-data
+	(ipc-posix-name "/com.apple.AppSSO.version")
+)
+
+(deny job-creation)
+
+(deny lsopen
+	(profile-flag "deny-lsopen")
+)
+
+(allow mach-bootstrap)
+
+(allow mach-cross-domain-lookup)
+
+(allow mach-derive-port)
+
+(allow mach-lookup
+	(require-all
+		(global-name "com.apple.ak.auth.xpc")
+		(require-any
+			(%entitlement-is-bool-true "com.apple.authkit.client")
+			(%entitlement-is-bool-true "com.apple.authkit.client.internal")
+			(%entitlement-is-bool-true "com.apple.authkit.client.private")
+			(process-attribute is-apple-signed-executable)
+		)
+	)
+)
+(allow mach-lookup
+	(require-all
+		(global-name "com.apple.networkd_privileged")
+		(require-any
+			(%entitlement-is-bool-true "com.apple.networkd.advisory_socket")
+			(%entitlement-is-bool-true "com.apple.networkd.disable_opportunistic")
+			(%entitlement-is-bool-true "com.apple.networkd.modify_settings")
+			(%entitlement-is-bool-true "com.apple.networkd.persistent_interface")
+			(%entitlement-is-bool-true "com.apple.networkd_privileged")
+		)
+	)
+)
+(allow mach-lookup
+	(require-all
+		(global-name "com.apple.ak.anisette.xpc")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+(allow mach-lookup
+	(require-all
+		(global-name "com.apple.system.notification_center")
+		(%entitlement-is-bool-true "com.apple.security.on-demand-install-capable")
+	)
+)
+(allow mach-lookup
+	(require-any
+		(extension "com.apple.security.exception.mach-lookup.global-name")
+		(extension "com.apple.security.exception.mach-lookup.local-name")
+		(global-name "com.apple.AppSSO.service-xpc")
+		(global-name "com.apple.FileCoordination")
+		(global-name "com.apple.FileProvider")
+		(global-name "com.apple.GSSCred")
+		(global-name "com.apple.SystemConfiguration.DNSConfiguration")
+		(global-name "com.apple.SystemConfiguration.NetworkInformation")
+		(global-name "com.apple.SystemConfiguration.PPPController")
+		(global-name "com.apple.SystemConfiguration.SCNetworkReachability")
+		(global-name "com.apple.SystemConfiguration.configd")
+		(global-name "com.apple.SystemConfiguration.helper")
+		(global-name "com.apple.accountsd.accountmanager")
+		(global-name "com.apple.airplay.apsynccontroller.xpc")
+		(global-name "com.apple.airplay.endpoint.xpc")
+		(global-name "com.apple.audio.AudioSession")
+		(global-name "com.apple.audioanalyticsd")
+		(global-name "com.apple.awdd")
+		(global-name "com.apple.bird")
+		(global-name "com.apple.bird.token")
+		(global-name "com.apple.cfnetwork.AuthBrokerAgent")
+		(global-name "com.apple.cfnetwork.cfnetworkagent")
+		(global-name "com.apple.ckdiscretionaryd")
+		(global-name "com.apple.cloudasset.cloudd")
+		(global-name "com.apple.cloudd")
+		(global-name "com.apple.commcenter.cupolicy.xpc")
+		(global-name "com.apple.commcenter.xpc")
+		(global-name "com.apple.coreduetd.knowledge")
+		(global-name "com.apple.coremedia.admin")
+		(global-name "com.apple.coremedia.bytestream.xpc")
+		(global-name "com.apple.coremedia.capturesession")
+		(global-name "com.apple.coremedia.capturesource")
+		(global-name "com.apple.coremedia.endpoint.xpc")
+		(global-name "com.apple.coremedia.endpointremotecontrolsession.xpc")
+		(global-name "com.apple.coremedia.externalstoragedevicemanager.xpc")
+		(global-name "com.apple.coremedia.figcontentkeyboss.xpc")
+		(global-name "com.apple.coremedia.mediaparserd.formatreader.xpc")
+		(global-name "com.apple.coremedia.mediaparserd.jsonparser.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.asset.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.assetcacheinspector.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.assetimagegenerator.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.audiodeviceclock.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.audioprocessingtap.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.bytestream.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.cpeprotector.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.customurlloader.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.figcontentkeyboss.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.figcontentkeysession.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.figcpecryptor.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.figmetriceventtimeline.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.formatreader.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.player.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.remaker.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.samplebufferaudiorenderer.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.samplebufferrendersynchronizer.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.samplegenerator.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.sandboxserver.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.videocompositor.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.videotarget.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.visualcontext.xpc")
+		(global-name "com.apple.coremedia.remotequeue")
+		(global-name "com.apple.coremedia.routediscoverer.xpc")
+		(global-name "com.apple.coremedia.routingcontext.xpc")
+		(global-name "com.apple.coremedia.routingsessionmanager.xpc")
+		(global-name "com.apple.coremedia.sandboxserver")
+		(global-name "com.apple.coremedia.sandboxserver.xpc")
+		(global-name "com.apple.coremedia.sts")
+		(global-name "com.apple.coremedia.systemcontroller.xpc")
+		(global-name "com.apple.coremedia.videocodecd.compressionsession")
+		(global-name "com.apple.coremedia.videocodecd.compressionsession.xpc")
+		(global-name "com.apple.coremedia.videocodecd.decompressionsession")
+		(global-name "com.apple.coremedia.videocodecd.decompressionsession.xpc")
+		(global-name "com.apple.coremedia.volumecontroller.xpc")
+		(global-name "com.apple.dnssd.service")
+		(global-name "com.apple.itunescloudd.xpc")
+		(global-name "com.apple.itunesstored.xpc")
+		(global-name "com.apple.librariand")
+		(global-name "com.apple.lsd.advertisingidentifiers")
+		(global-name "com.apple.lsd.openurl")
+		(global-name "com.apple.mediaexperience.endpoint.xpc")
+		(global-name "com.apple.mediaexperience.systemmediacastingcontroller.xpc")
+		(global-name "com.apple.mediaserverd")
+		(global-name "com.apple.mobile.usermanagerd.xpc")
+		(global-name "com.apple.nehelper")
+		(global-name "com.apple.nesessionmanager")
+		(global-name "com.apple.networkd")
+		(global-name "com.apple.networkscored")
+		(global-name "com.apple.networkserviceproxy.fetch-token")
+		(global-name "com.apple.nsurlsessiond")
+		(global-name "com.apple.pegasus")
+		(global-name "com.apple.privacyaccountingd")
+		(global-name "com.apple.quicklook.ThumbnailsAgent")
+		(global-name "com.apple.revisiond")
+		(global-name "com.apple.securityd")
+		(global-name "com.apple.springboard.backgroundappservices")
+		(global-name "com.apple.symptoms.symptomsd.managed_events")
+		(global-name "com.apple.symptomsd")
+		(global-name "com.apple.tccd")
+		(global-name "com.apple.timesync.expositor")
+		(global-name "com.apple.timesync.manager")
+		(global-name "com.apple.timesync.ptp.manager")
+		(global-name "com.apple.trustd")
+		(global-name "com.apple.usymptomsd")
+	)
+)
+(deny mach-lookup
+	(require-any
+		(xpc-service-name "com.apple.CoreGraphics.CGPDFService")
+		(xpc-service-name "com.apple.WebKit.*")
+	)
+)
+
+(allow mach-register
+	(require-any
+		(extension "com.apple.security.exception.mach-register.global-name")
+		(extension "com.apple.security.exception.mach-register.local-name")
+	)
+)
+
+(allow mach-task-exception-port-set)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(allow mach-task-special-port*)
+
+(allow necp-client-open)
+
+(deny network*
+	(require-any
+		(literal "${FRONT_USER_HOME}/tmp/ubiquity.socket")
+		(literal "/private/var/tmp/ubiquity.socket")
+	)
+)
+
+(allow network-inbound
+	(%entitlement-is-bool-true "com.apple.developer.networking.multicast")
+)
+(allow network-inbound
+	(require-all
+		(extension "com.apple.app-sandbox.read-write")
+		(require-any
+			(subpath "${HOME}/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+		)
+	)
+)
+(allow network-inbound
+	(require-all
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+	)
+)
+(allow network-inbound
+	(require-all
+		(extension "com.apple.librarian.ubiquity-container")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Shared/AppGroup/[^/]+/File Provider Storage(/|$)")
+				(subpath "${FRONT_USER_HOME}")
+			)
+			(subpath "${HOME}/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/File Provider Storage")
+		)
+	)
+)
+(deny network-inbound
+	(require-any
+		(literal "${FRONT_USER_HOME}/tmp/ubiquity.socket")
+		(literal "/private/var/tmp/ubiquity.socket")
+	)
+)
+
+(allow network-bind
+	(%entitlement-is-bool-true "com.apple.developer.networking.multicast")
+)
+(allow network-bind
+	(require-all
+		(extension "com.apple.app-sandbox.read-write")
+		(require-any
+			(subpath "${HOME}/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+		)
+	)
+)
+(allow network-bind
+	(require-all
+		(%entitlement-is-bool-true "com.apple.private.librarian.container-proxy")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+	)
+)
+(allow network-bind
+	(require-all
+		(extension "com.apple.librarian.ubiquity-container")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Shared/AppGroup/[^/]+/File Provider Storage(/|$)")
+				(subpath "${FRONT_USER_HOME}")
+			)
+			(subpath "${HOME}/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Mobile Documents")
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/File Provider Storage")
+		)
+	)
+)
+(deny network-bind
+	(require-any
+		(literal "${FRONT_USER_HOME}/tmp/ubiquity.socket")
+		(literal "/private/var/tmp/ubiquity.socket")
+	)
+)
+
+(allow network-outbound)
+
+(allow nvram*)
+
+(allow process-codesigning)
+
+(allow process-info*)
+
+(allow process-iopolicy*)
+
+(allow sandbox-check)
+
+(allow signal
+	(target self)
+)
+
+(allow socket-option-get)
+
+(allow socket-option-set)
+
+(allow syscall-unix
+	(syscall-number
+		SYS___channel_open
+		SYS___channel_get_info
+		SYS___channel_sync
+		SYS___channel_get_opt
+		SYS___channel_set_opt)
+)
+
+(allow sysctl-read
+	(require-any
+		(sysctl-name "kern.ipc.maxsockbuf")
+		(sysctl-name "kern.nisdomainname")
+		(sysctl-name "net.routetable.*")
+		(sysctl-name "net.statistics")
+	)
+)
+
+(allow system-fsctl
+	(fsctl-command
+		(_IO "h" 31)
+		APFSIOC_DOC_ID_TO_FILE_ID
+		APFSIOC_GET_DIR_STATS
+		APFSIOC_GET_DIR_STATS_EXT
+		HFSIOC_TRANSFER_DOCUMENT_ID)
+)
+
+(deny system-kas-info)
+
+(with-filter (mac-policy-name "Sandbox")
+	(allow system-mac-syscall
+		(mac-syscall-number 5)
+	)
+)
+
+(allow system-memorystatus-control)
+
+(allow system-privilege)
+
+(allow system-socket
+	(require-all
+		(socket-domain AF_SYSTEM)
+		(socket-protocol 2)
+	)
+)
+(allow system-socket
+	(socket-domain 39 AF_ROUTE)
+)
+
+(allow user-preference-read
+	(require-any
+		(preference-domain "com.apple.CFNetwork")
+		(preference-domain "com.apple.CloudKit")
+		(preference-domain "com.apple.ImageIO")
+		(preference-domain "com.apple.appleaccount")
+		(preference-domain "com.apple.avfoundation")
+		(preference-domain "com.apple.coreaudio")
+		(preference-domain "com.apple.coremedia")
+		(preference-domain "com.apple.corevideo")
+		(preference-domain "com.apple.iclouddrive.features")
+		(preference-domain "com.apple.itunesstored")
+		(preference-domain "com.apple.mobileipod")
+		(preference-domain "com.apple.nsurlcache")
+		(preference-domain "com.apple.progressd")
+		(preference-domain "com.apple.storeservices.itfe")
+	)
+)
+
+(allow managed-preference-read
+	(require-any
+		(preference-domain "com.apple.CFNetwork")
+		(preference-domain "com.apple.CloudKit")
+		(preference-domain "com.apple.ImageIO")
+		(preference-domain "com.apple.appleaccount")
+		(preference-domain "com.apple.avfoundation")
+		(preference-domain "com.apple.coreaudio")
+		(preference-domain "com.apple.coremedia")
+		(preference-domain "com.apple.corevideo")
+		(preference-domain "com.apple.iclouddrive.features")
+		(preference-domain "com.apple.itunesstored")
+		(preference-domain "com.apple.mobileipod")
+		(preference-domain "com.apple.nsurlcache")
+		(preference-domain "com.apple.progressd")
+		(preference-domain "com.apple.storeservices.itfe")
+	)
+)
+
+(allow user-preference-write
+	(preference-domain "com.apple.progressd")
+)
+
+(allow exception-entitlement)
+
+(allow process-exec-update-label)

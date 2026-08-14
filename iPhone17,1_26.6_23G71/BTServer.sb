@@ -1,0 +1,1831 @@
+(version 1)
+(%extends-builtin "baseline")
+(enable-profile-flag "autobox-client")
+(enable-profile-flag "common-rules")
+(enable-profile-flag "common-syscall-rules")
+(enable-profile-flag "common-apple-internal-rules")
+(enable-profile-flag "common-apple-signed-executable-rules")
+(enable-profile-flag "common-mach-lookups")
+(enable-profile-flag "common-sysctl-rules")
+(enable-profile-flag "common-pluginkit-support")
+(enable-profile-flag "generic-sandbox-extension-support")
+(enable-profile-flag "common-debugging-rules")
+(enable-profile-flag "common-device-access")
+(enable-profile-flag "common-preferences-rules")
+(enable-profile-flag "common-mobilegestalt-rules")
+(enable-profile-flag "common-containermanagerd-rules")
+(enable-profile-flag "common-system-logging-rules")
+(enable-profile-flag "common-managed-configuration-read-rules")
+(enable-profile-flag "common-exception-entitlement-rules")
+
+;; (default) inherited from parent profile "baseline"
+
+(allow consume-extension)
+
+(allow darwin-notification-post)
+
+(allow dynamic-code-generation)
+
+(allow file-clone)
+
+(allow file-graft)
+
+(allow file-ioctl
+	(require-any
+		(literal "/dev/ptmx")
+		(literal "/dev/uart.log")
+	)
+)
+
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read")
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.bluetoothd")
+			(subpath "${HOME}/Library/HTTPStorages/com.apple.bluetoothd")
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read-write")
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.bluetoothd")
+			(subpath "${HOME}/Library/HTTPStorages/com.apple.bluetoothd")
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.aned.read-only")
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.bluetoothd")
+			(subpath "${HOME}/Library/HTTPStorages/com.apple.bluetoothd")
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.mediaserverd.read-write")
+		(require-any
+			(subpath "${HOME}/Library/Caches/com.apple.bluetoothd")
+			(subpath "${HOME}/Library/HTTPStorages/com.apple.bluetoothd")
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.nsurlsessiond.readonly")
+		(extension "com.apple.sandbox.executable")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.mediaserverd.read")
+		(require-any
+			(require-all
+				(extension-class "com.apple.mediaserverd.read")
+				(require-any
+					(extension "com.apple.security.exception.files.absolute-path.read-only")
+					(extension "com.apple.security.exception.files.absolute-path.read-write")
+					(extension "com.apple.security.exception.files.home-relative-path.read-only")
+					(extension "com.apple.security.exception.files.home-relative-path.read-write")
+				)
+			)
+			(require-any
+				(subpath "${HOME}/Library/Caches/com.apple.bluetoothd")
+				(subpath "${HOME}/Library/HTTPStorages/com.apple.bluetoothd")
+			)
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.sandbox.pty")
+		(literal "/dev/ttys*")
+		(regex #"^/dev/ttys([0-9])*")
+	)
+)
+
+(allow file-link)
+(deny file-link
+	(subpath "${HOME}/Library/AddressBook")
+)
+
+(allow file-lock)
+
+(allow file-map-executable
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-map-executable
+	(require-all
+		(system-attribute carrier-build)
+		(require-any
+			(subpath "/AppleInternal")
+			(subpath "/usr/local/lib")
+		)
+	)
+)
+
+(allow file-read*
+	(require-all
+		(literal "/dev/ttys*")
+		(regex #"^/dev/ttys([0-9])*")
+		(extension "com.apple.sandbox.pty")
+	)
+)
+(allow file-read*
+	(require-all
+		(%entitlement-is-present "com.apple.private.networkextension.configuration")
+		(literal "/private/var/preferences/com.apple.networkextension.plist")
+	)
+)
+(allow file-read*
+	(require-all
+		(extension "com.apple.app-sandbox.read-write")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(require-any
+					(subpath "${FRONT_USER_HOME}")
+					(subpath "${HOME}")
+				)
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/")
+			)
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(%entitlement-is-bool-true "com.apple.Contacts.database-allow")
+		(extension "com.apple.tcc.kTCCServiceAddressBook")
+		(require-any
+			(literal "${HOME}/Library/Preferences/com.apple.mobilephone.speeddial.plist")
+			(subpath "${HOME}/Library/AddressBook")
+			(subpath "${HOME}/Library/AddressBook/Delegates")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(extension "com.apple.assets.read")
+		(require-any
+			(subpath "${HOME}/Library/Assets")
+			(subpath "/private/var/MobileAsset")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/private/var")
+		(subpath "${FRONT_USER_HOME}")
+		(require-any
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*/carrier\.plist$")
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*\.png$")
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+/GeoServices($|/)")
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Logs/CrashReporter/(Retired/)?(\.)?bluetoothd-")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/System/Library/Carrier Bundles")
+		(require-any
+			(regex #"^/System/Library/Carrier Bundles/.*/carrier\.plist$")
+			(regex #"^/System/Library/Carrier Bundles/.*\.png$")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.bluetoothd")
+	)
+)
+(allow file-read*
+	(require-all
+		(process-attribute is-apple-signed-executable)
+		(literal "/private/var/preferences/com.apple.networkextension.uuidcache.plist")
+	)
+)
+(allow file-read*
+	(require-all
+		(system-attribute carrier-build)
+		(require-any
+			(subpath "/AppleInternal")
+			(subpath "/usr/local/lib")
+		)
+	)
+)
+(allow file-read*
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/Logs/CrashReporter")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.carrier.plist")
+		(literal "/dev/ptmx")
+		(literal "/dev/uart.log")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.SystemConfiguration.plist")
+		(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.nsurlstoragedresources/Library/dafsaData.bin")
+		(literal "/private/var/db/com.apple.networkextension.tracker-info")
+		(literal "/private/var/preferences/com.apple.NetworkStatistics.plist")
+		(literal "/private/var/preferences/com.apple.networkd.plist")
+		(literal "/private/var/preferences/com.apple.security.plist")
+		(literal "/private/var/wireless/Library/CallHistory")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-journal")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-shm")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-wal")
+		(literal "/usr/standalone/firmware/apticket.der")
+		(subpath "${FRONT_USER_HOME}/Library/Caches/GeoServices")
+		(subpath "${FRONT_USER_HOME}/Library/Carrier Bundles/Overlay")
+		(subpath "${HOME}/Library/Caches/com.apple.bluetoothd")
+		(subpath "${HOME}/Library/ExposureNotification")
+		(subpath "${HOME}/Library/Fonts")
+		(subpath "${HOME}/Library/HTTPStorages/com.apple.bluetoothd")
+		(subpath "${HOME}/Library/Logs/Bluetooth")
+		(subpath "${HOME}/Library/Logs/ULLA")
+		(subpath "${HOME}/Library/MobileBluetooth")
+		(subpath "${PROCESS_TEMP_DIR}")
+		(subpath "/Library/Application Support/BTServer")
+		(subpath "/private/etc/bluetool")
+		(subpath "/private/preboot")
+		(subpath "/private/var/containers/Data/System/com.apple.geod")
+		(subpath "/private/var/db/ConnectivityPowerTableUpdates")
+		(subpath "/private/var/hardware/FactoryData")
+		(subpath "/private/var/tmp")
+		(subpath "/private/var/wireless/Library/Logs/awd")
+		(subpath "/usr/sbin")
+	)
+)
+(deny file-read*
+	(literal "${ANY_USER_HOME}/Library/Caches/GeoServices/tguid.bin")
+)
+
+(allow file-read-data
+	(require-all
+		(%entitlement-is-present "com.apple.private.networkextension.configuration")
+		(literal "/private/var/preferences/com.apple.networkextension.plist")
+	)
+)
+(allow file-read-data
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-read-data
+	(require-all
+		(extension "com.apple.assets.read")
+		(require-any
+			(subpath "${HOME}/Library/Assets")
+			(subpath "/private/var/MobileAsset")
+		)
+	)
+)
+(allow file-read-data
+	(require-all
+		(%entitlement-is-bool-true "com.apple.Contacts.database-allow")
+		(extension "com.apple.tcc.kTCCServiceAddressBook")
+		(require-any
+			(literal "${HOME}/Library/Preferences/com.apple.mobilephone.speeddial.plist")
+			(subpath "${HOME}/Library/AddressBook")
+			(subpath "${HOME}/Library/AddressBook/Delegates")
+		)
+	)
+)
+(allow file-read-data
+	(require-all
+		(literal "/dev/ttys*")
+		(regex #"^/dev/ttys([0-9])*")
+		(extension "com.apple.sandbox.pty")
+	)
+)
+(allow file-read-data
+	(require-all
+		(subpath "/private/var")
+		(subpath "${FRONT_USER_HOME}")
+		(require-any
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*/carrier\.plist$")
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*\.png$")
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+/GeoServices($|/)")
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Logs/CrashReporter/(Retired/)?(\.)?bluetoothd-")
+		)
+	)
+)
+(allow file-read-data
+	(require-all
+		(extension "com.apple.app-sandbox.read-write")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(require-any
+					(subpath "${FRONT_USER_HOME}")
+					(subpath "${HOME}")
+				)
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/")
+			)
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+")
+		)
+	)
+)
+(allow file-read-data
+	(require-all
+		(subpath "/System/Library/Carrier Bundles")
+		(require-any
+			(regex #"^/System/Library/Carrier Bundles/.*/carrier\.plist$")
+			(regex #"^/System/Library/Carrier Bundles/.*\.png$")
+		)
+	)
+)
+(allow file-read-data
+	(require-all
+		(vnode-type SOCKET)
+		(literal "${FRONT_USER_HOME}/Library/ExternalAccessory/ea*")
+	)
+)
+(allow file-read-data
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.bluetoothd")
+	)
+)
+(allow file-read-data
+	(require-all
+		(process-attribute is-apple-signed-executable)
+		(literal "/private/var/preferences/com.apple.networkextension.uuidcache.plist")
+	)
+)
+(allow file-read-data
+	(require-all
+		(system-attribute carrier-build)
+		(require-any
+			(subpath "/AppleInternal")
+			(subpath "/usr/local/lib")
+		)
+	)
+)
+(allow file-read-data
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/Logs/CrashReporter")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.carrier.plist")
+		(literal "/dev/btwake")
+		(literal "/dev/ptmx")
+		(literal "/dev/uart.log")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.SystemConfiguration.plist")
+		(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.nsurlstoragedresources/Library/dafsaData.bin")
+		(literal "/private/var/db/com.apple.networkextension.tracker-info")
+		(literal "/private/var/preferences/SystemConfiguration/com.apple.radios.plist")
+		(literal "/private/var/preferences/com.apple.NetworkStatistics.plist")
+		(literal "/private/var/preferences/com.apple.networkd.plist")
+		(literal "/private/var/preferences/com.apple.security.plist")
+		(literal "/private/var/wireless/Library/CallHistory")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-journal")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-shm")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-wal")
+		(literal "/usr/sbin")
+		(literal "/usr/sbin/BTServer")
+		(literal "/usr/standalone/firmware/apticket.der")
+		(subpath "${FRONT_USER_HOME}/Containers/Bundle")
+		(subpath "${FRONT_USER_HOME}/Library/Caches/GeoServices")
+		(subpath "${FRONT_USER_HOME}/Library/Carrier Bundles/Overlay")
+		(subpath "${HOME}/Library/Caches/com.apple.bluetoothd")
+		(subpath "${HOME}/Library/ExposureNotification")
+		(subpath "${HOME}/Library/Fonts")
+		(subpath "${HOME}/Library/HTTPStorages/com.apple.bluetoothd")
+		(subpath "${HOME}/Library/Logs/Bluetooth")
+		(subpath "${HOME}/Library/Logs/ULLA")
+		(subpath "${HOME}/Library/MobileBluetooth")
+		(subpath "${PROCESS_TEMP_DIR}")
+		(subpath "/AppleInternal/Applications")
+		(subpath "/Applications")
+		(subpath "/Developer/Applications")
+		(subpath "/Library/Application Support/BTServer")
+		(subpath "/System")
+		(subpath "/System/Developer/Applications")
+		(subpath "/private/etc/bluetool")
+		(subpath "/private/preboot")
+		(subpath "/private/var/containers/Bundle")
+		(subpath "/private/var/containers/Data/System/com.apple.geod")
+		(subpath "/private/var/db/ConnectivityPowerTableUpdates")
+		(subpath "/private/var/factory_mount/[^/]+/Applications")
+		(subpath "/private/var/hardware/FactoryData")
+		(subpath "/private/var/personalized_automation/Applications")
+		(subpath "/private/var/personalized_debug/Applications")
+		(subpath "/private/var/personalized_factory/[^/]+/Applications")
+		(subpath "/private/var/tmp")
+		(subpath "/private/var/wireless/Library/Logs/awd")
+		(subpath "/usr/sbin")
+	)
+)
+(deny file-read-data
+	(literal "${ANY_USER_HOME}/Library/Caches/GeoServices/tguid.bin")
+)
+
+(allow file-read-metadata
+	(require-all
+		(literal "/dev/ttys*")
+		(regex #"^/dev/ttys([0-9])*")
+		(extension "com.apple.sandbox.pty")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(%entitlement-is-present "com.apple.private.networkextension.configuration")
+		(literal "/private/var/preferences/com.apple.networkextension.plist")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(extension "com.apple.app-sandbox.read-write")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(require-any
+					(subpath "${FRONT_USER_HOME}")
+					(subpath "${HOME}")
+				)
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/")
+			)
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(%entitlement-is-bool-true "com.apple.Contacts.database-allow")
+		(extension "com.apple.tcc.kTCCServiceAddressBook")
+		(require-any
+			(literal "${HOME}/Library/Preferences/com.apple.mobilephone.speeddial.plist")
+			(subpath "${HOME}/Library/AddressBook")
+			(subpath "${HOME}/Library/AddressBook/Delegates")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(extension "com.apple.assets.read")
+		(require-any
+			(subpath "${HOME}/Library/Assets")
+			(subpath "/private/var/MobileAsset")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "/private/var")
+		(subpath "${FRONT_USER_HOME}")
+		(require-any
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*/carrier\.plist$")
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*\.png$")
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+/GeoServices($|/)")
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Logs/CrashReporter/(Retired/)?(\.)?bluetoothd-")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "/System/Library/Carrier Bundles")
+		(require-any
+			(regex #"^/System/Library/Carrier Bundles/.*/carrier\.plist$")
+			(regex #"^/System/Library/Carrier Bundles/.*\.png$")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.bluetoothd")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(process-attribute is-apple-signed-executable)
+		(require-any
+			(literal "${FRONT_USER_HOME}/Library/DeviceRegistry")
+			(require-all
+				(subpath "/private/var")
+				(require-any
+					(literal "/private/var/preferences/com.apple.networkextension.uuidcache.plist")
+					(require-all
+						(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+$")
+						(subpath "${FRONT_USER_HOME}")
+					)
+				)
+			)
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(system-attribute carrier-build)
+		(require-any
+			(subpath "/AppleInternal")
+			(subpath "/usr/local/lib")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/Logs/CrashReporter")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.carrier.plist")
+		(literal "${HOME}")
+		(literal "${HOME}/Library/Caches")
+		(literal "${HOME}/Library/HTTPStorages")
+		(literal "${HOME}/Library/PPTDevice")
+		(literal "${HOME}/Library/Preferences")
+		(literal "/Library/Preferences")
+		(literal "/dev/ptmx")
+		(literal "/dev/uart.log")
+		(literal "/private/var")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.SystemConfiguration.plist")
+		(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.nsurlstoragedresources/Library/dafsaData.bin")
+		(literal "/private/var/db/com.apple.networkextension.tracker-info")
+		(literal "/private/var/preferences/com.apple.NetworkStatistics.plist")
+		(literal "/private/var/preferences/com.apple.networkd.plist")
+		(literal "/private/var/preferences/com.apple.security.plist")
+		(literal "/private/var/wireless")
+		(literal "/private/var/wireless/Library")
+		(literal "/private/var/wireless/Library/CallHistory")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-journal")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-shm")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-wal")
+		(literal "/usr/sbin")
+		(literal "/usr/sbin/BTServer")
+		(literal "/usr/standalone/firmware/apticket.der")
+		(subpath "${FRONT_USER_HOME}/Library/Caches/GeoServices")
+		(subpath "${FRONT_USER_HOME}/Library/Carrier Bundles")
+		(subpath "${FRONT_USER_HOME}/Library/Carrier Bundles/Overlay")
+		(subpath "${FRONT_USER_HOME}/Library/Logs/CrashReporter")
+		(subpath "${HOME}/Library/Caches/com.apple.bluetoothd")
+		(subpath "${HOME}/Library/ExposureNotification")
+		(subpath "${HOME}/Library/Fonts")
+		(subpath "${HOME}/Library/HTTPStorages/com.apple.bluetoothd")
+		(subpath "${HOME}/Library/Logs/Bluetooth")
+		(subpath "${HOME}/Library/Logs/ULLA")
+		(subpath "${HOME}/Library/MobileBluetooth")
+		(subpath "${PROCESS_TEMP_DIR}")
+		(subpath "/Library/Application Support/BTServer")
+		(subpath "/private/etc/bluetool")
+		(subpath "/private/preboot")
+		(subpath "/private/var/containers/Data/System/com.apple.geod")
+		(subpath "/private/var/db/ConnectivityPowerTableUpdates")
+		(subpath "/private/var/hardware/FactoryData")
+		(subpath "/private/var/tmp")
+		(subpath "/private/var/wireless/Library/Logs/awd")
+		(subpath "/usr/sbin")
+	)
+)
+(deny file-read-metadata
+	(literal "${ANY_USER_HOME}/Library/Caches/GeoServices/tguid.bin")
+)
+
+(allow file-read-xattr
+	(require-all
+		(literal "/dev/ttys*")
+		(regex #"^/dev/ttys([0-9])*")
+		(extension "com.apple.sandbox.pty")
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(%entitlement-is-present "com.apple.private.networkextension.configuration")
+		(literal "/private/var/preferences/com.apple.networkextension.plist")
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(extension "com.apple.app-sandbox.read-write")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(require-any
+					(subpath "${FRONT_USER_HOME}")
+					(subpath "${HOME}")
+				)
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/")
+			)
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+")
+		)
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(%entitlement-is-bool-true "com.apple.Contacts.database-allow")
+		(extension "com.apple.tcc.kTCCServiceAddressBook")
+		(require-any
+			(literal "${HOME}/Library/Preferences/com.apple.mobilephone.speeddial.plist")
+			(subpath "${HOME}/Library/AddressBook")
+			(subpath "${HOME}/Library/AddressBook/Delegates")
+		)
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(extension "com.apple.assets.read")
+		(require-any
+			(subpath "${HOME}/Library/Assets")
+			(subpath "/private/var/MobileAsset")
+		)
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(subpath "/private/var")
+		(subpath "${FRONT_USER_HOME}")
+		(require-any
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*/carrier\.plist$")
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*\.png$")
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+/GeoServices($|/)")
+			(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Logs/CrashReporter/(Retired/)?(\.)?bluetoothd-")
+		)
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(subpath "/System/Library/Carrier Bundles")
+		(require-any
+			(regex #"^/System/Library/Carrier Bundles/.*/carrier\.plist$")
+			(regex #"^/System/Library/Carrier Bundles/.*\.png$")
+		)
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.bluetoothd")
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(process-attribute is-apple-signed-executable)
+		(literal "/private/var/preferences/com.apple.networkextension.uuidcache.plist")
+	)
+)
+(allow file-read-xattr
+	(require-all
+		(system-attribute carrier-build)
+		(require-any
+			(subpath "/AppleInternal")
+			(subpath "/usr/local/lib")
+		)
+	)
+)
+(allow file-read-xattr
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/Logs/CrashReporter")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.carrier.plist")
+		(literal "/dev/ptmx")
+		(literal "/dev/uart.log")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.SystemConfiguration.plist")
+		(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.nsurlstoragedresources/Library/dafsaData.bin")
+		(literal "/private/var/db/com.apple.networkextension.tracker-info")
+		(literal "/private/var/preferences/com.apple.NetworkStatistics.plist")
+		(literal "/private/var/preferences/com.apple.networkd.plist")
+		(literal "/private/var/preferences/com.apple.security.plist")
+		(literal "/private/var/wireless/Library/CallHistory")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-journal")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-shm")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-wal")
+		(literal "/usr/standalone/firmware/apticket.der")
+		(subpath "${FRONT_USER_HOME}/Library/Caches/GeoServices")
+		(subpath "${FRONT_USER_HOME}/Library/Carrier Bundles/Overlay")
+		(subpath "${FRONT_USER_HOME}/Library/Logs/CrashReporter")
+		(subpath "${HOME}/Library/Caches/com.apple.bluetoothd")
+		(subpath "${HOME}/Library/ExposureNotification")
+		(subpath "${HOME}/Library/Fonts")
+		(subpath "${HOME}/Library/HTTPStorages/com.apple.bluetoothd")
+		(subpath "${HOME}/Library/Logs/Bluetooth")
+		(subpath "${HOME}/Library/Logs/ULLA")
+		(subpath "${HOME}/Library/MobileBluetooth")
+		(subpath "${PROCESS_TEMP_DIR}")
+		(subpath "/Library/Application Support/BTServer")
+		(subpath "/private/etc/bluetool")
+		(subpath "/private/preboot")
+		(subpath "/private/var/containers/Data/System/com.apple.geod")
+		(subpath "/private/var/db/ConnectivityPowerTableUpdates")
+		(subpath "/private/var/hardware/FactoryData")
+		(subpath "/private/var/tmp")
+		(subpath "/private/var/wireless/Library/Logs/awd")
+		(subpath "/usr/sbin")
+	)
+)
+(deny file-read-xattr
+	(literal "${ANY_USER_HOME}/Library/Caches/GeoServices/tguid.bin")
+)
+
+(allow file-test-existence)
+
+(allow file-ungraft)
+
+(allow file-write*
+	(require-all
+		(subpath "/private/var")
+		(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Logs/CrashReporter/(Retired/)?(\.)?bluetoothd-")
+		(subpath "${FRONT_USER_HOME}")
+	)
+)
+(allow file-write*
+	(require-all
+		(%entitlement-is-bool-true "com.apple.Contacts.database-allow")
+		(extension "com.apple.tcc.kTCCServiceAddressBook")
+		(require-any
+			(require-all
+				(vnode-type REGULAR-FILE)
+				(require-any
+					(subpath "${HOME}/Library/AddressBook")
+					(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.bluetoothd")
+				)
+			)
+			(subpath "${HOME}/Library/AddressBook/Delegates")
+		)
+	)
+)
+(allow file-write*
+	(require-all
+		(extension "com.apple.app-sandbox.read-write")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/")
+				(require-any
+					(subpath "${FRONT_USER_HOME}")
+					(subpath "${HOME}")
+				)
+			)
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+")
+		)
+	)
+)
+(allow file-write*
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.bluetoothd")
+	)
+)
+(allow file-write*
+	(require-any
+		(literal "${HOME}/Library/Logs/CrashReporter/hci")
+		(literal "/Library/Application Support/BTServer")
+		(literal "/Library/Application Support/BTServer/pincode_defaults.db")
+		(literal "/Library/Application Support/BTServer/pincode_defaults.db-journal")
+		(literal "/Library/Application Support/BTServer/pincode_defaults.db-shm")
+		(literal "/Library/Application Support/BTServer/pincode_defaults.db-wal")
+		(literal "/private/var/wireless/Library/CallHistory")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-journal")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-shm")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-wal")
+		(subpath "${HOME}/Library/Caches/com.apple.bluetoothd")
+		(subpath "${HOME}/Library/ExposureNotification")
+		(subpath "${HOME}/Library/HTTPStorages/com.apple.bluetoothd")
+		(subpath "${HOME}/Library/Logs/Bluetooth")
+		(subpath "${HOME}/Library/Logs/ULLA")
+		(subpath "${HOME}/Library/MobileBluetooth")
+		(subpath "${PROCESS_TEMP_DIR}")
+		(subpath "/private/var/db/ConnectivityPowerTableUpdates")
+		(subpath "/private/var/tmp")
+		(subpath "/private/var/wireless/Library/Logs/awd")
+	)
+)
+(deny file-write*
+	(literal "${ANY_USER_HOME}/Library/Caches/GeoServices/tguid.bin")
+)
+
+(allow file-write-create
+	(require-all
+		(subpath "/private/var")
+		(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Logs/CrashReporter/(Retired/)?(\.)?bluetoothd-")
+		(subpath "${FRONT_USER_HOME}")
+	)
+)
+(allow file-write-create
+	(require-all
+		(%entitlement-is-bool-true "com.apple.Contacts.database-allow")
+		(extension "com.apple.tcc.kTCCServiceAddressBook")
+		(require-any
+			(require-all
+				(vnode-type REGULAR-FILE)
+				(require-any
+					(subpath "${HOME}/Library/AddressBook")
+					(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.bluetoothd")
+				)
+			)
+			(subpath "${HOME}/Library/AddressBook/Delegates")
+		)
+	)
+)
+(allow file-write-create
+	(require-all
+		(extension "com.apple.app-sandbox.read-write")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/")
+				(require-any
+					(subpath "${FRONT_USER_HOME}")
+					(subpath "${HOME}")
+				)
+			)
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+")
+		)
+	)
+)
+(allow file-write-create
+	(require-all
+		(process-attribute is-apple-signed-executable)
+		(vnode-type DIRECTORY)
+		(require-any
+			(literal "${FRONT_USER_HOME}/Library/DeviceRegistry")
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/DeviceRegistry/[-0-9A-Z]+$")
+				(subpath "${FRONT_USER_HOME}")
+			)
+		)
+	)
+)
+(allow file-write-create
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.bluetoothd")
+	)
+)
+(allow file-write-create
+	(require-all
+		(vnode-type DIRECTORY)
+		(require-any
+			(literal "${HOME}/Library/Caches")
+			(literal "${HOME}/Library/HTTPStorages")
+		)
+	)
+)
+(allow file-write-create
+	(require-any
+		(literal "${HOME}/Library/Logs/CrashReporter/hci")
+		(literal "/Library/Application Support/BTServer")
+		(literal "/Library/Application Support/BTServer/pincode_defaults.db")
+		(literal "/Library/Application Support/BTServer/pincode_defaults.db-journal")
+		(literal "/Library/Application Support/BTServer/pincode_defaults.db-shm")
+		(literal "/Library/Application Support/BTServer/pincode_defaults.db-wal")
+		(literal "/private/var/wireless/Library/CallHistory")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-journal")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-shm")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-wal")
+		(subpath "${HOME}/Library/Caches/com.apple.bluetoothd")
+		(subpath "${HOME}/Library/ExposureNotification")
+		(subpath "${HOME}/Library/HTTPStorages/com.apple.bluetoothd")
+		(subpath "${HOME}/Library/Logs/Bluetooth")
+		(subpath "${HOME}/Library/Logs/ULLA")
+		(subpath "${HOME}/Library/MobileBluetooth")
+		(subpath "${PROCESS_TEMP_DIR}")
+		(subpath "/private/var/db/ConnectivityPowerTableUpdates")
+		(subpath "/private/var/tmp")
+		(subpath "/private/var/wireless/Library/Logs/awd")
+	)
+)
+(deny file-write-create
+	(with no-report)
+	(literal "${HOME}/Library/Logs/CrashReporter/CFNetwork_*")
+)
+(deny file-write-create
+	(literal "${ANY_USER_HOME}/Library/Caches/GeoServices/tguid.bin")
+)
+
+(allow file-write-data
+	(require-all
+		(literal "/dev/ttys*")
+		(extension "com.apple.sandbox.pty")
+		(regex #"^/dev/ttys([0-9])*")
+	)
+)
+(allow file-write-data
+	(require-all
+		(subpath "/private/var")
+		(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Logs/CrashReporter/(Retired/)?(\.)?bluetoothd-")
+		(subpath "${FRONT_USER_HOME}")
+	)
+)
+(allow file-write-data
+	(require-all
+		(%entitlement-is-bool-true "com.apple.Contacts.database-allow")
+		(extension "com.apple.tcc.kTCCServiceAddressBook")
+		(require-any
+			(require-all
+				(vnode-type REGULAR-FILE)
+				(require-any
+					(subpath "${HOME}/Library/AddressBook")
+					(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.bluetoothd")
+				)
+			)
+			(subpath "${HOME}/Library/AddressBook/Delegates")
+		)
+	)
+)
+(allow file-write-data
+	(require-all
+		(extension "com.apple.app-sandbox.read-write")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/")
+				(require-any
+					(subpath "${FRONT_USER_HOME}")
+					(subpath "${HOME}")
+				)
+			)
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+")
+		)
+	)
+)
+(allow file-write-data
+	(require-all
+		(vnode-type SOCKET)
+		(literal "${FRONT_USER_HOME}/Library/ExternalAccessory/ea*")
+	)
+)
+(allow file-write-data
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.bluetoothd")
+	)
+)
+(allow file-write-data
+	(require-any
+		(literal "${HOME}/Library/Logs/CrashReporter/hci")
+		(literal "/Library/Application Support/BTServer")
+		(literal "/Library/Application Support/BTServer/pincode_defaults.db")
+		(literal "/Library/Application Support/BTServer/pincode_defaults.db-journal")
+		(literal "/Library/Application Support/BTServer/pincode_defaults.db-shm")
+		(literal "/Library/Application Support/BTServer/pincode_defaults.db-wal")
+		(literal "/dev/ptmx")
+		(literal "/dev/uart.log")
+		(literal "/private/var/wireless/Library/CallHistory")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-journal")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-shm")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-wal")
+		(subpath "${HOME}/Library/Caches/com.apple.bluetoothd")
+		(subpath "${HOME}/Library/ExposureNotification")
+		(subpath "${HOME}/Library/HTTPStorages/com.apple.bluetoothd")
+		(subpath "${HOME}/Library/Logs/Bluetooth")
+		(subpath "${HOME}/Library/Logs/ULLA")
+		(subpath "${HOME}/Library/MobileBluetooth")
+		(subpath "${PROCESS_TEMP_DIR}")
+		(subpath "/private/var/db/ConnectivityPowerTableUpdates")
+		(subpath "/private/var/tmp")
+		(subpath "/private/var/wireless/Library/Logs/awd")
+	)
+)
+(deny file-write-data
+	(literal "${ANY_USER_HOME}/Library/Caches/GeoServices/tguid.bin")
+)
+
+(allow file-write-mode
+	(require-all
+		(literal "/dev/ttys*")
+		(regex #"^/dev/ttys([0-9])*")
+	)
+)
+(allow file-write-mode
+	(require-all
+		(subpath "/private/var")
+		(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Logs/CrashReporter/(Retired/)?(\.)?bluetoothd-")
+		(subpath "${FRONT_USER_HOME}")
+	)
+)
+(allow file-write-mode
+	(require-all
+		(%entitlement-is-bool-true "com.apple.Contacts.database-allow")
+		(extension "com.apple.tcc.kTCCServiceAddressBook")
+		(require-any
+			(require-all
+				(vnode-type REGULAR-FILE)
+				(require-any
+					(subpath "${HOME}/Library/AddressBook")
+					(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.bluetoothd")
+				)
+			)
+			(subpath "${HOME}/Library/AddressBook/Delegates")
+		)
+	)
+)
+(allow file-write-mode
+	(require-all
+		(extension "com.apple.app-sandbox.read-write")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/")
+				(require-any
+					(subpath "${FRONT_USER_HOME}")
+					(subpath "${HOME}")
+				)
+			)
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+")
+		)
+	)
+)
+(allow file-write-mode
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.bluetoothd")
+	)
+)
+(allow file-write-mode
+	(require-any
+		(literal "${HOME}/Library/Logs/CrashReporter/hci")
+		(literal "/Library/Application Support/BTServer")
+		(literal "/Library/Application Support/BTServer/pincode_defaults.db")
+		(literal "/Library/Application Support/BTServer/pincode_defaults.db-journal")
+		(literal "/Library/Application Support/BTServer/pincode_defaults.db-shm")
+		(literal "/Library/Application Support/BTServer/pincode_defaults.db-wal")
+		(literal "/private/var/wireless/Library/CallHistory")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-journal")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-shm")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-wal")
+		(subpath "${HOME}/Library/Caches/com.apple.bluetoothd")
+		(subpath "${HOME}/Library/ExposureNotification")
+		(subpath "${HOME}/Library/HTTPStorages/com.apple.bluetoothd")
+		(subpath "${HOME}/Library/Logs/Bluetooth")
+		(subpath "${HOME}/Library/Logs/ULLA")
+		(subpath "${HOME}/Library/MobileBluetooth")
+		(subpath "${PROCESS_TEMP_DIR}")
+		(subpath "/private/var/db/ConnectivityPowerTableUpdates")
+		(subpath "/private/var/tmp")
+		(subpath "/private/var/wireless/Library/Logs/awd")
+	)
+)
+(deny file-write-mode
+	(literal "${ANY_USER_HOME}/Library/Caches/GeoServices/tguid.bin")
+)
+
+(allow file-write-owner
+	(require-all
+		(literal "/dev/ttys*")
+		(regex #"^/dev/ttys([0-9])*")
+	)
+)
+(allow file-write-owner
+	(require-all
+		(subpath "/private/var")
+		(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Logs/CrashReporter/(Retired/)?(\.)?bluetoothd-")
+		(subpath "${FRONT_USER_HOME}")
+	)
+)
+(allow file-write-owner
+	(require-all
+		(%entitlement-is-bool-true "com.apple.Contacts.database-allow")
+		(extension "com.apple.tcc.kTCCServiceAddressBook")
+		(require-any
+			(require-all
+				(vnode-type REGULAR-FILE)
+				(require-any
+					(subpath "${HOME}/Library/AddressBook")
+					(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.bluetoothd")
+				)
+			)
+			(subpath "${HOME}/Library/AddressBook/Delegates")
+		)
+	)
+)
+(allow file-write-owner
+	(require-all
+		(extension "com.apple.app-sandbox.read-write")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/")
+				(require-any
+					(subpath "${FRONT_USER_HOME}")
+					(subpath "${HOME}")
+				)
+			)
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+")
+		)
+	)
+)
+(allow file-write-owner
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.bluetoothd")
+	)
+)
+(allow file-write-owner
+	(require-any
+		(literal "${HOME}/Library/Logs/CrashReporter/hci")
+		(literal "/Library/Application Support/BTServer")
+		(literal "/Library/Application Support/BTServer/pincode_defaults.db")
+		(literal "/Library/Application Support/BTServer/pincode_defaults.db-journal")
+		(literal "/Library/Application Support/BTServer/pincode_defaults.db-shm")
+		(literal "/Library/Application Support/BTServer/pincode_defaults.db-wal")
+		(literal "/private/var/wireless/Library/CallHistory")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-journal")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-shm")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-wal")
+		(subpath "${HOME}/Library/Caches/com.apple.bluetoothd")
+		(subpath "${HOME}/Library/ExposureNotification")
+		(subpath "${HOME}/Library/HTTPStorages/com.apple.bluetoothd")
+		(subpath "${HOME}/Library/Logs/Bluetooth")
+		(subpath "${HOME}/Library/Logs/ULLA")
+		(subpath "${HOME}/Library/MobileBluetooth")
+		(subpath "${PROCESS_TEMP_DIR}")
+		(subpath "/private/var/db/ConnectivityPowerTableUpdates")
+		(subpath "/private/var/tmp")
+		(subpath "/private/var/wireless/Library/Logs/awd")
+	)
+)
+(deny file-write-owner
+	(literal "${ANY_USER_HOME}/Library/Caches/GeoServices/tguid.bin")
+)
+
+(deny file-write-setugid)
+
+(allow file-write-unlink
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(subpath "/private/var")
+		(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Logs/CrashReporter/(Retired/)?(\.)?bluetoothd-")
+		(subpath "${FRONT_USER_HOME}")
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(%entitlement-is-bool-true "com.apple.Contacts.database-allow")
+		(extension "com.apple.tcc.kTCCServiceAddressBook")
+		(require-any
+			(require-all
+				(vnode-type REGULAR-FILE)
+				(require-any
+					(subpath "${HOME}/Library/AddressBook")
+					(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.bluetoothd")
+				)
+			)
+			(subpath "${HOME}/Library/AddressBook/Delegates")
+		)
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(extension "com.apple.app-sandbox.read-write")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+/")
+				(require-any
+					(subpath "${FRONT_USER_HOME}")
+					(subpath "${HOME}")
+				)
+			)
+			(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+")
+		)
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.bluetoothd")
+	)
+)
+(allow file-write-unlink
+	(require-any
+		(literal "${HOME}/Library/Logs/CrashReporter/hci")
+		(literal "/Library/Application Support/BTServer")
+		(literal "/Library/Application Support/BTServer/pincode_defaults.db")
+		(literal "/Library/Application Support/BTServer/pincode_defaults.db-journal")
+		(literal "/Library/Application Support/BTServer/pincode_defaults.db-shm")
+		(literal "/Library/Application Support/BTServer/pincode_defaults.db-wal")
+		(literal "/private/var/wireless/Library/CallHistory")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-journal")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-shm")
+		(literal "/private/var/wireless/Library/CallHistory/call_history.db-wal")
+		(subpath "${HOME}/Library/Caches/com.apple.bluetoothd")
+		(subpath "${HOME}/Library/ExposureNotification")
+		(subpath "${HOME}/Library/HTTPStorages/com.apple.bluetoothd")
+		(subpath "${HOME}/Library/Logs/Bluetooth")
+		(subpath "${HOME}/Library/Logs/ULLA")
+		(subpath "${HOME}/Library/MobileBluetooth")
+		(subpath "${PROCESS_TEMP_DIR}")
+		(subpath "/private/var/db/ConnectivityPowerTableUpdates")
+		(subpath "/private/var/tmp")
+		(subpath "/private/var/wireless/Library/Logs/awd")
+	)
+)
+(deny file-write-unlink
+	(literal "${ANY_USER_HOME}/Library/Caches/GeoServices/tguid.bin")
+)
+
+(allow fs-quota*)
+
+(allow fs-snapshot-mount)
+
+(allow iokit-get-properties)
+
+(allow iokit-open-user-client
+	(require-all
+		(system-attribute virtual-device)
+		(iokit-registry-entry-class "IOSurfaceAcceleratorParavirtClient")
+	)
+)
+(allow iokit-open-user-client
+	(require-any
+		(extension "com.apple.security.exception.iokit-user-client-class")
+		(iokit-connection "IOGPU")
+		(iokit-connection "IOGraphicsAccelerator2")
+		(iokit-registry-entry-class "AGXCommandQueue")
+		(iokit-registry-entry-class "AGXDevice")
+		(iokit-registry-entry-class "AGXSharedUserClient")
+		(iokit-registry-entry-class "AppleBasebandUserClient")
+		(iokit-registry-entry-class "AppleJPEGDriverUserClient")
+		(iokit-registry-entry-class "AppleKeyStoreUserClient")
+		(iokit-registry-entry-class "AppleSPUDurantDriverUserClient")
+		(iokit-registry-entry-class "AppleSPUHIDDeviceUserClient")
+		(iokit-registry-entry-class "AppleSPUHIDDriverUserClient")
+		(iokit-registry-entry-class "BTDebugUserClient")
+		(iokit-registry-entry-class "IOAccelContext")
+		(iokit-registry-entry-class "IOAccelContext2")
+		(iokit-registry-entry-class "IOAccelDevice")
+		(iokit-registry-entry-class "IOAccelDevice2")
+		(iokit-registry-entry-class "IOAccelSharedUserClient")
+		(iokit-registry-entry-class "IOAccelSharedUserClient2")
+		(iokit-registry-entry-class "IOAccelSubmitter2")
+		(iokit-registry-entry-class "IOGPUDeviceUserClient")
+		(iokit-registry-entry-class "IOHIDResourceDeviceUserClient")
+		(iokit-registry-entry-class "IOMobileFramebufferUserClient")
+		(iokit-registry-entry-class "IOSurfaceAcceleratorClient")
+		(iokit-registry-entry-class "IOSurfaceRootUserClient")
+		(iokit-registry-entry-class "IOTimeSyncClockManagerUserClient")
+		(iokit-registry-entry-class "IOTimeSyncUserClient")
+		(iokit-registry-entry-class "IOUserEthernetResourceUserClient")
+		(iokit-registry-entry-class "IOUserUserClient")
+		(iokit-registry-entry-class "RootDomainUserClient")
+	)
+)
+
+(allow iokit-open-service
+	(require-any
+		(%entitlement-is-present "com.apple.security.exception.iokit-user-client-class")
+		(iokit-registry-entry-class "AGXAcceleratorG*")
+		(iokit-registry-entry-class "AppleCLCD*")
+		(iokit-registry-entry-class "AppleJPEGDriver")
+		(iokit-registry-entry-class "AppleKeyStore")
+		(iokit-registry-entry-class "AppleParavirtDisplay*")
+		(iokit-registry-entry-class "AppleParavirtGPU*")
+		(iokit-registry-entry-class "IOPMrootDomain")
+		(iokit-registry-entry-class "IOSurfaceRoot")
+	)
+)
+
+(allow iokit-set-properties
+	(require-all
+		(iokit-property "IOPMUBootLPMFWOK")
+		(iokit-registry-entry-class "AppleDialogSPMIPMU")
+	)
+)
+
+(allow ipc-posix-shm*
+	(require-any
+		(ipc-posix-name "..:..:..:..:..:..-tacl")
+		(ipc-posix-name "com.apple.bluetooth.magnet.shm")
+		(ipc-posix-name "shm_notif.tacl.R")
+		(ipc-posix-name "shm_notif.tacl.W")
+		(ipc-posix-name "shm_notif.tsco.R")
+		(ipc-posix-name "shm_notif.tsco.W")
+		(ipc-posix-name "shm_pcm_audio_sco_read")
+		(ipc-posix-name "shm_pcm_audio_sco_write")
+	)
+)
+
+(allow ipc-posix-shm-read-data
+	(require-all
+		(ipc-posix-name "apple.shm.notification_center")
+		(%entitlement-is-bool-true "com.apple.security.on-demand-install-capable")
+	)
+)
+(allow ipc-posix-shm-read-data
+	(require-any
+		(ipc-posix-name "..:..:..:..:..:..-tacl")
+		(ipc-posix-name "/com.apple.AppSSO.version")
+		(ipc-posix-name "com.apple.bluetooth.magnet.shm")
+		(ipc-posix-name "shm_notif.tacl.R")
+		(ipc-posix-name "shm_notif.tacl.W")
+		(ipc-posix-name "shm_notif.tsco.R")
+		(ipc-posix-name "shm_notif.tsco.W")
+		(ipc-posix-name "shm_pcm_audio_sco_read")
+		(ipc-posix-name "shm_pcm_audio_sco_write")
+	)
+)
+
+(deny job-creation)
+
+(deny lsopen
+	(profile-flag "deny-lsopen")
+)
+
+(allow mach-bootstrap)
+
+(allow mach-cross-domain-lookup)
+
+(allow mach-derive-port)
+
+(allow mach-lookup
+	(require-all
+		(global-name "com.apple.ak.auth.xpc")
+		(require-any
+			(%entitlement-is-bool-true "com.apple.authkit.client")
+			(%entitlement-is-bool-true "com.apple.authkit.client.internal")
+			(%entitlement-is-bool-true "com.apple.authkit.client.private")
+			(process-attribute is-apple-signed-executable)
+		)
+	)
+)
+(allow mach-lookup
+	(require-all
+		(global-name "com.apple.networkd_privileged")
+		(require-any
+			(%entitlement-is-bool-true "com.apple.networkd.advisory_socket")
+			(%entitlement-is-bool-true "com.apple.networkd.disable_opportunistic")
+			(%entitlement-is-bool-true "com.apple.networkd.modify_settings")
+			(%entitlement-is-bool-true "com.apple.networkd.persistent_interface")
+			(%entitlement-is-bool-true "com.apple.networkd_privileged")
+		)
+	)
+)
+(allow mach-lookup
+	(require-all
+		(global-name "com.apple.ak.anisette.xpc")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+(allow mach-lookup
+	(require-all
+		(global-name "com.apple.system.notification_center")
+		(%entitlement-is-bool-true "com.apple.security.on-demand-install-capable")
+	)
+)
+(allow mach-lookup
+	(require-any
+		(extension "com.apple.security.exception.mach-lookup.global-name")
+		(extension "com.apple.security.exception.mach-lookup.local-name")
+		(global-name "com.apple.ABDatabaseDoctor")
+		(global-name "com.apple.AppSSO.service-xpc")
+		(global-name "com.apple.BTServer.avrcp")
+		(global-name "com.apple.BTServer.le")
+		(global-name "com.apple.BTServer.map")
+		(global-name "com.apple.BTServer.pbap")
+		(global-name "com.apple.BlueTool")
+		(global-name "com.apple.BluetoothCloudServices")
+		(global-name "com.apple.ExternalAccessory.distributednotification.server")
+		(global-name "com.apple.GSSCred")
+		(global-name "com.apple.MobileInternetSharing")
+		(global-name "com.apple.PowerManagement.control")
+		(global-name "com.apple.ProgressReporting")
+		(global-name "com.apple.SBUserNotification")
+		(global-name "com.apple.SystemConfiguration.DNSConfiguration")
+		(global-name "com.apple.SystemConfiguration.NetworkInformation")
+		(global-name "com.apple.SystemConfiguration.PPPController")
+		(global-name "com.apple.SystemConfiguration.SCNetworkReachability")
+		(global-name "com.apple.SystemConfiguration.configd")
+		(global-name "com.apple.SystemConfiguration.helper")
+		(global-name "com.apple.WirelessCoexManager")
+		(global-name "com.apple.accessories.externalaccessory-server")
+		(global-name "com.apple.accessories.transport-server")
+		(global-name "com.apple.accountsd.accountmanager")
+		(global-name "com.apple.airplay.apsynccontroller.xpc")
+		(global-name "com.apple.airplay.endpoint.xpc")
+		(global-name "com.apple.audio.AudioSession")
+		(global-name "com.apple.audio.SystemSoundServer-iOS")
+		(global-name "com.apple.audioanalyticsd")
+		(global-name "com.apple.awdd")
+		(global-name "com.apple.carkit.service")
+		(global-name "com.apple.cfnetwork.AuthBrokerAgent")
+		(global-name "com.apple.cfnetwork.cfnetworkagent")
+		(global-name "com.apple.cmfsyncagent.embedded.auth")
+		(global-name "com.apple.commcenter.cupolicy.xpc")
+		(global-name "com.apple.commcenter.xpc")
+		(global-name "com.apple.contactsd")
+		(global-name "com.apple.coremedia.admin")
+		(global-name "com.apple.coremedia.bytestream.xpc")
+		(global-name "com.apple.coremedia.capturesession")
+		(global-name "com.apple.coremedia.capturesource")
+		(global-name "com.apple.coremedia.endpoint.xpc")
+		(global-name "com.apple.coremedia.endpointremotecontrolsession.xpc")
+		(global-name "com.apple.coremedia.externalstoragedevicemanager.xpc")
+		(global-name "com.apple.coremedia.figcontentkeyboss.xpc")
+		(global-name "com.apple.coremedia.mediaparserd.formatreader.xpc")
+		(global-name "com.apple.coremedia.mediaparserd.jsonparser.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.asset.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.assetcacheinspector.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.assetimagegenerator.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.audiodeviceclock.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.audioprocessingtap.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.bytestream.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.cpeprotector.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.customurlloader.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.figcontentkeyboss.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.figcontentkeysession.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.figcpecryptor.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.figmetriceventtimeline.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.formatreader.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.player.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.remaker.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.samplebufferaudiorenderer.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.samplebufferrendersynchronizer.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.samplegenerator.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.sandboxserver.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.videocompositor.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.videotarget.xpc")
+		(global-name "com.apple.coremedia.mediaplaybackd.visualcontext.xpc")
+		(global-name "com.apple.coremedia.remotequeue")
+		(global-name "com.apple.coremedia.routediscoverer.xpc")
+		(global-name "com.apple.coremedia.routingcontext.xpc")
+		(global-name "com.apple.coremedia.routingsessionmanager.xpc")
+		(global-name "com.apple.coremedia.sandboxserver")
+		(global-name "com.apple.coremedia.sandboxserver.xpc")
+		(global-name "com.apple.coremedia.sts")
+		(global-name "com.apple.coremedia.systemcontroller.xpc")
+		(global-name "com.apple.coremedia.videocodecd.compressionsession")
+		(global-name "com.apple.coremedia.videocodecd.compressionsession.xpc")
+		(global-name "com.apple.coremedia.videocodecd.decompressionsession")
+		(global-name "com.apple.coremedia.videocodecd.decompressionsession.xpc")
+		(global-name "com.apple.coremedia.volumecontroller.xpc")
+		(global-name "com.apple.cvmsServ")
+		(global-name "com.apple.dnssd.service")
+		(global-name "com.apple.findmy.LocalBeaconing")
+		(global-name "com.apple.frontboard.systemappservices")
+		(global-name "com.apple.geoanalyticsd")
+		(global-name "com.apple.geod")
+		(global-name "com.apple.gpumemd.source")
+		(global-name "com.apple.iap2d.ExternalAccessory.distributednotification.server")
+		(global-name "com.apple.iap2d.xpc")
+		(global-name "com.apple.iapd.xpc")
+		(global-name "com.apple.iaptransportd.ExternalAccessory.distributednotification.server")
+		(global-name "com.apple.icloud.findmydeviced")
+		(global-name "com.apple.icloud.searchpartyd.ownersession")
+		(global-name "com.apple.identityservicesd.embedded.auth")
+		(global-name "com.apple.identityservicesd.idquery.embedded.auth")
+		(global-name "com.apple.imagent.embedded.auth")
+		(global-name "com.apple.iohideventsystem")
+		(global-name "com.apple.iokit.powerdxpc")
+		(global-name "com.apple.itunescloudd.xpc")
+		(global-name "com.apple.itunesstored.xpc")
+		(global-name "com.apple.locationd.registration")
+		(global-name "com.apple.locationd.spi")
+		(global-name "com.apple.locationd.synchronous")
+		(global-name "com.apple.lsd.advertisingidentifiers")
+		(global-name "com.apple.lsd.modifydb")
+		(global-name "com.apple.lsd.openurl")
+		(global-name "com.apple.lsd.xpc")
+		(global-name "com.apple.marco")
+		(global-name "com.apple.mediaexperience.endpoint.xpc")
+		(global-name "com.apple.mediaexperience.systemmediacastingcontroller.xpc")
+		(global-name "com.apple.mediaserverd")
+		(global-name "com.apple.mobile.keybagd.UserManager.xpc")
+		(global-name "com.apple.mobileactivationd")
+		(global-name "com.apple.mobileasset.autoasset")
+		(global-name "com.apple.mobileassetd")
+		(global-name "com.apple.mobileassetd.v2")
+		(global-name "com.apple.mobilerepaird")
+		(global-name "com.apple.nano.nanoregistry.paireddeviceregistry")
+		(global-name "com.apple.nanomaps.xpc.GeoServices")
+		(global-name "com.apple.nehelper")
+		(global-name "com.apple.nesessionmanager")
+		(global-name "com.apple.networkd")
+		(global-name "com.apple.networkscored")
+		(global-name "com.apple.networkserviceproxy")
+		(global-name "com.apple.networkserviceproxy.fetch-token")
+		(global-name "com.apple.nsurlsessiond")
+		(global-name "com.apple.pairedsyncd.syncstate")
+		(global-name "com.apple.pegasus")
+		(global-name "com.apple.powerlog.plxpclogger.xpc")
+		(global-name "com.apple.powerui.audioAccessorySmartChargeManager")
+		(global-name "com.apple.privacyaccountingd")
+		(global-name "com.apple.private.corewifi.mobilewifi-xpc")
+		(global-name "com.apple.securityd")
+		(global-name "com.apple.spotlight.IndexAgent")
+		(global-name "com.apple.spotlight.IndexDelegateAgent")
+		(global-name "com.apple.springboard.backgroundappservices")
+		(global-name "com.apple.springboard.services")
+		(global-name "com.apple.suggestd.contacts")
+		(global-name "com.apple.symptoms.symptomsd.managed_events")
+		(global-name "com.apple.symptomsd")
+		(global-name "com.apple.tccd")
+		(global-name "com.apple.telephonyutilities.callservicesdaemon.callcapabilities")
+		(global-name "com.apple.telephonyutilities.callservicesdaemon.callprovidermanager")
+		(global-name "com.apple.telephonyutilities.callservicesdaemon.callstatecontroller")
+		(global-name "com.apple.timesync.expositor")
+		(global-name "com.apple.timesync.manager")
+		(global-name "com.apple.timesync.ptp.manager")
+		(global-name "com.apple.touchsetupd.wirelessproximity")
+		(global-name "com.apple.trustd")
+		(global-name "com.apple.usernotifications.listener")
+		(global-name "com.apple.usernotifications.remotenotificationservice")
+		(global-name "com.apple.usernotifications.usernotificationservice")
+		(global-name "com.apple.usymptomsd")
+		(global-name "com.apple.wifi.manager")
+		(xpc-service-name "com.apple.AGXCompilerService*")
+		(xpc-service-name "com.apple.ImageIOXPCService")
+		(xpc-service-name "com.apple.MTLCompilerService")
+		(xpc-service-name "com.apple.externalaccessory.WACEAService")
+	)
+)
+(deny mach-lookup
+	(require-any
+		(xpc-service-name "com.apple.CoreGraphics.CGPDFService")
+		(xpc-service-name "com.apple.WebKit.*")
+	)
+)
+
+(allow mach-register
+	(require-any
+		(extension "com.apple.security.exception.mach-register.global-name")
+		(extension "com.apple.security.exception.mach-register.local-name")
+	)
+)
+
+(allow mach-task-exception-port-set)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(allow mach-task-special-port*)
+
+(allow necp-client-open)
+
+(allow network-inbound)
+
+(allow network-bind)
+
+(allow network-outbound)
+
+(allow nvram*)
+
+(allow process-codesigning)
+
+(allow process-info*)
+
+(allow process-iopolicy*)
+
+(allow pseudo-tty)
+
+(allow sandbox-check)
+
+(allow signal
+	(target self)
+)
+
+(allow socket-option-get)
+
+(allow socket-option-set)
+
+(allow syscall-unix
+	(syscall-number
+		SYS_fsync
+		SYS_flock
+		SYS_ftruncate
+		SYS_csrctl
+		SYS_guarded_open_dprotected_np
+		SYS___channel_open
+		SYS___channel_get_info
+		SYS___channel_sync
+		SYS___channel_get_opt
+		SYS___channel_set_opt)
+)
+
+(allow sysctl-read
+	(require-all
+		(sysctl-name "kern.bootsessionuuid")
+		(signing-identifier "com.apple.*")
+	)
+)
+(allow sysctl-read
+	(require-any
+		(sysctl-name "kern.ipc.maxsockbuf")
+		(sysctl-name "kern.nisdomainname")
+		(sysctl-name "kern.wakereason")
+		(sysctl-name "net.routetable.*")
+		(sysctl-name "net.statistics")
+	)
+)
+
+(allow system-fcntl
+	(fcntl-command
+		F_SETFD
+		F_PREALLOCATE
+		F_SINGLE_WRITER
+		F_OFD_SETLK
+		F_SETCONFINED
+		F_GETCONFINED)
+)
+
+(allow system-fsctl
+	(fsctl-command APFSIOC_GET_DIR_STATS APFSIOC_GET_DIR_STATS_EXT)
+)
+
+(deny system-kas-info)
+
+(with-filter (mac-policy-name "Sandbox")
+	(allow system-mac-syscall
+		(mac-syscall-number 5)
+	)
+)
+
+(allow system-memorystatus-control)
+
+(allow system-privilege)
+
+(allow system-socket
+	(require-all
+		(socket-domain AF_SYSTEM)
+		(socket-protocol 2)
+	)
+)
+(allow system-socket
+	(socket-domain 39 AF_ROUTE)
+)
+
+(allow user-preference-read
+	(require-all
+		(process-attribute is-apple-signed-executable)
+		(require-any
+			(preference-domain "com.apple.CoreDuet")
+			(require-all
+				(preference-domain "com.apple.itunesstored")
+				(require-not (%entitlement-is-bool-true "com.apple.itunesstored.private"))
+			)
+		)
+	)
+)
+(allow user-preference-read
+	(require-any
+		(preference-domain "com.apple.AOSNotification.public.notbackedup")
+		(preference-domain "com.apple.AppSupport")
+		(preference-domain "com.apple.BTServer")
+		(preference-domain "com.apple.BTServer.airplane")
+		(preference-domain "com.apple.CFNetwork")
+		(preference-domain "com.apple.CoreBluetooth.cloud")
+		(preference-domain "com.apple.CoreMotion")
+		(preference-domain "com.apple.CrashReporter")
+		(preference-domain "com.apple.DataMigration")
+		(preference-domain "com.apple.GEO")
+		(preference-domain "com.apple.Metal")
+		(preference-domain "com.apple.MobileAsset")
+		(preference-domain "com.apple.MobileBluetooth.debug")
+		(preference-domain "com.apple.MobileBluetooth.devices")
+		(preference-domain "com.apple.MobileBluetooth.ledevices")
+		(preference-domain "com.apple.MobileBluetooth.services")
+		(preference-domain "com.apple.NanoRegistry")
+		(preference-domain "com.apple.PeoplePicker")
+		(preference-domain "com.apple.TelephonyUtilities")
+		(preference-domain "com.apple.ULLAConcierge")
+		(preference-domain "com.apple.assistant.support")
+		(preference-domain "com.apple.avfoundation")
+		(preference-domain "com.apple.bluetooth")
+		(preference-domain "com.apple.carrier")
+		(preference-domain "com.apple.conference")
+		(preference-domain "com.apple.coreaudio")
+		(preference-domain "com.apple.coremedia")
+		(preference-domain "com.apple.corevideo")
+		(preference-domain "com.apple.demo-settings")
+		(preference-domain "com.apple.icloud.findmydeviced")
+		(preference-domain "com.apple.icloud.findmydeviced.postwipe")
+		(preference-domain "com.apple.icloud.findmydeviced.public.notbackedup")
+		(preference-domain "com.apple.ids")
+		(preference-domain "com.apple.iokit.IOMobileGraphicsFamily")
+		(preference-domain "com.apple.locationd")
+		(preference-domain "com.apple.logging")
+		(preference-domain "com.apple.marco")
+		(preference-domain "com.apple.mobileipod")
+		(preference-domain "com.apple.opengl")
+		(preference-domain "com.apple.pairedsync")
+		(preference-domain "com.apple.purplebuddy")
+		(preference-domain "com.apple.springboard")
+		(preference-domain "com.apple.suggestions")
+		(preference-domain "com.apple.voicetrigger")
+	)
+)
+
+(allow managed-preference-read
+	(require-all
+		(process-attribute is-apple-signed-executable)
+		(require-any
+			(preference-domain "com.apple.CoreDuet")
+			(require-all
+				(preference-domain "com.apple.itunesstored")
+				(require-not (%entitlement-is-bool-true "com.apple.itunesstored.private"))
+			)
+		)
+	)
+)
+(allow managed-preference-read
+	(require-any
+		(preference-domain "com.apple.AOSNotification.public.notbackedup")
+		(preference-domain "com.apple.AppSupport")
+		(preference-domain "com.apple.BTServer")
+		(preference-domain "com.apple.BTServer.airplane")
+		(preference-domain "com.apple.CFNetwork")
+		(preference-domain "com.apple.CoreBluetooth.cloud")
+		(preference-domain "com.apple.CoreMotion")
+		(preference-domain "com.apple.CrashReporter")
+		(preference-domain "com.apple.DataMigration")
+		(preference-domain "com.apple.GEO")
+		(preference-domain "com.apple.Metal")
+		(preference-domain "com.apple.MobileAsset")
+		(preference-domain "com.apple.MobileBluetooth.debug")
+		(preference-domain "com.apple.MobileBluetooth.devices")
+		(preference-domain "com.apple.MobileBluetooth.ledevices")
+		(preference-domain "com.apple.MobileBluetooth.services")
+		(preference-domain "com.apple.NanoRegistry")
+		(preference-domain "com.apple.PeoplePicker")
+		(preference-domain "com.apple.TelephonyUtilities")
+		(preference-domain "com.apple.ULLAConcierge")
+		(preference-domain "com.apple.assistant.support")
+		(preference-domain "com.apple.avfoundation")
+		(preference-domain "com.apple.bluetooth")
+		(preference-domain "com.apple.carrier")
+		(preference-domain "com.apple.conference")
+		(preference-domain "com.apple.coreaudio")
+		(preference-domain "com.apple.coremedia")
+		(preference-domain "com.apple.corevideo")
+		(preference-domain "com.apple.demo-settings")
+		(preference-domain "com.apple.icloud.findmydeviced")
+		(preference-domain "com.apple.icloud.findmydeviced.postwipe")
+		(preference-domain "com.apple.icloud.findmydeviced.public.notbackedup")
+		(preference-domain "com.apple.ids")
+		(preference-domain "com.apple.iokit.IOMobileGraphicsFamily")
+		(preference-domain "com.apple.locationd")
+		(preference-domain "com.apple.logging")
+		(preference-domain "com.apple.marco")
+		(preference-domain "com.apple.mobileipod")
+		(preference-domain "com.apple.opengl")
+		(preference-domain "com.apple.pairedsync")
+		(preference-domain "com.apple.purplebuddy")
+		(preference-domain "com.apple.springboard")
+		(preference-domain "com.apple.suggestions")
+		(preference-domain "com.apple.voicetrigger")
+	)
+)
+
+(allow user-preference-write
+	(require-any
+		(preference-domain "com.apple.BTServer")
+		(preference-domain "com.apple.BTServer.airplane")
+		(preference-domain "com.apple.CoreBluetooth.cloud")
+		(preference-domain "com.apple.MobileBluetooth.debug")
+		(preference-domain "com.apple.MobileBluetooth.devices")
+		(preference-domain "com.apple.MobileBluetooth.ledevices")
+		(preference-domain "com.apple.MobileBluetooth.services")
+		(preference-domain "com.apple.bluetooth")
+		(preference-domain "com.apple.springboard")
+	)
+)
+
+(allow exception-entitlement)
+
+(allow process-exec-update-label)

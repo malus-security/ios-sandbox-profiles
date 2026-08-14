@@ -1,0 +1,69 @@
+(version 1)
+(allow default)
+
+(deny file-mknod)
+
+(allow file-mount
+	(require-not (subpath "/private/var"))
+)
+(deny file-mount
+	(require-any
+		(subpath "/private/var/PersonaVolumes/[^/]+/")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+")
+	)
+)
+
+(allow file-mount-update
+	(require-not (subpath "/private/var"))
+)
+(deny file-mount-update
+	(require-any
+		(subpath "/private/var/PersonaVolumes/[^/]+/")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+")
+	)
+)
+
+(deny file-read*
+	(with no-report)
+	(subpath "/private/var/run/mobile_image_mounter")
+)
+
+(allow file-unmount
+	(require-not (subpath "/private/var"))
+)
+(deny file-unmount
+	(require-any
+		(subpath "/private/var/PersonaVolumes/[^/]+/")
+		(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+")
+	)
+)
+
+(deny file-write*
+	(with no-report)
+	(subpath "/private/var/run/mobile_image_mounter")
+)
+
+(deny file-write-setugid
+	(with no-report)
+	(subpath "/private/var/run/mobile_image_mounter")
+)
+(deny file-write-setugid)
+(allow file-write-setugid
+	(vnode-type DIRECTORY)
+)
+
+(deny file-write-unlink
+	(with no-report)
+	(subpath "/private/var/run/mobile_image_mounter")
+)
+(deny file-write-unlink
+	(require-any
+		(literal "/private")
+		(literal "/private/var")
+		(literal "/private/var/run")
+	)
+)
+
+(deny job-creation)
+
+(deny system-kas-info)

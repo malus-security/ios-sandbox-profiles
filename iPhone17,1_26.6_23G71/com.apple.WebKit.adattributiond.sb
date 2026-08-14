@@ -1,0 +1,219 @@
+(version 1)
+(disable-full-symbolication)
+
+(deny default)
+
+(allow file-read*
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(literal "/private/var/preferences/com.apple.networkd.plist")
+			(require-all
+				(subpath "${HOME}")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Preferences/ByHost/\.GlobalPreferences\.")
+			)
+			(subpath "/private/var/preferences/Logging")
+		)
+	)
+)
+(allow file-read*
+	(require-any
+		(literal "${HOME}/Library/Preferences/.GlobalPreferences.plist")
+		(literal "${HOME}/Library/Preferences/com.apple.security.plist")
+		(literal "/Library/Application Support/CrashReporter/SubmitDiagInfo.domains")
+		(literal "/Library/Preferences/.GlobalPreferences.plist")
+		(literal "/Library/Preferences/com.apple.networkd.plist")
+		(literal "/Library/Preferences/com.apple.networkextension.uuidcache.plist")
+		(literal "/Library/Preferences/com.apple.security.plist")
+		(literal "/System/Library/DarwinDirectory/system/recordStore.data")
+		(literal "/dev/urandom")
+		(literal "/private/etc/master.passwd")
+		(literal "/private/var/db/DarwinDirectory/local/recordStore.data")
+		(literal "/private/var/db/nsurlstoraged/dafsaData.bin")
+		(literal "/private/var/preferences/com.apple.networkextension.uuidcache.plist")
+		(subpath "/")
+		(subpath "/Library/Keychains")
+		(subpath "/Library/Managed Preferences")
+		(subpath "/System/Cryptexes/App")
+		(subpath "/System/Cryptexes/OS")
+		(subpath "/System/Library/Frameworks")
+		(subpath "/System/Library/PrivateFrameworks")
+		(subpath "/System/Library/SubFrameworks")
+		(subpath "/private/preboot/Cryptexes/App")
+		(subpath "/private/preboot/Cryptexes/OS")
+		(subpath "/private/var/db/mds")
+		(subpath "/private/var/mobile/Library/com.apple.webkit.adattributiond")
+		(subpath "/usr/lib")
+		(subpath "/usr/share")
+	)
+)
+
+(allow file-read-data
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(literal "/private/var/preferences/com.apple.networkd.plist")
+			(require-all
+				(subpath "${HOME}")
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Preferences/ByHost/\.GlobalPreferences\.")
+			)
+			(subpath "/private/var/preferences/Logging")
+		)
+	)
+)
+(allow file-read-data
+	(require-any
+		(literal "${HOME}/Library/Preferences/.GlobalPreferences.plist")
+		(literal "${HOME}/Library/Preferences/com.apple.security.plist")
+		(literal "/Library/Application Support/CrashReporter/SubmitDiagInfo.domains")
+		(literal "/Library/Preferences/.GlobalPreferences.plist")
+		(literal "/Library/Preferences/com.apple.networkd.plist")
+		(literal "/Library/Preferences/com.apple.networkextension.uuidcache.plist")
+		(literal "/Library/Preferences/com.apple.security.plist")
+		(literal "/System/Library/CoreServices/SystemVersion.plist")
+		(literal "/System/Library/DarwinDirectory/system/recordStore.data")
+		(literal "/dev/urandom")
+		(literal "/private/etc/master.passwd")
+		(literal "/private/var/db/DarwinDirectory/local/recordStore.data")
+		(literal "/private/var/db/nsurlstoraged/dafsaData.bin")
+		(literal "/private/var/preferences/com.apple.networkextension.uuidcache.plist")
+		(literal "/usr/lib/log")
+		(literal "/usr/local/lib/log")
+		(subpath "/")
+		(subpath "/Library/Keychains")
+		(subpath "/Library/Managed Preferences")
+		(subpath "/System/Cryptexes/App")
+		(subpath "/System/Cryptexes/OS")
+		(subpath "/System/Library/Frameworks")
+		(subpath "/System/Library/PrivateFrameworks")
+		(subpath "/System/Library/SubFrameworks")
+		(subpath "/private/preboot/Cryptexes/App")
+		(subpath "/private/preboot/Cryptexes/OS")
+		(subpath "/private/var/db/mds")
+		(subpath "/private/var/mobile/Library/com.apple.webkit.adattributiond")
+		(subpath "/usr/lib")
+		(subpath "/usr/share")
+	)
+)
+
+(allow file-read-metadata)
+
+(allow file-write*
+	(subpath "/private/var/mobile/Library/com.apple.webkit.adattributiond")
+)
+
+(allow ipc-posix-shm-read-data
+	(require-all
+		(require-not (ipc-posix-name "/com.apple.AppSSO.version"))
+		(require-any
+			(ipc-posix-name "apple.shm.notification_center")
+			(ipc-posix-name "com.apple.AppleDatabaseChanged")
+		)
+	)
+)
+
+(allow ipc-posix-shm-write-data
+	(ipc-posix-name "com.apple.AppleDatabaseChanged")
+)
+
+(allow mach-lookup
+	(require-all
+		(require-not (global-name "com.apple.SystemConfiguration.PPPController"))
+		(require-not (global-name "com.apple.SystemConfiguration.SCNetworkReachability"))
+		(require-not (global-name "com.apple.networkd"))
+		(require-not (global-name "com.apple.nsurlstorage-cache"))
+		(require-not (global-name "com.apple.symptomsd"))
+		(require-any
+			(global-name "com.apple.CoreServices.coreservicesd")
+			(global-name "com.apple.SecurityServer")
+			(global-name "com.apple.analyticsd")
+			(global-name "com.apple.containermanagerd")
+			(global-name "com.apple.lsd.mapdb")
+			(global-name "com.apple.lsd.modifydb")
+			(global-name "com.apple.ocspd")
+			(require-any
+				(global-name "com.apple.cookied")
+				(global-name "com.apple.distributed_notifications@Uv3")
+			)
+		)
+	)
+)
+(allow mach-lookup
+	(require-any
+		(global-name "com.apple.AppSSO.service-xpc")
+		(global-name "com.apple.cfnetwork.cfnetworkagent")
+		(global-name "com.apple.dnssd.service")
+		(global-name "com.apple.logd")
+		(global-name "com.apple.nehelper")
+		(global-name "com.apple.nesessionmanager")
+		(global-name "com.apple.system.notification_center")
+		(global-name "com.apple.trustd")
+		(global-name "com.apple.trustd.agent")
+		(global-name "com.apple.usymptomsd")
+	)
+)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(allow network-outbound
+	(require-any
+		(control-name "com.apple.flow-divert")
+		(control-name "com.apple.netsrc")
+		(literal "/private/var/run/mDNSResponder")
+		(remote tcp "*:*")
+		(remote udp "*:*")
+	)
+)
+
+(allow signal
+	(target self)
+)
+
+(allow sysctl-read
+	(require-any
+		(sysctl-name "hw.activecpu")
+		(sysctl-name "hw.machine")
+		(sysctl-name "hw.memsize")
+		(sysctl-name "hw.ncpu")
+		(sysctl-name "hw.osenvironment")
+		(sysctl-name "hw.pagesize_compat")
+		(sysctl-name "hw.target")
+		(sysctl-name "kern.bootargs")
+		(sysctl-name "kern.boottime")
+		(sysctl-name "kern.hostname")
+		(sysctl-name "kern.maxfilesperproc")
+		(sysctl-name "kern.osproductversion")
+		(sysctl-name "kern.osrelease")
+		(sysctl-name "kern.ostype")
+		(sysctl-name "kern.osvariant_status")
+		(sysctl-name "kern.osversion")
+		(sysctl-name "kern.proc.pid.*")
+		(sysctl-name "kern.secure_kernel")
+		(sysctl-name "kern.version")
+		(sysctl-name "vm.footprint_suspend")
+		(sysctl-name "vm.malloc_ranges")
+	)
+)
+
+(allow system-audit)
+
+(allow system-fsctl
+	(fsctl-command HFSIOC_SET_HOTFILE_STATE)
+)
+
+(allow system-socket
+	(require-all
+		(socket-domain AF_SYSTEM)
+		(socket-protocol 2)
+	)
+)

@@ -1,0 +1,1057 @@
+(version 1)
+(%extends-builtin "baseline")
+(enable-profile-flag "common-sysctl-rules")
+
+(deny default)
+
+(deny darwin-notification-post)
+
+(deny dynamic-code-generation)
+
+(deny file-clone)
+
+(allow file-issue-extension
+	(require-all
+		(require-not (require-any
+			(literal "/System/Library/Caches/apticket.der")
+			(subpath "/System/Library/Caches/com.apple.factorydata")
+			(subpath "/System/Library/Caches/com.apple.kernelcaches")
+		))
+		(extension-class "com.apple.app-sandbox.read")
+		(require-any
+			(subpath "/System/Cryptexes")
+			(subpath "/private/preboot/Cryptexes")
+		)
+	)
+)
+
+(deny file-link)
+
+(deny file-map-executable)
+(allow file-map-executable
+	(require-any
+		(subpath "/System/Cryptexes")
+		(subpath "/System/Library")
+		(subpath "/System/Library/Frameworks")
+		(subpath "/System/Library/PrivateFrameworks")
+		(subpath "/private/preboot/Cryptexes")
+		(subpath "/usr/lib")
+	)
+)
+
+(allow file-read*
+	(require-all
+		(require-not (require-any
+			(literal "/System/Library/Caches/apticket.der")
+			(subpath "/System/Library/Caches/com.apple.factorydata")
+			(subpath "/System/Library/Caches/com.apple.kernelcaches")
+		))
+		(require-any
+			(literal "/dev/null")
+			(literal "/dev/random")
+			(literal "/dev/urandom")
+			(literal "/dev/zero")
+			(literal "/private/etc/fstab")
+			(literal "/private/etc/hosts")
+			(literal "/private/etc/passwd")
+			(literal "/private/etc/services")
+			(require-all
+				(file-mode #o0004)
+				(require-any
+					(subpath "/System")
+					(subpath "/private/preboot/Cryptexes")
+					(subpath "/private/var/db/timezone")
+					(subpath "/usr/lib")
+					(subpath "/usr/share")
+				)
+			)
+			(require-all
+				(process-attribute is-apple-signed-executable)
+				(require-any
+					(literal "/System")
+					(literal "/private")
+					(literal "/private/etc/passwd")
+					(literal "/private/preboot")
+				)
+			)
+			(require-all
+				(subpath "/private/var")
+				(require-any
+					(require-all
+						(extension "com.apple.sandbox.container")
+						(require-any
+							(require-all
+								(process-attribute is-apple-signed-executable)
+								(require-any
+									(literal "/System")
+									(literal "/private")
+									(literal "/private/etc/passwd")
+									(literal "/private/preboot")
+								)
+							)
+							(require-all
+								(require-any
+									(subpath "${FRONT_USER_HOME}")
+									(subpath "${HOME}")
+								)
+								(require-any
+									(regex #"((((^/private/var/(mobile|euser[0-9]+)/Containers/(Temp/)?Data/[^/]+/[^/]+((/tmp|/Library)|/Documents)(/|$)|^/private/var/[-0-9A-F]+/Containers/(Temp/)?Data/[^/]+/[^/]+(/tmp|/Library)(/|$))|^/private/var/[-0-9A-F]+/Containers/(Temp/)?Data/[^/]+/[^/]+/Documents(/|$))|^/private/var/Users/[^/]+/Containers/(Temp/)?Data/[^/]+/[^/]+(/tmp|/Library)(/|$))|^/private/var/Users/[^/]+/Containers/(Temp/)?Data/[^/]+/[^/]+/Documents(/|$))")
+									(require-all
+										(process-attribute is-apple-signed-executable)
+										(require-any
+											(literal "/System")
+											(literal "/private")
+											(literal "/private/etc/passwd")
+											(literal "/private/preboot")
+										)
+									)
+								)
+							)
+							(require-all
+								(subpath "/private/var/PersonaVolumes")
+								(require-any
+									(regex #"^/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+((/tmp|/Library)|/Documents)(/|$)")
+									(require-all
+										(require-any
+											(subpath "${FRONT_USER_HOME}")
+											(subpath "${HOME}")
+										)
+										(require-any
+											(regex #"((((^/private/var/(mobile|euser[0-9]+)/Containers/(Temp/)?Data/[^/]+/[^/]+((/tmp|/Library)|/Documents)(/|$)|^/private/var/[-0-9A-F]+/Containers/(Temp/)?Data/[^/]+/[^/]+(/tmp|/Library)(/|$))|^/private/var/[-0-9A-F]+/Containers/(Temp/)?Data/[^/]+/[^/]+/Documents(/|$))|^/private/var/Users/[^/]+/Containers/(Temp/)?Data/[^/]+/[^/]+(/tmp|/Library)(/|$))|^/private/var/Users/[^/]+/Containers/(Temp/)?Data/[^/]+/[^/]+/Documents(/|$))")
+											(require-all
+												(process-attribute is-apple-signed-executable)
+												(require-any
+													(literal "/System")
+													(literal "/private")
+													(literal "/private/etc/passwd")
+													(literal "/private/preboot")
+												)
+											)
+										)
+									)
+								)
+							)
+						)
+					)
+					(require-all
+						(process-attribute is-apple-signed-executable)
+						(require-any
+							(literal "/System")
+							(literal "/private")
+							(literal "/private/etc/passwd")
+							(literal "/private/preboot")
+						)
+					)
+				)
+			)
+			(require-any
+				(literal "/private/etc/group")
+				(literal "/private/etc/protocols")
+			)
+			(require-any
+				(literal "/private/preboot/cryptex1/current/RestoreVersion.plist")
+				(literal "/private/preboot/cryptex1/current/SystemVersion.plist")
+			)
+			(subpath "/")
+			(subpath "/System/Cryptexes")
+			(subpath "/private/preboot/Cryptexes")
+		)
+	)
+)
+(allow file-read*
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.Accessibility.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.AppSupport.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.UIKit.plist")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.Accessibility.plist")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.AppSupport.plist")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.UIKit.plist")
+	)
+)
+
+(allow file-read-data
+	(require-all
+		(require-not (require-any
+			(literal "/System/Library/Caches/apticket.der")
+			(subpath "/System/Library/Caches/com.apple.factorydata")
+			(subpath "/System/Library/Caches/com.apple.kernelcaches")
+		))
+		(require-any
+			(literal "/dev/null")
+			(literal "/dev/random")
+			(literal "/dev/urandom")
+			(literal "/dev/zero")
+			(literal "/private/etc/fstab")
+			(literal "/private/etc/hosts")
+			(literal "/private/etc/passwd")
+			(literal "/private/etc/services")
+			(require-all
+				(file-mode #o0004)
+				(require-any
+					(subpath "/System")
+					(subpath "/private/preboot/Cryptexes")
+					(subpath "/private/var/db/timezone")
+					(subpath "/usr/lib")
+					(subpath "/usr/share")
+				)
+			)
+			(require-all
+				(process-attribute is-apple-signed-executable)
+				(require-any
+					(literal "/System")
+					(literal "/private")
+					(literal "/private/etc/passwd")
+					(literal "/private/preboot")
+				)
+			)
+			(require-all
+				(subpath "/private/var")
+				(require-any
+					(require-all
+						(extension "com.apple.sandbox.container")
+						(require-any
+							(require-all
+								(process-attribute is-apple-signed-executable)
+								(require-any
+									(literal "/System")
+									(literal "/private")
+									(literal "/private/etc/passwd")
+									(literal "/private/preboot")
+								)
+							)
+							(require-all
+								(require-any
+									(subpath "${FRONT_USER_HOME}")
+									(subpath "${HOME}")
+								)
+								(require-any
+									(regex #"((((^/private/var/(mobile|euser[0-9]+)/Containers/(Temp/)?Data/[^/]+/[^/]+((/tmp|/Library)|/Documents)(/|$)|^/private/var/[-0-9A-F]+/Containers/(Temp/)?Data/[^/]+/[^/]+(/tmp|/Library)(/|$))|^/private/var/[-0-9A-F]+/Containers/(Temp/)?Data/[^/]+/[^/]+/Documents(/|$))|^/private/var/Users/[^/]+/Containers/(Temp/)?Data/[^/]+/[^/]+(/tmp|/Library)(/|$))|^/private/var/Users/[^/]+/Containers/(Temp/)?Data/[^/]+/[^/]+/Documents(/|$))")
+									(require-all
+										(process-attribute is-apple-signed-executable)
+										(require-any
+											(literal "/System")
+											(literal "/private")
+											(literal "/private/etc/passwd")
+											(literal "/private/preboot")
+										)
+									)
+								)
+							)
+							(require-all
+								(subpath "/private/var/PersonaVolumes")
+								(require-any
+									(regex #"^/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+((/tmp|/Library)|/Documents)(/|$)")
+									(require-all
+										(require-any
+											(subpath "${FRONT_USER_HOME}")
+											(subpath "${HOME}")
+										)
+										(require-any
+											(regex #"((((^/private/var/(mobile|euser[0-9]+)/Containers/(Temp/)?Data/[^/]+/[^/]+((/tmp|/Library)|/Documents)(/|$)|^/private/var/[-0-9A-F]+/Containers/(Temp/)?Data/[^/]+/[^/]+(/tmp|/Library)(/|$))|^/private/var/[-0-9A-F]+/Containers/(Temp/)?Data/[^/]+/[^/]+/Documents(/|$))|^/private/var/Users/[^/]+/Containers/(Temp/)?Data/[^/]+/[^/]+(/tmp|/Library)(/|$))|^/private/var/Users/[^/]+/Containers/(Temp/)?Data/[^/]+/[^/]+/Documents(/|$))")
+											(require-all
+												(process-attribute is-apple-signed-executable)
+												(require-any
+													(literal "/System")
+													(literal "/private")
+													(literal "/private/etc/passwd")
+													(literal "/private/preboot")
+												)
+											)
+										)
+									)
+								)
+							)
+						)
+					)
+					(require-all
+						(process-attribute is-apple-signed-executable)
+						(require-any
+							(literal "/System")
+							(literal "/private")
+							(literal "/private/etc/passwd")
+							(literal "/private/preboot")
+						)
+					)
+				)
+			)
+			(require-any
+				(literal "/private/etc/group")
+				(literal "/private/etc/protocols")
+			)
+			(require-any
+				(literal "/private/preboot/cryptex1/current/RestoreVersion.plist")
+				(literal "/private/preboot/cryptex1/current/SystemVersion.plist")
+			)
+			(subpath "/")
+			(subpath "/System/Cryptexes")
+			(subpath "/private/preboot/Cryptexes")
+		)
+	)
+)
+(allow file-read-data
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.Accessibility.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.AppSupport.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.UIKit.plist")
+		(literal "/private/etc/passwd")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.Accessibility.plist")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.AppSupport.plist")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.UIKit.plist")
+		(subpath "${HOME}/Library/UserConfigurationProfiles")
+		(subpath "/")
+		(subpath "/Library")
+		(subpath "/System")
+		(subpath "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles")
+		(subpath "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache")
+		(subpath "/private/var/preferences/Logging")
+		(subpath "/usr/share")
+	)
+)
+
+(allow file-read-metadata
+	(require-all
+		(extension "com.apple.sandbox.container")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(require-any
+					(subpath "${FRONT_USER_HOME}")
+					(subpath "${HOME}")
+				)
+				(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/(Temp/)?Data/[^/]+/[^/]+$")
+			)
+			(require-any
+				(literal "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]")
+				(regex #"/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/([^/])+")
+			)
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(require-not (require-any
+			(literal "/System/Library/Caches/apticket.der")
+			(subpath "/System/Library/Caches/com.apple.factorydata")
+			(subpath "/System/Library/Caches/com.apple.kernelcaches")
+		))
+		(require-any
+			(literal "/dev/null")
+			(literal "/dev/random")
+			(literal "/dev/urandom")
+			(literal "/dev/zero")
+			(literal "/private/etc/fstab")
+			(literal "/private/etc/hosts")
+			(literal "/private/etc/passwd")
+			(literal "/private/etc/services")
+			(require-all
+				(file-mode #o0004)
+				(require-any
+					(subpath "/System")
+					(subpath "/private/preboot/Cryptexes")
+					(subpath "/private/var/db/timezone")
+					(subpath "/usr/lib")
+					(subpath "/usr/share")
+				)
+			)
+			(require-all
+				(process-attribute is-apple-signed-executable)
+				(require-any
+					(literal "/System")
+					(literal "/private")
+					(literal "/private/etc/passwd")
+					(literal "/private/preboot")
+				)
+			)
+			(require-all
+				(subpath "/private/var")
+				(require-any
+					(require-all
+						(extension "com.apple.sandbox.container")
+						(require-any
+							(require-all
+								(process-attribute is-apple-signed-executable)
+								(require-any
+									(literal "/System")
+									(literal "/private")
+									(literal "/private/etc/passwd")
+									(literal "/private/preboot")
+								)
+							)
+							(require-all
+								(require-any
+									(subpath "${FRONT_USER_HOME}")
+									(subpath "${HOME}")
+								)
+								(require-any
+									(regex #"((((^/private/var/(mobile|euser[0-9]+)/Containers/(Temp/)?Data/[^/]+/[^/]+((/tmp|/Library)|/Documents)(/|$)|^/private/var/[-0-9A-F]+/Containers/(Temp/)?Data/[^/]+/[^/]+(/tmp|/Library)(/|$))|^/private/var/[-0-9A-F]+/Containers/(Temp/)?Data/[^/]+/[^/]+/Documents(/|$))|^/private/var/Users/[^/]+/Containers/(Temp/)?Data/[^/]+/[^/]+(/tmp|/Library)(/|$))|^/private/var/Users/[^/]+/Containers/(Temp/)?Data/[^/]+/[^/]+/Documents(/|$))")
+									(require-all
+										(process-attribute is-apple-signed-executable)
+										(require-any
+											(literal "/System")
+											(literal "/private")
+											(literal "/private/etc/passwd")
+											(literal "/private/preboot")
+										)
+									)
+								)
+							)
+							(require-all
+								(subpath "/private/var/PersonaVolumes")
+								(require-any
+									(regex #"^/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+((/tmp|/Library)|/Documents)(/|$)")
+									(require-all
+										(require-any
+											(subpath "${FRONT_USER_HOME}")
+											(subpath "${HOME}")
+										)
+										(require-any
+											(regex #"((((^/private/var/(mobile|euser[0-9]+)/Containers/(Temp/)?Data/[^/]+/[^/]+((/tmp|/Library)|/Documents)(/|$)|^/private/var/[-0-9A-F]+/Containers/(Temp/)?Data/[^/]+/[^/]+(/tmp|/Library)(/|$))|^/private/var/[-0-9A-F]+/Containers/(Temp/)?Data/[^/]+/[^/]+/Documents(/|$))|^/private/var/Users/[^/]+/Containers/(Temp/)?Data/[^/]+/[^/]+(/tmp|/Library)(/|$))|^/private/var/Users/[^/]+/Containers/(Temp/)?Data/[^/]+/[^/]+/Documents(/|$))")
+											(require-all
+												(process-attribute is-apple-signed-executable)
+												(require-any
+													(literal "/System")
+													(literal "/private")
+													(literal "/private/etc/passwd")
+													(literal "/private/preboot")
+												)
+											)
+										)
+									)
+								)
+							)
+						)
+					)
+					(require-all
+						(process-attribute is-apple-signed-executable)
+						(require-any
+							(literal "/System")
+							(literal "/private")
+							(literal "/private/etc/passwd")
+							(literal "/private/preboot")
+						)
+					)
+				)
+			)
+			(require-any
+				(literal "/private/etc/group")
+				(literal "/private/etc/protocols")
+			)
+			(require-any
+				(literal "/private/preboot/cryptex1/current/RestoreVersion.plist")
+				(literal "/private/preboot/cryptex1/current/SystemVersion.plist")
+			)
+			(subpath "/")
+			(subpath "/System/Cryptexes")
+			(subpath "/private/preboot/Cryptexes")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-any
+		(literal "${FRONT_USER_HOME}")
+		(literal "${FRONT_USER_HOME}/Library/Preferences")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.Accessibility.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.AppSupport.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.UIKit.plist")
+		(literal "${HOME}")
+		(literal "/dev")
+		(literal "/etc")
+		(literal "/private/etc/localtime")
+		(literal "/private/etc/passwd")
+		(literal "/private/var")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.Accessibility.plist")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.AppSupport.plist")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.UIKit.plist")
+		(literal "/private/xarts")
+		(literal "/tmp")
+		(literal "/var")
+		(subpath "/")
+		(subpath "/Library")
+		(subpath "/System")
+		(subpath "/private/var/db/timezone")
+		(subpath "/usr/lib")
+		(subpath "/usr/share")
+		(subpath "/usr/standalone")
+	)
+)
+
+(deny file-test-existence)
+(allow file-test-existence
+	(require-all
+		(require-not (subpath "/usr/local"))
+		(require-not (subpath "/AppleInternal"))
+		(require-any
+			(literal "/dev")
+			(require-any
+				(literal "/etc/passwd")
+				(subpath "/private")
+				(subpath "/var/db")
+				(subpath "/var/mobile/Containers/Data/PluginKitPlugin")
+				(subpath "/var/mobile/Library")
+			)
+			(subpath "/")
+			(subpath "/Library")
+			(subpath "/System")
+			(subpath "/usr/lib")
+			(subpath "/usr/share")
+			(subpath "/usr/standalone")
+		)
+	)
+)
+
+(allow file-write*
+	(require-all
+		(subpath "/private/var")
+		(extension "com.apple.sandbox.container")
+		(require-any
+			(require-all
+				(require-any
+					(subpath "${FRONT_USER_HOME}")
+					(subpath "${HOME}")
+				)
+				(regex #"((((^/private/var/(mobile|euser[0-9]+)/Containers/(Temp/)?Data/[^/]+/[^/]+((/tmp|/Library)|/Documents)(/|$)|^/private/var/[-0-9A-F]+/Containers/(Temp/)?Data/[^/]+/[^/]+(/tmp|/Library)(/|$))|^/private/var/[-0-9A-F]+/Containers/(Temp/)?Data/[^/]+/[^/]+/Documents(/|$))|^/private/var/Users/[^/]+/Containers/(Temp/)?Data/[^/]+/[^/]+(/tmp|/Library)(/|$))|^/private/var/Users/[^/]+/Containers/(Temp/)?Data/[^/]+/[^/]+/Documents(/|$))")
+			)
+			(require-all
+				(subpath "/private/var/PersonaVolumes")
+				(require-any
+					(regex #"^/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+((/tmp|/Library)|/Documents)(/|$)")
+					(require-all
+						(require-any
+							(subpath "${FRONT_USER_HOME}")
+							(subpath "${HOME}")
+						)
+						(regex #"((((^/private/var/(mobile|euser[0-9]+)/Containers/(Temp/)?Data/[^/]+/[^/]+((/tmp|/Library)|/Documents)(/|$)|^/private/var/[-0-9A-F]+/Containers/(Temp/)?Data/[^/]+/[^/]+(/tmp|/Library)(/|$))|^/private/var/[-0-9A-F]+/Containers/(Temp/)?Data/[^/]+/[^/]+/Documents(/|$))|^/private/var/Users/[^/]+/Containers/(Temp/)?Data/[^/]+/[^/]+(/tmp|/Library)(/|$))|^/private/var/Users/[^/]+/Containers/(Temp/)?Data/[^/]+/[^/]+/Documents(/|$))")
+					)
+				)
+			)
+		)
+	)
+)
+
+(allow file-write-data
+	(require-all
+		(subpath "/private/var")
+		(extension "com.apple.sandbox.container")
+		(require-any
+			(require-all
+				(require-any
+					(subpath "${FRONT_USER_HOME}")
+					(subpath "${HOME}")
+				)
+				(regex #"((((^/private/var/(mobile|euser[0-9]+)/Containers/(Temp/)?Data/[^/]+/[^/]+((/tmp|/Library)|/Documents)(/|$)|^/private/var/[-0-9A-F]+/Containers/(Temp/)?Data/[^/]+/[^/]+(/tmp|/Library)(/|$))|^/private/var/[-0-9A-F]+/Containers/(Temp/)?Data/[^/]+/[^/]+/Documents(/|$))|^/private/var/Users/[^/]+/Containers/(Temp/)?Data/[^/]+/[^/]+(/tmp|/Library)(/|$))|^/private/var/Users/[^/]+/Containers/(Temp/)?Data/[^/]+/[^/]+/Documents(/|$))")
+			)
+			(require-all
+				(subpath "/private/var/PersonaVolumes")
+				(require-any
+					(regex #"^/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+((/tmp|/Library)|/Documents)(/|$)")
+					(require-all
+						(require-any
+							(subpath "${FRONT_USER_HOME}")
+							(subpath "${HOME}")
+						)
+						(regex #"((((^/private/var/(mobile|euser[0-9]+)/Containers/(Temp/)?Data/[^/]+/[^/]+((/tmp|/Library)|/Documents)(/|$)|^/private/var/[-0-9A-F]+/Containers/(Temp/)?Data/[^/]+/[^/]+(/tmp|/Library)(/|$))|^/private/var/[-0-9A-F]+/Containers/(Temp/)?Data/[^/]+/[^/]+/Documents(/|$))|^/private/var/Users/[^/]+/Containers/(Temp/)?Data/[^/]+/[^/]+(/tmp|/Library)(/|$))|^/private/var/Users/[^/]+/Containers/(Temp/)?Data/[^/]+/[^/]+/Documents(/|$))")
+					)
+				)
+			)
+		)
+	)
+)
+(allow file-write-data
+	(require-any
+		(literal "/dev/null")
+		(literal "/dev/zero")
+	)
+)
+
+(deny fs-quota*)
+
+(deny fs-snapshot-mount)
+
+(deny iokit-get-properties)
+(allow iokit-get-properties
+	(require-all
+		(iokit-property "IOSurfaceAcceleratorCapabilitiesDict")
+		(iokit-registry-entry-class "AppleM2ScalerCSCDriver")
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(iokit-registry-entry-class "AGXAcceleratorG*")
+		(require-any
+			(iokit-property "BaseAddressAlignmentRequirement")
+			(require-any
+				(iokit-property "MetalPluginClassName")
+				(iokit-property "MetalPluginName")
+			)
+		)
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(iokit-property "product-id")
+		(iokit-registry-entry-class "IOPlatformDevice")
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(iokit-registry-entry-class "AppleJPEGDriver")
+		(require-any
+			(iokit-property "AppleJPEGNumCores")
+			(iokit-property "AppleJPEGSupportsAppleInterchangeFormats")
+			(iokit-property "AppleJPEGSupportsRSTLogging")
+		)
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(require-any
+			(iokit-property "compatible-app-variant")
+			(iokit-property "external-hdr")
+		)
+		(iokit-registry-entry-class "IOPlatformDevice")
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(iokit-property "device-colors")
+		(iokit-registry-entry-class "IOPlatformDevice")
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(require-any
+			(iokit-property "artwork-device-idiom")
+			(iokit-property "artwork-device-subtype")
+			(iokit-property "artwork-display-gamut")
+			(iokit-property "artwork-dynamic-displaymode")
+			(iokit-property "compatible-device-fallback")
+			(iokit-property "device-perf-memory-class")
+			(iokit-property "graphics-featureset-class")
+			(iokit-property "graphics-featureset-fallbacks")
+			(iokit-property "product-description")
+		)
+		(iokit-registry-entry-class "IOPlatformDevice")
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(require-any
+			(iokit-property "large-format-phone")
+			(iokit-property "thin-bezel")
+		)
+		(iokit-registry-entry-class "IOPlatformDevice")
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(iokit-property "artwork-scale-factor")
+		(iokit-registry-entry-class "IOPlatformDevice")
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(iokit-property "display-corner-radius")
+		(iokit-registry-entry-class "IOPlatformDevice")
+	)
+)
+
+(allow iokit-open-user-client
+	(require-all
+		(system-attribute virtual-device)
+		(iokit-registry-entry-class "IOSurfaceAcceleratorParavirtClient")
+	)
+)
+(allow iokit-open-user-client
+	(require-any
+		(iokit-registry-entry-class "AGXDeviceUserClient")
+		(iokit-registry-entry-class "AppleJPEGDriverUserClient")
+		(iokit-registry-entry-class "AppleKeyStoreUserClient")
+		(iokit-registry-entry-class "IOSurfaceAcceleratorClient")
+		(iokit-registry-entry-class "IOSurfaceRootUserClient")
+	)
+)
+(autobox iokit-open-user-client)
+
+(deny iokit-open-service)
+(allow iokit-open-service
+	(require-any
+		(iokit-registry-entry-class "AGXAcceleratorG*")
+		(iokit-registry-entry-class "AppleJPEGDriver")
+		(iokit-registry-entry-class "AppleKeyStore")
+		(iokit-registry-entry-class "AppleM2ScalerCSCDriver")
+		(iokit-registry-entry-class "IOSurfaceRoot")
+	)
+)
+(autobox iokit-open-service)
+
+(autobox iokit-set-properties)
+
+(allow ipc-posix-shm-read-data
+	(require-any
+		(ipc-posix-name "apple.cfprefs.*")
+		(ipc-posix-name "apple.shm.notification_center")
+	)
+)
+
+(deny mach-bootstrap)
+
+(deny mach-cross-domain-lookup)
+
+(allow mach-lookup
+	(require-any
+		(global-name "com.apple.CARenderServer")
+		(global-name "com.apple.MTLCompilerService")
+		(global-name "com.apple.PointerUI.pointeruid.service")
+		(global-name "com.apple.SystemConfiguration.NetworkInformation")
+		(global-name "com.apple.TextInput")
+		(global-name "com.apple.UIKit.KeyboardManagement.hosted")
+		(global-name "com.apple.analyticsd")
+		(global-name "com.apple.backboard.display.services")
+		(global-name "com.apple.backboard.hid-services.xpc")
+		(global-name "com.apple.backboard.hid.services")
+		(global-name "com.apple.cfprefsd.daemon")
+		(global-name "com.apple.cfprefsd.daemon.system")
+		(global-name "com.apple.containermanagerd.system")
+		(global-name "com.apple.coremedia.systemcontroller.xpc")
+		(global-name "com.apple.fontservicesd")
+		(global-name "com.apple.frontboard.systemappservices")
+		(global-name "com.apple.iohideventsystem")
+		(global-name "com.apple.logd")
+		(global-name "com.apple.logd.events")
+		(global-name "com.apple.lsd.mapdb")
+		(global-name "com.apple.mediaanalysisd.service.public")
+		(global-name "com.apple.runningboard")
+		(global-name "com.apple.springboard.services")
+		(global-name "com.apple.system.notification_center")
+	)
+)
+(autobox mach-lookup)
+
+(allow mach-register
+	(local-name "com.apple.iphone.axserver")
+)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target others self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(deny necp-client-open)
+
+(allow network-outbound
+	(require-any
+		(control-name "com.apple.flow-divert")
+		(literal "/private/var/run/syslog")
+	)
+)
+
+(deny nvram*)
+
+(deny nvram-get)
+(allow nvram-get
+	(nvram-variable "emu")
+)
+
+(deny process-info*)
+
+(deny process-info-pidinfo)
+(allow process-info-pidinfo
+	(target others self)
+)
+
+(allow process-info-sandbox-container)
+
+(deny process-info-setcontrol)
+(allow process-info-setcontrol
+	(target self)
+)
+
+(allow process-legacy-codesigning-entitlements-der-blob-get
+	(target self)
+)
+
+(allow process-legacy-codesigning-identity-get
+	(target self)
+)
+
+(allow process-legacy-codesigning-status-get
+	(target self)
+)
+
+(allow signal
+	(target self)
+)
+
+(deny socket-ioctl)
+
+(deny socket-option-get)
+
+(deny socket-option-set)
+
+(deny syscall-unix)
+(allow syscall-unix
+	(syscall-number
+		SYS_exit
+		SYS_read
+		SYS_write
+		SYS_open
+		SYS_close
+		SYS_unlink
+		SYS_chmod
+		SYS_chown
+		SYS_getfsstat
+		SYS_getpid
+		SYS_getuid
+		SYS_geteuid
+		SYS_access
+		SYS_chflags
+		SYS_fchflags
+		SYS_kill
+		SYS_crossarch_trap
+		SYS_dup
+		SYS_getegid
+		SYS_getgid
+		SYS_sigprocmask
+		SYS_readlink
+		SYS_umask
+		SYS_msync
+		SYS_munmap
+		SYS_mprotect
+		SYS_madvise
+		SYS_fcntl
+		SYS_connect
+		SYS_gettimeofday
+		SYS_writev
+		SYS_fchown
+		SYS_fchmod
+		SYS_rename
+		SYS_flock
+		SYS_mkdir
+		SYS_utimes
+		SYS_futimes
+		SYS_pread
+		SYS_pwrite
+		SYS_csops
+		SYS_csops_audittoken
+		SYS_kdebug_typefilter
+		SYS_kdebug_trace_string
+		SYS_kdebug_trace64
+		SYS_kdebug_trace
+		SYS_getrlimit
+		SYS_mmap
+		SYS_lseek
+		SYS_ftruncate
+		SYS_sysctl
+		SYS_getattrlist
+		SYS_fsetattrlist
+		SYS_setxattr
+		SYS_fsetxattr
+		SYS_removexattr
+		SYS_fremovexattr
+		SYS_shm_open
+		SYS_sysctlbyname
+		SYS_chmod_extended
+		SYS_fchmod_extended
+		SYS_gettid
+		SYS_shared_region_check_np
+		SYS_psynch_mutexwait
+		SYS_psynch_mutexdrop
+		SYS_psynch_cvbroad
+		SYS_psynch_cvwait
+		SYS_psynch_cvclrprepost
+		SYS_issetugid
+		SYS___pthread_kill
+		SYS___disable_threadsignal
+		SYS_proc_info
+		SYS_stat64
+		SYS_fstat64
+		SYS_lstat64
+		SYS_getdirentries64
+		SYS_fstatfs64
+		SYS_getfsstat64
+		SYS_bsdthread_create
+		SYS_bsdthread_terminate
+		SYS_kevent
+		SYS_lchown
+		SYS_bsdthread_register
+		SYS_workq_open
+		SYS_workq_kernreturn
+		SYS_kevent64
+		SYS_thread_selfid
+		SYS_kevent_qos
+		SYS_kevent_id
+		SYS___mac_syscall
+		SYS_read_nocancel
+		SYS_write_nocancel
+		SYS_open_nocancel
+		SYS_close_nocancel
+		SYS_fcntl_nocancel
+		SYS_connect_nocancel
+		SYS_writev_nocancel
+		SYS_pwrite_nocancel
+		SYS_fsgetpath
+		SYS_memorystatus_control
+		SYS_change_fdguard_np
+		SYS_proc_rlimit_control
+		SYS_connectx
+		SYS_openat
+		SYS_openat_nocancel
+		SYS_faccessat
+		SYS_fchmodat
+		SYS_fchownat
+		SYS_fstatat
+		SYS_fstatat64
+		SYS_unlinkat
+		SYS_mkdirat
+		SYS_bsdthread_ctl
+		SYS_persona
+		SYS_getentropy
+		SYS_ulock_wait
+		SYS_ulock_wake
+		SYS_terminate_with_payload
+		SYS_abort_with_payload
+		SYS_os_fault_with_payload
+		SYS_kqueue_workloop_ctl
+		SYS_objc_bp_assist_cfg_np
+		SYS_pwritev
+		SYS_pwritev_nocancel
+		SYS_ulock_wait2
+		SYS_map_with_linking_np)
+)
+(autobox syscall-unix)
+
+(deny syscall-mach)
+(allow syscall-mach
+	(machtrap-number
+		MSC__kernelrpc_mach_vm_allocate_trap
+		MSC__kernelrpc_mach_vm_purgable_control_trap
+		MSC__kernelrpc_mach_vm_deallocate_trap
+		MSC__kernelrpc_mach_vm_protect_trap
+		MSC__kernelrpc_mach_vm_map_trap
+		MSC__kernelrpc_mach_port_allocate_trap
+		MSC__kernelrpc_mach_port_deallocate_trap
+		MSC__kernelrpc_mach_port_mod_refs_trap
+		MSC__kernelrpc_mach_port_insert_right_trap
+		MSC__kernelrpc_mach_port_insert_member_trap
+		MSC__kernelrpc_mach_port_extract_member_trap
+		MSC__kernelrpc_mach_port_construct_trap
+		MSC__kernelrpc_mach_port_destruct_trap
+		MSC_mach_reply_port
+		MSC_task_self_trap
+		MSC_host_self_trap
+		MSC_semaphore_signal_trap
+		MSC_semaphore_wait_trap
+		MSC_semaphore_timedwait_trap
+		MSC__kernelrpc_mach_port_get_attributes_trap
+		MSC__kernelrpc_mach_port_guard_trap
+		MSC_mach_generate_activity_id
+		MSC_task_name_for_pid
+		MSC_pid_for_task
+		MSC_mach_msg2_trap
+		MSC_thread_get_special_reply_port
+		MSC_host_create_mach_voucher_trap
+		MSC__kernelrpc_mach_port_type_trap
+		MSC__kernelrpc_mach_port_request_notification_trap
+		MSC_mach_timebase_info_trap
+		MSC_mk_timer_create
+		MSC_mk_timer_destroy
+		MSC_mk_timer_arm
+		MSC_mk_timer_cancel
+		MSC_mk_timer_arm_leeway
+		MSC_iokit_user_client_trap)
+)
+(autobox syscall-mach)
+
+(deny syscall-mig)
+(allow syscall-mig
+	(kernel-mig-routine
+		host_info
+		host_get_io_master
+		host_get_clock_service
+		host_get_special_port
+		mach_exception_raise
+		mach_exception_raise_state
+		mach_exception_raise_state_identity
+		io_iterator_next
+		io_registry_entry_from_path
+		io_service_close
+		io_service_open_extended
+		io_connect_method
+		io_connect_async_method
+		io_connect_set_notification_port_64
+		io_registry_entry_get_registry_entry_id
+		io_server_version
+		io_service_get_matching_service_bin
+		io_service_get_matching_services_bin
+		io_registry_entry_get_property_bin_buf
+		mach_port_request_notification
+		mach_port_extract_right
+		mach_port_set_attributes
+		mach_port_is_connection_for_service
+		task_info_from_user
+		task_get_special_port_from_user
+		task_set_special_port
+		semaphore_create
+		semaphore_destroy
+		thread_policy
+		thread_policy_set
+		thread_policy_get
+		vm_reallocate
+		mach_vm_copy
+		mach_vm_map_external
+		mach_vm_remap_external
+		mach_vm_region
+		_mach_make_memory_entry
+		mach_vm_reallocate
+		mach_voucher_attr_command
+		task_restartable_ranges_register
+		task_restartable_ranges_synchronize)
+)
+(autobox syscall-mig)
+
+(delegate sysctl*)
+
+(allow sysctl-read
+	(sysctl-name "kern.bootargs")
+)
+(deny sysctl-read
+	(require-all
+		(sysctl-name "kern.bootargs")
+		(require-any
+			(sysctl-name "vm.footprint_suspend")
+			(sysctl-name "vm.task_no_footprint_for_debug")
+		)
+	)
+)
+
+(deny system-fcntl)
+(allow system-fcntl
+	(fcntl-command F_RDADVISE F_GETPATH F_ADDFILESIGS_RETURN F_CHECK_LV)
+)
+(autobox system-fcntl)
+
+(deny system-mac-syscall)
+(allow system-mac-syscall
+	(require-all
+		(mac-syscall-number 90)
+		(mac-policy-name "AMFI")
+	)
+)
+(autobox system-mac-syscall
+	(require-not (mac-syscall-number 2 4 67))
+)
+(autobox system-mac-syscall
+	(require-all
+		(mac-syscall-number 90)
+		(mac-policy-name "AMFI")
+	)
+)
+
+(deny system-necp-client-action)

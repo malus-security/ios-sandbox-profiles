@@ -1,0 +1,2167 @@
+(version 1)
+(deny default)
+
+(deny darwin-notification-post)
+(allow darwin-notification-post
+	(require-any
+		(notification-name "AppleCarPlayPreferredContentSizeCategoryChangedNotification")
+		(notification-name "AppleDatePreferencesChangedNotification")
+		(notification-name "AppleKeyboardsContinuousPathSettingsChangedNotification")
+		(notification-name "AppleKeyboardsInputModeChangedNotification")
+		(notification-name "AppleKeyboardsInternalSettingsChangedNotification")
+		(notification-name "AppleKeyboardsPreferencesChangedNotification")
+		(notification-name "AppleKeyboardsSettingsChangedNotification")
+		(notification-name "AppleLanguagePreferencesChangedNotification")
+		(notification-name "AppleMeasurementSystemPreferencesChangedNotification")
+		(notification-name "AppleNumberPreferencesChangedNotification")
+		(notification-name "ApplePreferredContentSizeCategoryChangedNotification")
+		(notification-name "AppleTemperatureUnitPreferencesChangedNotification")
+		(notification-name "AppleTextBehaviorPreferencesChangedNotification")
+		(notification-name "AppleTimePreferencesChangedNotification")
+		(notification-name "CPActiveCountryCodeChanged.Internal")
+		(notification-name "CPHomeCountryCodeChanged.Internal")
+		(notification-name "GSEventHardwareKeyboardAttached")
+		(notification-name "LetterFeedbackEnabled.notification")
+		(notification-name "MCManagedBooksChanged")
+		(notification-name "PINPolicyChangedNotification")
+		(notification-name "PhoneticFeedbackEnabled.notification")
+		(notification-name "QuickTypePredictionFeedbackEnabled.notification")
+		(notification-name "WordFeedbackEnabled.notification")
+		(notification-name "_AXNotification_AXMRInvertColors")
+		(notification-name "_AXNotification_AXMRReduceWhitePoint")
+		(notification-name "_AXNotification_AXMuseDisplayFiltersEnabled")
+		(notification-name "_AXNotification_AXSAppValidatingTestingPreference")
+		(notification-name "_AXNotification_IsAXValidationRunnerCollectingValidations")
+		(notification-name "_AXNotification_UseNewAXBundleLoader")
+		(notification-name "_AXNotification__UUID_")
+		(notification-name "_AXNotification_shouldPerformValidationsAtRuntime")
+		(notification-name "_NS_ctasd")
+		(notification-name "_UUID_.notification")
+		(notification-name "__ABDataBaseChangedByOtherProcessNotification")
+		(notification-name "com.apple.AddressBook.PreferenceChanged")
+		(notification-name "com.apple.CFNetwork.har-capture-update")
+		(notification-name "com.apple.CFPreferences._domainsChangedExternally")
+		(notification-name "com.apple.LaunchServices.database")
+		(notification-name "com.apple.ManagedConfiguration.diagnosticsCollected")
+		(notification-name "com.apple.ManagedConfiguration.managedAppsChanged")
+		(notification-name "com.apple.ManagedConfiguration.profileListChanged")
+		(notification-name "com.apple.ManagedConfiguration.removedSystemAppsChanged")
+		(notification-name "com.apple.MobileAsset.AutoAssetNotification^com.apple.MobileAsset.LinguisticDataAuto^ASSET_VERSION_DOWNLOADED")
+		(notification-name "com.apple.MobileAsset.LinguisticData.dds.assets-updated")
+		(notification-name "com.apple.MobileAsset.LinguisticData.new-asset-installed")
+		(notification-name "com.apple.TTS.synthProviderVoicesDidUpdate")
+		(notification-name "com.apple.UIKit.InternalPreferences")
+		(notification-name "com.apple.UIKit.LoggingPreferences")
+		(notification-name "com.apple.WebKit.LibraryPathDiagnostics")
+		(notification-name "com.apple.WebKit.WebContent.showUntrackedDerefs")
+		(notification-name "com.apple.WebKit.deleteAllCode")
+		(notification-name "com.apple.WebKit.dumpAccessibilityTreeToStderr")
+		(notification-name "com.apple.WebKit.dumpGCHeap")
+		(notification-name "com.apple.WebKit.dumpUntrackedMallocs")
+		(notification-name "com.apple.WebKit.fullGC")
+		(notification-name "com.apple.WebKit.logMemStats")
+		(notification-name "com.apple.WebKit.logPageState")
+		(notification-name "com.apple.WebKit.showAllDocuments")
+		(notification-name "com.apple.WebKit.showBackForwardCache")
+		(notification-name "com.apple.WebKit.showGraphicsLayerTree")
+		(notification-name "com.apple.WebKit.showLayerTree")
+		(notification-name "com.apple.WebKit.showLayoutTree")
+		(notification-name "com.apple.WebKit.showLegacyFlexReasons")
+		(notification-name "com.apple.WebKit.showLegacyGridReasons")
+		(notification-name "com.apple.WebKit.showMemoryCache")
+		(notification-name "com.apple.WebKit.showPaintOrderTree")
+		(notification-name "com.apple.WebKit.showRenderTree")
+		(notification-name "com.apple.accessibility.QuickSpeakLocaleForLanguage")
+		(notification-name "com.apple.accessibility.api")
+		(notification-name "com.apple.accessibility.cache.*")
+		(notification-name "com.apple.accessibility.cache.app.ax")
+		(notification-name "com.apple.accessibility.cache.ast")
+		(notification-name "com.apple.accessibility.cache.automation.localized.lookup")
+		(notification-name "com.apple.accessibility.cache.ax")
+		(notification-name "com.apple.accessibility.cache.captioning")
+		(notification-name "com.apple.accessibility.cache.differentiate.without.color")
+		(notification-name "com.apple.accessibility.cache.enhance.background.contrast")
+		(notification-name "com.apple.accessibility.cache.enhance.text.legibility")
+		(notification-name "com.apple.accessibility.cache.enhance.text.legibilitycom.apple.WebKit.WebContent")
+		(notification-name "com.apple.accessibility.cache.guided.access")
+		(notification-name "com.apple.accessibility.cache.guided.access.via.mdm")
+		(notification-name "com.apple.accessibility.cache.hearing.aid.paired")
+		(notification-name "com.apple.accessibility.cache.internal.reportvalidationerrors")
+		(notification-name "com.apple.accessibility.cache.invert.colors")
+		(notification-name "com.apple.accessibility.cache.invert.colorscom.apple.WebKit.WebContent")
+		(notification-name "com.apple.accessibility.cache.loc.caption.mode.enabled")
+		(notification-name "com.apple.accessibility.cache.mono.audio")
+		(notification-name "com.apple.accessibility.cache.quick.speak")
+		(notification-name "com.apple.accessibility.cache.reduce.motion")
+		(notification-name "com.apple.accessibility.cache.reduce.motion.reduce.slide.transitions")
+		(notification-name "com.apple.accessibility.cache.reduce.motioncom.apple.WebKit.WebContent")
+		(notification-name "com.apple.accessibility.cache.speak.this")
+		(notification-name "com.apple.accessibility.cache.speech.settings.disabled.by.mc")
+		(notification-name "com.apple.accessibility.cache.switch.control")
+		(notification-name "com.apple.accessibility.cache.vot")
+		(notification-name "com.apple.accessibility.cache.zoom")
+		(notification-name "com.apple.accessibility.defaultrouteforcall")
+		(notification-name "com.apple.accessibility.haptics.active.status.private")
+		(notification-name "com.apple.accessibility.internal.reader.changed")
+		(notification-name "com.apple.accessibility.wob.status")
+		(notification-name "com.apple.analyticsd.running")
+		(notification-name "com.apple.asl.remote")
+		(notification-name "com.apple.caulk.alloc.audiodump")
+		(notification-name "com.apple.caulk.alloc.rtdump")
+		(notification-name "com.apple.coreaudio.audioanalytics.tailspin.defaultsChanged")
+		(notification-name "com.apple.coreaudio.list_components")
+		(notification-name "com.apple.coreservices.launchservices.session.*")
+		(notification-name "com.apple.coreui.statistics")
+		(notification-name "com.apple.distnote.locale_changed")
+		(notification-name "com.apple.language.changed")
+		(notification-name "com.apple.managedconfiguration._UUID_")
+		(notification-name "com.apple.managedconfiguration.allowhealthdatasubmissionchanged")
+		(notification-name "com.apple.managedconfiguration.allowpasscodemodificationchanged")
+		(notification-name "com.apple.managedconfiguration.appwhitelistdidchange")
+		(notification-name "com.apple.managedconfiguration.clearpasscodegenerationcaches")
+		(notification-name "com.apple.managedconfiguration.clientrestrictionschanged")
+		(notification-name "com.apple.managedconfiguration.defaultsdidchange")
+		(notification-name "com.apple.managedconfiguration.effectivesettingschanged")
+		(notification-name "com.apple.managedconfiguration.homescreenlayoutchanged")
+		(notification-name "com.apple.managedconfiguration.keyboardsettingschanged")
+		(notification-name "com.apple.managedconfiguration.newssettingschanged")
+		(notification-name "com.apple.managedconfiguration.passcodechanged")
+		(notification-name "com.apple.managedconfiguration.restrictionchanged")
+		(notification-name "com.apple.managedconfiguration.settingschanged")
+		(notification-name "com.apple.managedconfiguration.webFilterUIActiveDidChange")
+		(notification-name "com.apple.mediaaccessibility.audibleMediaSettingsChanged")
+		(notification-name "com.apple.mediaaccessibility.captionAppearanceSettingsChanged")
+		(notification-name "com.apple.mobile.keybagd.lock_status")
+		(notification-name "com.apple.mobile.keybagd.user_changed")
+		(notification-name "com.apple.mobile.usermanagerd.foregrounduser_changed")
+		(notification-name "com.apple.powerlog.state_changed")
+		(notification-name "com.apple.preferences.sounds.keyboard-audio.changed")
+		(notification-name "com.apple.runningboard.daemonstartup")
+		(notification-name "com.apple.system.DirectoryService.InvalidateCache*")
+		(notification-name "com.apple.system.console_mode_changed")
+		(notification-name "com.apple.system.logging.prefschanged")
+		(notification-name "com.apple.system.lowpowermode")
+		(notification-name "com.apple.system.networkd.settings")
+		(notification-name "com.apple.system.syslog.master")
+		(notification-name "com.apple.system.thermalpressurelevel")
+		(notification-name "com.apple.system.timezone")
+		(notification-name "com.apple.system.timezone./var/db/timezone/zoneinfo/UTC")
+		(notification-name "com.apple.voiceovertouch.screencurtain")
+		(notification-name "com.apple.webinspectord.automatic_inspection_enabled")
+		(notification-name "com.apple.webinspectord.availability_check")
+		(notification-name "com.apple.webinspectord.available")
+		(notification-name "com.apple.zoomwindow")
+		(notification-name "kAFPreferencesDidChangeDarwinNotification")
+		(notification-name "org.WebKit.lowMemory")
+		(notification-name "org.WebKit.lowMemory.begin")
+		(notification-name "org.WebKit.lowMemory.end")
+		(notification-name "org.WebKit.memoryWarning")
+		(notification-name "org.WebKit.memoryWarning.begin")
+		(notification-name "org.WebKit.memoryWarning.end")
+		(notification-name "org.WebKit.testNotification")
+		(notification-name "user.uid.501.syslog.*")
+	)
+)
+
+(deny dynamic-code-generation)
+(allow dynamic-code-generation)
+(deny dynamic-code-generation
+	(require-any
+		(%entitlement-is-bool-true "com.apple.private.webkit.enhanced-security")
+		(%entitlement-is-bool-true "com.apple.private.webkit.lockdown-mode")
+	)
+)
+
+(deny file-clone)
+
+(allow file-issue-extension
+	(subpath "${FRONT_USER_HOME}/XcodeBuiltProducts")
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read")
+		(extension "com.apple.app-sandbox.read")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension "com.apple.app-sandbox.read-write")
+		(require-any
+			(extension-class "com.apple.app-sandbox.read")
+			(extension-class "com.apple.app-sandbox.read-write")
+			(extension-class "com.apple.mediaserverd.read-write")
+			(extension-class "com.apple.nsurlstorage.extension-cache")
+		)
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.sharing.airdrop.readonly")
+		(extension "com.apple.app-sandbox.read")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read")
+		(extension "com.apple.fileprovider.read-write")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read-write")
+		(extension "com.apple.fileprovider.read-write")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.mediaserverd.read")
+		(require-any
+			(extension "com.apple.app-sandbox.read")
+			(extension "com.apple.app-sandbox.read-write")
+			(extension "com.apple.sharing.airdrop.readonly")
+			(require-all
+				(extension-class "com.apple.mediaserverd.read")
+				(require-any
+					(require-all
+						(extension "com.apple.assets.read")
+						(require-any
+							(subpath "${HOME}/Library/Assets")
+							(subpath "/private/var/MobileAsset")
+						)
+					)
+					(subpath "/System/Cryptexes/OS/System/Library")
+					(subpath "/System/Library")
+					(subpath "/private/preboot/Cryptexes/OS/System/Library")
+				)
+			)
+		)
+	)
+)
+
+(deny file-link)
+
+(deny file-map-executable)
+(allow file-map-executable
+	(require-any
+		(extension "com.apple.sandbox.executable")
+		(require-not (state-flag "local:WebContentProcessLaunched"))
+		(subpath "${FRONT_USER_HOME}/XcodeBuiltProducts")
+		(subpath "/System/Cryptexes/OS/System/Library/Frameworks")
+		(subpath "/System/Cryptexes/OS/System/Library/PrivateFrameworks")
+		(subpath "/System/Cryptexes/OS/usr/lib")
+		(subpath "/System/Library")
+		(subpath "/private/preboot/Cryptexes/OS/System/Library/Frameworks")
+		(subpath "/private/preboot/Cryptexes/OS/System/Library/PrivateFrameworks")
+		(subpath "/private/preboot/Cryptexes/OS/usr/lib")
+		(subpath "/usr/lib")
+	)
+)
+
+(allow file-read*
+	(require-all
+		(require-not (require-any
+			(literal "${HOME}/Library/Preferences/com.apple.AppSupport.plist")
+			(literal "${HOME}/Library/Preferences/com.apple.WebKit.WebContent.plist")
+		))
+		(require-not (literal "${HOME}/Library/Preferences/com.apple.CFNetwork.plist"))
+		(require-any
+			(literal "${HOME}/Library/Caches/DateFormats.plist")
+			(require-all
+				(require-not (literal "${HOME}/Library/Preferences/com.apple.mobilemail.plist"))
+				(require-any
+					(literal "${HOME}/Library/Caches/com.apple.itunesstored/url-resolution.plist")
+					(literal "${HOME}/Library/Preferences/com.apple.avfoundation.videoperformancehud.plist")
+					(literal "${HOME}/Library/Preferences/com.apple.security.plist")
+					(literal "/dev/null")
+					(literal "/dev/random")
+					(literal "/dev/urandom")
+					(literal "/dev/zero")
+					(literal "/private/etc/fstab")
+					(literal "/private/etc/hosts")
+					(literal "/private/etc/passwd")
+					(literal "/private/etc/services")
+					(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/com.apple.MobileGestalt.plist")
+					(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.nsurlstoragedresources/Library/dafsaData.bin")
+					(literal "/private/var/preferences/com.apple.networkd.plist")
+					(require-all
+						(extension "com.apple.assets.read")
+						(require-any
+							(subpath "${HOME}/Library/Assets")
+							(subpath "/private/var/MobileAsset")
+							(subpath "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.icloud.findmydevice.managed/Library")
+						)
+					)
+					(require-all
+						(subpath "/private/var/mobile/Containers/Data/PluginKitPlugin/[^/]+/tmp")
+						(extension "com.apple.sandbox.container")
+					)
+					(require-any
+						(literal "${HOME}/Library/Preferences/com.apple.AdLib.plist.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.EmojiPreferences.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.InputModePreferences.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.LaunchServices.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.MobileAsset.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.Preferences.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.SpeakSelection.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.VoiceOverTouch.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.WebFoundation.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.audio.virtualaudio.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.avfoundation.frecents.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.da.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.indigo.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.keyboard.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.lookup.shared.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.mobileipod.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.voiceservices.logging.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.voiceservices.plist")
+					)
+					(require-any
+						(literal "${HOME}/Library/Preferences/com.apple.avfoundation.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.coreaudio.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.coremedia.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.corevideo.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.itunesstored.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.mediaremote.plist")
+					)
+					(require-any
+						(literal "/private/etc/group")
+						(literal "/private/etc/protocols")
+					)
+					(require-any
+						(subpath "${FRONT_USER_HOME}/Library/ConfigurationProfiles/PublicInfo")
+						(subpath "${FRONT_USER_HOME}/Library/UserConfigurationProfiles/PublicInfo")
+						(subpath "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles/PublicInfo")
+					)
+					(require-any
+						(subpath "${HOME}/Library/Assets/com_apple_MobileAsset_VoiceServicesVocalizerVoice")
+						(subpath "${HOME}/Library/VoiceServices/Assets")
+					)
+					(require-any
+						(subpath "/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_Font7")
+						(subpath "/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_Font8")
+					)
+					(subpath "${HOME}/Library/Caches/com.apple.keyboards")
+					(subpath "/")
+					(subpath "/private/var/MobileAsset/PreinstalledAssetsV2/InstallWithOs")
+					(subpath "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.icloud.findmydevice.managed/Library")
+					(subpath "/private/var/db/datadetectors/sys")
+				)
+			)
+			(require-any
+				(literal "${HOME}/Library/Preferences/com.apple.Metal.plist")
+				(literal "${HOME}/Library/Preferences/com.apple.coreanimation.plist")
+			)
+			(require-any
+				(literal "${HOME}/Library/Preferences/com.apple.UIKit.plist")
+				(literal "${HOME}/Library/Preferences/com.apple.WebUI.plist")
+				(literal "${HOME}/Library/Preferences/com.apple.airplay.plist")
+				(literal "${HOME}/Library/Preferences/com.apple.avkit.plist")
+				(literal "${HOME}/Library/Preferences/com.apple.iokit.IOMobileGraphicsFamily.plist")
+				(literal "${HOME}/Library/Preferences/com.apple.mt.plist")
+				(literal "${HOME}/Library/Preferences/com.apple.opengl.plist")
+				(literal "${HOME}/Library/Preferences/com.apple.preferences.sounds.plist")
+			)
+			(require-any
+				(subpath "${HOME}/Library/Dictionaries")
+				(subpath "/Library/Dictionaries")
+			)
+			(subpath "${HOME}/Library/Fonts")
+			(subpath "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.lsd.iconscache")
+		)
+	)
+)
+(allow file-read*
+	(require-any
+		(extension "com.apple.app-sandbox.read")
+		(extension "com.apple.app-sandbox.read-write")
+		(extension "com.apple.sandbox.executable")
+		(extension "com.apple.sharing.airdrop.readonly")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences_m.plist")
+		(literal "${HOME}/Library/Preferences/com.apple.Accessibility.plist")
+		(literal "${HOME}/Library/Preferences/com.apple.mediaaccessibility.plist")
+		(literal "${HOME}/Library/Preferences/com.apple.mediaaccessibility.public.plist")
+		(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences.plist")
+		(subpath "${FRONT_USER_HOME}/XcodeBuiltProducts")
+		(subpath "/Library/RegionFeatures")
+		(subpath "/System/Cryptexes/App")
+		(subpath "/System/Cryptexes/OS")
+		(subpath "/System/Library")
+		(subpath "/private/preboot/Cryptexes/App")
+		(subpath "/private/preboot/Cryptexes/OS")
+		(subpath "/private/preboot/Cryptexes/OS/System/Library")
+		(subpath "/private/var/db/timezone")
+		(subpath "/private/var/preferences/Logging")
+		(subpath "/usr/lib")
+		(subpath "/usr/share")
+	)
+)
+
+(allow file-read-data
+	(require-all
+		(require-not (require-any
+			(literal "${HOME}/Library/Preferences/com.apple.AppSupport.plist")
+			(literal "${HOME}/Library/Preferences/com.apple.WebKit.WebContent.plist")
+		))
+		(require-not (literal "${HOME}/Library/Preferences/com.apple.CFNetwork.plist"))
+		(require-any
+			(literal "${HOME}/Library/Caches/DateFormats.plist")
+			(require-all
+				(require-not (literal "${HOME}/Library/Preferences/com.apple.mobilemail.plist"))
+				(require-any
+					(literal "${HOME}/Library/Caches/com.apple.itunesstored/url-resolution.plist")
+					(literal "${HOME}/Library/Preferences/com.apple.avfoundation.videoperformancehud.plist")
+					(literal "${HOME}/Library/Preferences/com.apple.security.plist")
+					(literal "/dev/null")
+					(literal "/dev/random")
+					(literal "/dev/urandom")
+					(literal "/dev/zero")
+					(literal "/private/etc/fstab")
+					(literal "/private/etc/hosts")
+					(literal "/private/etc/passwd")
+					(literal "/private/etc/services")
+					(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/com.apple.MobileGestalt.plist")
+					(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.nsurlstoragedresources/Library/dafsaData.bin")
+					(literal "/private/var/preferences/com.apple.networkd.plist")
+					(require-all
+						(extension "com.apple.assets.read")
+						(require-any
+							(subpath "${HOME}/Library/Assets")
+							(subpath "/private/var/MobileAsset")
+							(subpath "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.icloud.findmydevice.managed/Library")
+						)
+					)
+					(require-all
+						(subpath "/private/var/mobile/Containers/Data/PluginKitPlugin/[^/]+/tmp")
+						(extension "com.apple.sandbox.container")
+					)
+					(require-any
+						(literal "${HOME}/Library/Preferences/com.apple.AdLib.plist.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.EmojiPreferences.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.InputModePreferences.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.LaunchServices.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.MobileAsset.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.Preferences.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.SpeakSelection.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.VoiceOverTouch.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.WebFoundation.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.audio.virtualaudio.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.avfoundation.frecents.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.da.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.indigo.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.keyboard.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.lookup.shared.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.mobileipod.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.voiceservices.logging.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.voiceservices.plist")
+					)
+					(require-any
+						(literal "${HOME}/Library/Preferences/com.apple.avfoundation.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.coreaudio.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.coremedia.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.corevideo.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.itunesstored.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.mediaremote.plist")
+					)
+					(require-any
+						(literal "/private/etc/group")
+						(literal "/private/etc/protocols")
+					)
+					(require-any
+						(subpath "${FRONT_USER_HOME}/Library/ConfigurationProfiles/PublicInfo")
+						(subpath "${FRONT_USER_HOME}/Library/UserConfigurationProfiles/PublicInfo")
+						(subpath "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles/PublicInfo")
+					)
+					(require-any
+						(subpath "${HOME}/Library/Assets/com_apple_MobileAsset_VoiceServicesVocalizerVoice")
+						(subpath "${HOME}/Library/VoiceServices/Assets")
+					)
+					(require-any
+						(subpath "/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_Font7")
+						(subpath "/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_Font8")
+					)
+					(subpath "${HOME}/Library/Caches/com.apple.keyboards")
+					(subpath "/")
+					(subpath "/private/var/MobileAsset/PreinstalledAssetsV2/InstallWithOs")
+					(subpath "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.icloud.findmydevice.managed/Library")
+					(subpath "/private/var/db/datadetectors/sys")
+				)
+			)
+			(require-any
+				(literal "${HOME}/Library/Preferences/com.apple.Metal.plist")
+				(literal "${HOME}/Library/Preferences/com.apple.coreanimation.plist")
+			)
+			(require-any
+				(literal "${HOME}/Library/Preferences/com.apple.UIKit.plist")
+				(literal "${HOME}/Library/Preferences/com.apple.WebUI.plist")
+				(literal "${HOME}/Library/Preferences/com.apple.airplay.plist")
+				(literal "${HOME}/Library/Preferences/com.apple.avkit.plist")
+				(literal "${HOME}/Library/Preferences/com.apple.iokit.IOMobileGraphicsFamily.plist")
+				(literal "${HOME}/Library/Preferences/com.apple.mt.plist")
+				(literal "${HOME}/Library/Preferences/com.apple.opengl.plist")
+				(literal "${HOME}/Library/Preferences/com.apple.preferences.sounds.plist")
+			)
+			(require-any
+				(subpath "${HOME}/Library/Dictionaries")
+				(subpath "/Library/Dictionaries")
+			)
+			(subpath "${HOME}/Library/Fonts")
+			(subpath "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.lsd.iconscache")
+		)
+	)
+)
+(allow file-read-data
+	(require-any
+		(extension "com.apple.app-sandbox.read")
+		(extension "com.apple.app-sandbox.read-write")
+		(extension "com.apple.sandbox.executable")
+		(extension "com.apple.sharing.airdrop.readonly")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences_m.plist")
+		(literal "${HOME}/Library/Preferences/com.apple.Accessibility.plist")
+		(literal "${HOME}/Library/Preferences/com.apple.mediaaccessibility.plist")
+		(literal "${HOME}/Library/Preferences/com.apple.mediaaccessibility.public.plist")
+		(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences.plist")
+		(literal "/usr/local/lib/log")
+		(subpath "${FRONT_USER_HOME}/XcodeBuiltProducts")
+		(subpath "/Library/RegionFeatures")
+		(subpath "/System/Cryptexes/App")
+		(subpath "/System/Cryptexes/OS")
+		(subpath "/System/Library")
+		(subpath "/private/preboot/Cryptexes/App")
+		(subpath "/private/preboot/Cryptexes/OS")
+		(subpath "/private/preboot/Cryptexes/OS/System/Library")
+		(subpath "/private/var/db/timezone")
+		(subpath "/private/var/preferences/Logging")
+		(subpath "/usr/lib")
+		(subpath "/usr/share")
+	)
+)
+
+(allow file-read-metadata
+	(require-any
+		(literal "${HOME}")
+		(literal "${HOME}/Library/Caches/powerlog.launchd")
+		(require-not (literal "/private/var/db/MobileIdentityData/Version.plist"))
+		(vnode-type DIRECTORY SYMLINK)
+	)
+)
+
+(allow file-read-xattr
+	(require-all
+		(require-not (xattr "com.apple.security.private.*"))
+		(require-any
+			(extension "com.apple.app-sandbox.read")
+			(extension "com.apple.app-sandbox.read-write")
+			(extension "com.apple.sandbox.executable")
+			(extension "com.apple.sharing.airdrop.readonly")
+			(literal "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences.plist")
+			(literal "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences_m.plist")
+			(literal "${HOME}/Library/Preferences/com.apple.mediaaccessibility.public.plist")
+			(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences.plist")
+			(require-all
+				(require-not (require-any
+					(literal "${HOME}/Library/Preferences/com.apple.AppSupport.plist")
+					(literal "${HOME}/Library/Preferences/com.apple.WebKit.WebContent.plist")
+				))
+				(require-not (literal "${HOME}/Library/Preferences/com.apple.CFNetwork.plist"))
+				(require-any
+					(literal "${HOME}/Library/Caches/DateFormats.plist")
+					(require-all
+						(require-not (literal "${HOME}/Library/Preferences/com.apple.mobilemail.plist"))
+						(require-any
+							(literal "${HOME}/Library/Caches/com.apple.itunesstored/url-resolution.plist")
+							(literal "${HOME}/Library/Preferences/com.apple.avfoundation.videoperformancehud.plist")
+							(literal "${HOME}/Library/Preferences/com.apple.security.plist")
+							(literal "/dev/null")
+							(literal "/dev/random")
+							(literal "/dev/urandom")
+							(literal "/dev/zero")
+							(literal "/private/etc/fstab")
+							(literal "/private/etc/hosts")
+							(literal "/private/etc/passwd")
+							(literal "/private/etc/services")
+							(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/com.apple.MobileGestalt.plist")
+							(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.nsurlstoragedresources/Library/dafsaData.bin")
+							(literal "/private/var/preferences/com.apple.networkd.plist")
+							(require-all
+								(extension "com.apple.assets.read")
+								(require-any
+									(subpath "${HOME}/Library/Assets")
+									(subpath "/private/var/MobileAsset")
+									(subpath "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.icloud.findmydevice.managed/Library")
+								)
+							)
+							(require-all
+								(subpath "/private/var/mobile/Containers/Data/PluginKitPlugin/[^/]+/tmp")
+								(extension "com.apple.sandbox.container")
+							)
+							(require-any
+								(literal "${HOME}/Library/Preferences/com.apple.AdLib.plist.plist")
+								(literal "${HOME}/Library/Preferences/com.apple.EmojiPreferences.plist")
+								(literal "${HOME}/Library/Preferences/com.apple.InputModePreferences.plist")
+								(literal "${HOME}/Library/Preferences/com.apple.LaunchServices.plist")
+								(literal "${HOME}/Library/Preferences/com.apple.MobileAsset.plist")
+								(literal "${HOME}/Library/Preferences/com.apple.Preferences.plist")
+								(literal "${HOME}/Library/Preferences/com.apple.SpeakSelection.plist")
+								(literal "${HOME}/Library/Preferences/com.apple.VoiceOverTouch.plist")
+								(literal "${HOME}/Library/Preferences/com.apple.WebFoundation.plist")
+								(literal "${HOME}/Library/Preferences/com.apple.audio.virtualaudio.plist")
+								(literal "${HOME}/Library/Preferences/com.apple.avfoundation.frecents.plist")
+								(literal "${HOME}/Library/Preferences/com.apple.da.plist")
+								(literal "${HOME}/Library/Preferences/com.apple.indigo.plist")
+								(literal "${HOME}/Library/Preferences/com.apple.keyboard.plist")
+								(literal "${HOME}/Library/Preferences/com.apple.lookup.shared.plist")
+								(literal "${HOME}/Library/Preferences/com.apple.mobileipod.plist")
+								(literal "${HOME}/Library/Preferences/com.apple.voiceservices.logging.plist")
+								(literal "${HOME}/Library/Preferences/com.apple.voiceservices.plist")
+							)
+							(require-any
+								(literal "${HOME}/Library/Preferences/com.apple.avfoundation.plist")
+								(literal "${HOME}/Library/Preferences/com.apple.coreaudio.plist")
+								(literal "${HOME}/Library/Preferences/com.apple.coremedia.plist")
+								(literal "${HOME}/Library/Preferences/com.apple.corevideo.plist")
+								(literal "${HOME}/Library/Preferences/com.apple.itunesstored.plist")
+								(literal "${HOME}/Library/Preferences/com.apple.mediaremote.plist")
+							)
+							(require-any
+								(literal "/private/etc/group")
+								(literal "/private/etc/protocols")
+							)
+							(require-any
+								(subpath "${FRONT_USER_HOME}/Library/ConfigurationProfiles/PublicInfo")
+								(subpath "${FRONT_USER_HOME}/Library/UserConfigurationProfiles/PublicInfo")
+								(subpath "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles/PublicInfo")
+							)
+							(require-any
+								(subpath "${HOME}/Library/Assets/com_apple_MobileAsset_VoiceServicesVocalizerVoice")
+								(subpath "${HOME}/Library/VoiceServices/Assets")
+							)
+							(require-any
+								(subpath "/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_Font7")
+								(subpath "/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_Font8")
+							)
+							(subpath "${HOME}/Library/Caches/com.apple.keyboards")
+							(subpath "/")
+							(subpath "/private/var/MobileAsset/PreinstalledAssetsV2/InstallWithOs")
+							(subpath "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.icloud.findmydevice.managed/Library")
+							(subpath "/private/var/db/datadetectors/sys")
+						)
+					)
+					(require-any
+						(literal "${HOME}/Library/Preferences/com.apple.Metal.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.coreanimation.plist")
+					)
+					(require-any
+						(literal "${HOME}/Library/Preferences/com.apple.UIKit.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.WebUI.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.airplay.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.avkit.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.iokit.IOMobileGraphicsFamily.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.mt.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.opengl.plist")
+						(literal "${HOME}/Library/Preferences/com.apple.preferences.sounds.plist")
+					)
+					(require-any
+						(subpath "${HOME}/Library/Dictionaries")
+						(subpath "/Library/Dictionaries")
+					)
+					(subpath "${HOME}/Library/Fonts")
+					(subpath "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.lsd.iconscache")
+				)
+			)
+			(require-any
+				(literal "${HOME}/Library/Preferences/com.apple.Accessibility.plist")
+				(literal "${HOME}/Library/Preferences/com.apple.mediaaccessibility.plist")
+			)
+			(require-any
+				(subpath "/System/Cryptexes/App")
+				(subpath "/System/Cryptexes/OS")
+				(subpath "/private/preboot/Cryptexes/App")
+				(subpath "/private/preboot/Cryptexes/OS")
+			)
+			(subpath "${FRONT_USER_HOME}/XcodeBuiltProducts")
+			(subpath "/Library/RegionFeatures")
+			(subpath "/System/Library")
+			(subpath "/private/preboot/Cryptexes/OS/System/Library")
+			(subpath "/private/var/db/timezone")
+			(subpath "/private/var/preferences/Logging")
+			(subpath "/usr/lib")
+			(subpath "/usr/share")
+		)
+	)
+)
+
+(allow file-write*
+	(with report)
+	(extension "com.apple.app-sandbox.read-write")
+)
+(allow file-write*
+	(require-all
+		(subpath "/private/var/mobile/Containers/Data/PluginKitPlugin/[^/]+/tmp")
+		(extension "com.apple.sandbox.container")
+	)
+)
+(deny file-write*
+	(require-all
+		(subpath "/private/var/mobile/Containers/Data/PluginKitPlugin/[^/]+/tmp")
+		(extension "com.apple.sandbox.container")
+		(require-any
+			(literal "${HOME}/Library/Caches/DateFormats.plist")
+			(subpath "${HOME}/Library/Preferences")
+		)
+	)
+)
+
+(allow file-write-create
+	(with report)
+	(require-all
+		(require-not (vnode-type SYMLINK))
+		(require-not (require-any
+			(literal "${HOME}/Library/Preferences/com.apple.Accessibility.plist*")
+			(literal "${HOME}/Library/Preferences/com.apple.UIKit.plist*")
+		))
+		(require-any
+			(extension "com.apple.app-sandbox.read-write")
+			(require-all
+				(subpath "/private/var/mobile/Containers/Data/PluginKitPlugin/[^/]+/tmp")
+				(extension "com.apple.sandbox.container")
+				(require-not (literal "${HOME}/Library/Caches/DateFormats.plist"))
+				(require-not (subpath "${HOME}/Library/Preferences"))
+			)
+		)
+	)
+)
+(allow file-write-create
+	(require-all
+		(require-not (vnode-type SYMLINK))
+		(require-not (require-any
+			(literal "${HOME}/Library/Preferences/com.apple.Accessibility.plist*")
+			(literal "${HOME}/Library/Preferences/com.apple.UIKit.plist*")
+		))
+		(require-any
+			(extension "com.apple.app-sandbox.read-write")
+			(require-all
+				(subpath "/private/var/mobile/Containers/Data/PluginKitPlugin/[^/]+/tmp")
+				(extension "com.apple.sandbox.container")
+				(require-not (literal "${HOME}/Library/Caches/DateFormats.plist"))
+				(require-not (subpath "${HOME}/Library/Preferences"))
+			)
+		)
+	)
+)
+
+(allow file-write-data
+	(with report)
+	(require-all
+		(require-not (literal "/dev/urandom"))
+		(require-not (literal "/dev/random"))
+		(require-any
+			(extension "com.apple.app-sandbox.read-write")
+			(literal "/dev/null")
+			(literal "/dev/zero")
+			(require-all
+				(literal "/dev/dtracehelper")
+				(extension "com.apple.app-sandbox.read-write")
+			)
+			(require-all
+				(subpath "/private/var/mobile/Containers/Data/PluginKitPlugin/[^/]+/tmp")
+				(extension "com.apple.sandbox.container")
+				(require-not (literal "${HOME}/Library/Caches/DateFormats.plist"))
+				(require-not (subpath "${HOME}/Library/Preferences"))
+			)
+		)
+	)
+)
+(allow file-write-data
+	(require-all
+		(require-not (literal "/dev/urandom"))
+		(require-not (literal "/dev/random"))
+		(require-any
+			(extension "com.apple.app-sandbox.read-write")
+			(literal "/dev/null")
+			(literal "/dev/zero")
+			(require-all
+				(literal "/dev/dtracehelper")
+				(extension "com.apple.app-sandbox.read-write")
+			)
+			(require-all
+				(subpath "/private/var/mobile/Containers/Data/PluginKitPlugin/[^/]+/tmp")
+				(extension "com.apple.sandbox.container")
+				(require-not (literal "${HOME}/Library/Caches/DateFormats.plist"))
+				(require-not (subpath "${HOME}/Library/Preferences"))
+			)
+		)
+	)
+)
+
+(allow file-write-xattr
+	(with report)
+	(require-all
+		(require-not (xattr "com.apple.security.private.*"))
+		(require-any
+			(extension "com.apple.app-sandbox.read-write")
+			(require-all
+				(subpath "/private/var/mobile/Containers/Data/PluginKitPlugin/[^/]+/tmp")
+				(extension "com.apple.sandbox.container")
+				(require-not (literal "${HOME}/Library/Caches/DateFormats.plist"))
+				(require-not (subpath "${HOME}/Library/Preferences"))
+			)
+		)
+	)
+)
+(allow file-write-xattr
+	(require-all
+		(require-not (xattr "com.apple.security.private.*"))
+		(require-any
+			(extension "com.apple.app-sandbox.read-write")
+			(require-all
+				(subpath "/private/var/mobile/Containers/Data/PluginKitPlugin/[^/]+/tmp")
+				(extension "com.apple.sandbox.container")
+				(require-not (literal "${HOME}/Library/Caches/DateFormats.plist"))
+				(require-not (subpath "${HOME}/Library/Preferences"))
+			)
+		)
+	)
+)
+
+(deny fs-quota*)
+
+(deny fs-snapshot-mount)
+
+(deny iokit-get-properties)
+(allow iokit-get-properties
+	(require-all
+		(iokit-registry-entry-class "IOMobileFramebuffer")
+		(require-any
+			(iokit-property "PerformanceStatistics")
+			(require-any
+				(iokit-property "AppleTV")
+				(iokit-property "appleTV-VID0")
+				(iokit-property "appleTV-VID1")
+			)
+		)
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(iokit-property "home-button-type")
+		(iokit-registry-entry-class "IOPlatformDevice")
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(iokit-registry-entry-class "IOPlatformExpertDevice")
+		(require-any
+			(iokit-property "region-info")
+			(require-any
+				(iokit-property "platform-name")
+				(iokit-property "regulatory-model-number")
+			)
+		)
+	)
+)
+(allow iokit-get-properties
+	(require-any
+		(iokit-property "AAPL,DisplayPipe")
+		(iokit-property "AAPL,IOGraphics_LER")
+		(iokit-property "AAPL,IOGraphics_LER_Busy_2")
+		(iokit-property "AAPL,IOGraphics_LER_RegTag_0")
+		(iokit-property "AAPL,IOGraphics_LER_RegTag_1")
+		(iokit-property "AAPL,OpenCLdisabled")
+		(iokit-property "AAPL,alias-policy")
+		(iokit-property "AAPL,boot-display")
+		(iokit-property "AAPL,display-alias")
+		(iokit-property "AAPL,mux-switch-state")
+		(iokit-property "AAPL,ndrv-dev")
+		(iokit-property "AAPL,primary-display")
+		(iokit-property "AAPL,slot-name")
+		(iokit-property "APTDevice")
+		(iokit-property "AVCSupported")
+		(iokit-property "AppleJPEGNumCores")
+		(iokit-property "AppleJPEGSupportsAppleInterchangeFormats")
+		(iokit-property "AppleJPEGSupportsMissingEOI")
+		(iokit-property "AppleJPEGSupportsRSTLogging")
+		(iokit-property "BaseAddressAlignmentRequirement")
+		(iokit-property "DisplayPipePlaneBaseAlignment")
+		(iokit-property "DisplayPipeStrideRequirements")
+		(iokit-property "HEVCCanDecodeTileToCanvas")
+		(iokit-property "HEVCSupported")
+		(iokit-property "IOClassNameOverride")
+		(iokit-property "IOGLBundleName")
+		(iokit-property "IOGLESBundleName")
+		(iokit-property "IOGLESDefaultUseMetal")
+		(iokit-property "IOGLESMetalBundleName")
+		(iokit-property "IOGVABGRAEnc")
+		(iokit-property "IOGVACodec")
+		(iokit-property "IOGVAEncoderRestricted")
+		(iokit-property "IOGVAScaler")
+		(iokit-property "IORegistryEntryPropertyKeys")
+		(iokit-property "IOSurfaceAcceleratorCapabilitiesDict")
+		(iokit-property "LGHSupported")
+		(iokit-property "MetalPluginClassName")
+		(iokit-property "MetalPluginName")
+		(iokit-property "Protocol Characteristics")
+		(iokit-property "als-colorCfg")
+		(iokit-property "artwork-device-idiom")
+		(iokit-property "artwork-device-subtype")
+		(iokit-property "artwork-display-gamut")
+		(iokit-property "artwork-dynamic-displaymode")
+		(iokit-property "artwork-scale-factor")
+		(iokit-property "canvas-height")
+		(iokit-property "canvas-width")
+		(iokit-property "chip-id")
+		(iokit-property "class-code")
+		(iokit-property "color-accuracy-index")
+		(iokit-property "compatible")
+		(iokit-property "compatible-device-fallback")
+		(iokit-property "device-colors")
+		(iokit-property "device-id")
+		(iokit-property "device-perf-memory-class")
+		(iokit-property "dfr")
+		(iokit-property "display-corner-radius")
+		(iokit-property "emu")
+		(iokit-property "external")
+		(iokit-property "graphics-featureset-class")
+		(iokit-property "graphics-featureset-fallbacks")
+		(iokit-property "hdcp-hoover-protocol")
+		(iokit-property "iommu-present")
+		(iokit-property "oled-display")
+		(iokit-property "product-description")
+		(iokit-property "product-id")
+		(iokit-property "soc-generation")
+		(iokit-property "software-behavior")
+		(iokit-property "udid-version")
+		(iokit-property "ui-pip")
+		(iokit-property "vendor-id")
+	)
+)
+
+(deny iokit-open-user-client
+	(with no-report)
+	(iokit-registry-entry-class "AppleJPEGDriverUserClient")
+)
+(deny iokit-open-user-client)
+
+(deny iokit-open-service
+	(with no-report)
+)
+
+(allow ipc-posix-shm-read-data
+	(ipc-posix-name "apple.shm.notification_center")
+)
+(deny ipc-posix-shm-read-data
+	(require-all
+		(ipc-posix-name "apple.shm.notification_center")
+		(%entitlement-is-bool-true "com.apple.developer.web-browser-engine.restrict.notifyd")
+	)
+)
+
+(allow mach-bootstrap
+	(apply-message-filter
+		(allow mach-message-send)
+	)
+)
+
+(deny mach-cross-domain-lookup)
+
+(allow mach-lookup
+	(require-all
+		(require-not (global-name "com.apple.diagnosticd"))
+		(require-not (global-name "com.apple.runningboard"))
+		(require-not (global-name "com.apple.SystemConfiguration.configd"))
+		(require-not (global-name "com.apple.audio.AudioComponentRegistrar"))
+		(require-not (global-name "com.apple.fontservicesd"))
+		(require-not (global-name "com.apple.analyticsd"))
+		(require-not (global-name "com.apple.lsd.mapdb"))
+		(require-not (global-name "com.apple.distributed_notifications@1v3"))
+		(require-not (global-name "com.apple.containermanagerd"))
+		(require-not (global-name "com.apple.containermanagerd.system"))
+		(require-not (global-name "com.apple.aggregated"))
+		(require-not (xpc-service-name "com.apple.audio.toolbox.reporting.service"))
+		(require-not (xpc-service-name "*"))
+		(require-any
+			(require-all
+				(global-name "com.apple.logd")
+				(require-not (%entitlement-is-bool-true "com.apple.private.disable-log-mach-ports"))
+			)
+			(require-all
+				(global-name "com.apple.logd.events")
+				(require-not (%entitlement-is-bool-true "com.apple.private.disable-log-mach-ports"))
+			)
+		)
+	)
+)
+(allow mach-lookup
+	(require-all
+		(global-name "com.apple.system.notification_center")
+		(require-any
+			(require-all
+				(require-not (xpc-service-name "com.apple.audio.toolbox.reporting.service"))
+				(require-not (xpc-service-name "*"))
+				(require-any
+					(require-all
+						(global-name "com.apple.logd")
+						(require-not (%entitlement-is-bool-true "com.apple.private.disable-log-mach-ports"))
+					)
+					(require-all
+						(global-name "com.apple.logd.events")
+						(require-not (%entitlement-is-bool-true "com.apple.private.disable-log-mach-ports"))
+					)
+				)
+			)
+			(require-not (%entitlement-is-bool-true "com.apple.developer.web-browser-engine.restrict.notifyd"))
+		)
+	)
+)
+
+(allow mach-register
+	(require-all
+		(extension "com.apple.webkit.mach-bootstrap")
+		(local-name "com.apple.iphone.axserver")
+	)
+)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(deny mach-task-special-port-get)
+(allow mach-task-special-port-get
+	(require-any
+		(require-not (state-flag "local:WebContentProcessLaunched"))
+		(target self)
+	)
+)
+
+(deny mach-task-special-port-set)
+(allow mach-task-special-port-set)
+(deny mach-task-special-port-set
+	(state-flag "local:WebContentProcessLaunched")
+)
+
+(deny necp-client-open)
+
+(allow network-outbound
+	(control-name "com.apple.flow-divert")
+)
+
+(deny nvram*)
+
+(deny process-info*)
+
+(deny process-info-codesignature
+	(with no-report)
+)
+
+(deny process-info-dirtycontrol)
+(allow process-info-dirtycontrol
+	(target self)
+)
+
+(deny process-info-pidinfo)
+(allow process-info-pidinfo
+	(target self)
+)
+
+(deny process-info-pidfdinfo)
+(allow process-info-pidfdinfo
+	(target self)
+)
+
+(deny process-info-pidfileportinfo)
+(allow process-info-pidfileportinfo
+	(target self)
+)
+
+(deny process-info-rusage)
+(allow process-info-rusage
+	(target self)
+)
+
+(allow process-info-sandbox-container)
+
+(deny process-info-setcontrol)
+(allow process-info-setcontrol
+	(target self)
+)
+
+(deny process-iopolicy-get)
+
+(deny process-iopolicy-set)
+
+(allow process-legacy-codesigning-entitlements-blob-get)
+
+(allow process-legacy-codesigning-entitlements-der-blob-get)
+
+(allow process-legacy-codesigning-identity-get
+	(target self)
+)
+
+(allow process-legacy-codesigning-status-get)
+
+(allow process-legacy-codesigning-status-set
+	(target self)
+)
+
+(allow signal
+	(target self)
+)
+
+(deny socket-ioctl)
+
+(deny socket-option-get)
+
+(deny socket-option-set)
+
+(deny syscall-unix)
+(allow syscall-unix
+	(syscall-number
+		SYS_exit
+		SYS_read
+		SYS_open
+		SYS_close
+		SYS_getuid
+		SYS_geteuid
+		SYS_access
+		SYS_dup
+		SYS_getegid
+		SYS_sigprocmask
+		SYS_ioctl
+		SYS_readlink
+		SYS_umask
+		SYS_munmap
+		SYS_mprotect
+		SYS_madvise
+		SYS_fcntl
+		SYS_gettimeofday
+		SYS_getrusage
+		SYS_writev
+		SYS_pread
+		SYS_csops
+		SYS_csops_audittoken
+		SYS_pathconf
+		SYS_getrlimit
+		SYS_mmap
+		SYS_lseek
+		SYS_sysctl
+		SYS_getattrlist
+		SYS_getxattr
+		SYS_fgetxattr
+		SYS_shm_open
+		SYS_gettid
+		SYS_psynch_mutexwait
+		SYS_psynch_mutexdrop
+		SYS_psynch_cvbroad
+		SYS_psynch_cvsignal
+		SYS_psynch_cvwait
+		SYS_psynch_rw_rdlock
+		SYS_psynch_rw_wrlock
+		SYS_psynch_rw_unlock
+		SYS_psynch_cvclrprepost
+		SYS_issetugid
+		SYS___disable_threadsignal
+		SYS_proc_info
+		SYS_stat64
+		SYS_fstat64
+		SYS_lstat64
+		SYS_getdirentries64
+		SYS_statfs64
+		SYS_fstatfs64
+		SYS_getfsstat64
+		SYS_bsdthread_create
+		SYS_bsdthread_terminate
+		SYS_workq_kernreturn
+		SYS_thread_selfid
+		SYS_kevent_qos
+		SYS_kevent_id
+		SYS___mac_syscall
+		SYS_read_nocancel
+		SYS_write_nocancel
+		SYS_open_nocancel
+		SYS_close_nocancel
+		SYS_fcntl_nocancel
+		SYS_memorystatus_control
+		SYS_openat
+		SYS_faccessat
+		SYS_fstatat64
+		SYS_bsdthread_ctl
+		SYS_getentropy
+		SYS_ulock_wait
+		SYS_ulock_wake
+		SYS_os_fault_with_payload
+		SYS_ulock_wait2
+		SYS_map_with_linking_np)
+)
+(allow syscall-unix
+	(require-all
+		(require-not (syscall-number SYS_persona))
+		(require-not (syscall-number SYS_socket))
+		(require-not (syscall-number SYS_connect))
+		(require-not (syscall-number SYS_sigreturn))
+		(require-not (syscall-number SYS_crossarch_trap))
+		(require-any
+			(require-all
+				(state-flag "EnableQuickLookSandboxResources")
+				(syscall-number
+					SYS_exit
+					SYS_read
+					SYS_write
+					SYS_open
+					SYS_close
+					SYS_unlink
+					SYS_getuid
+					SYS_geteuid
+					SYS_access
+					SYS_dup
+					SYS_getegid
+					SYS_getgid
+					SYS_sigprocmask
+					SYS_ioctl
+					SYS_readlink
+					SYS_umask
+					SYS_msync
+					SYS_munmap
+					SYS_mprotect
+					SYS_madvise
+					SYS_fcntl
+					SYS_fsync
+					SYS_gettimeofday
+					SYS_getrusage
+					SYS_writev
+					SYS_rename
+					SYS_flock
+					SYS_sendto
+					SYS_mkdir
+					SYS_rmdir
+					SYS_pread
+					SYS_csops
+					SYS_csops_audittoken
+					SYS_pathconf
+					SYS_getrlimit
+					SYS_setrlimit
+					SYS_mmap
+					SYS_lseek
+					SYS_ftruncate
+					SYS_sysctl
+					SYS_open_dprotected_np
+					SYS_getattrlist
+					SYS_fgetattrlist
+					SYS_fsetattrlist
+					SYS_getxattr
+					SYS_fgetxattr
+					SYS_fsetxattr
+					SYS_listxattr
+					SYS_shm_open
+					SYS_sem_open
+					SYS_sem_close
+					SYS_sysctlbyname
+					SYS_gettid
+					SYS_psynch_mutexwait
+					SYS_psynch_mutexdrop
+					SYS_psynch_cvbroad
+					SYS_psynch_cvsignal
+					SYS_psynch_cvwait
+					SYS_psynch_rw_rdlock
+					SYS_psynch_rw_wrlock
+					SYS_psynch_rw_unlock
+					SYS_psynch_cvclrprepost
+					SYS_issetugid
+					SYS___pthread_kill
+					SYS___pthread_sigmask
+					SYS___disable_threadsignal
+					SYS___semwait_signal
+					SYS_proc_info
+					SYS_stat64
+					SYS_fstat64
+					SYS_lstat64
+					SYS_fstat64_extended
+					SYS_getdirentries64
+					SYS_statfs64
+					SYS_fstatfs64
+					SYS_getfsstat64
+					SYS_bsdthread_create
+					SYS_bsdthread_terminate
+					SYS_kqueue
+					SYS_workq_kernreturn
+					SYS_thread_selfid
+					SYS_kevent_qos
+					SYS_kevent_id
+					SYS___mac_syscall
+					SYS_read_nocancel
+					SYS_write_nocancel
+					SYS_open_nocancel
+					SYS_close_nocancel
+					SYS_fcntl_nocancel
+					SYS_pread_nocancel
+					SYS_fileport_makefd
+					SYS_memorystatus_control
+					SYS_guarded_open_np
+					SYS_guarded_close_np
+					SYS_change_fdguard_np
+					SYS_getattrlistbulk
+					SYS_openat
+					SYS_openat_nocancel
+					SYS_faccessat
+					SYS_fstatat64
+					SYS_mkdirat
+					SYS_bsdthread_ctl
+					SYS_thread_selfusage
+					SYS_guarded_open_dprotected_np
+					SYS_guarded_pwrite_np
+					SYS_getentropy
+					SYS_ulock_wait
+					SYS_ulock_wake
+					SYS_abort_with_payload
+					SYS_os_fault_with_payload
+					SYS_kqueue_workloop_ctl
+					SYS_shared_region_map_and_slide_2_np
+					SYS_ulock_wait2)
+			)
+			(require-all
+				(state-flag "ParentProcessCanEnableQuickLookStateFlag")
+				(syscall-number
+					SYS_exit
+					SYS_read
+					SYS_write
+					SYS_open
+					SYS_close
+					SYS_unlink
+					SYS_getuid
+					SYS_geteuid
+					SYS_access
+					SYS_dup
+					SYS_getegid
+					SYS_getgid
+					SYS_sigprocmask
+					SYS_ioctl
+					SYS_readlink
+					SYS_umask
+					SYS_msync
+					SYS_munmap
+					SYS_mprotect
+					SYS_madvise
+					SYS_fcntl
+					SYS_fsync
+					SYS_gettimeofday
+					SYS_getrusage
+					SYS_writev
+					SYS_rename
+					SYS_flock
+					SYS_sendto
+					SYS_mkdir
+					SYS_rmdir
+					SYS_pread
+					SYS_csops
+					SYS_csops_audittoken
+					SYS_pathconf
+					SYS_getrlimit
+					SYS_setrlimit
+					SYS_mmap
+					SYS_lseek
+					SYS_ftruncate
+					SYS_sysctl
+					SYS_open_dprotected_np
+					SYS_getattrlist
+					SYS_fgetattrlist
+					SYS_fsetattrlist
+					SYS_getxattr
+					SYS_fgetxattr
+					SYS_fsetxattr
+					SYS_listxattr
+					SYS_shm_open
+					SYS_sem_open
+					SYS_sem_close
+					SYS_sysctlbyname
+					SYS_gettid
+					SYS_psynch_mutexwait
+					SYS_psynch_mutexdrop
+					SYS_psynch_cvbroad
+					SYS_psynch_cvsignal
+					SYS_psynch_cvwait
+					SYS_psynch_rw_rdlock
+					SYS_psynch_rw_wrlock
+					SYS_psynch_rw_unlock
+					SYS_psynch_cvclrprepost
+					SYS_issetugid
+					SYS___pthread_kill
+					SYS___pthread_sigmask
+					SYS___disable_threadsignal
+					SYS___semwait_signal
+					SYS_proc_info
+					SYS_stat64
+					SYS_fstat64
+					SYS_lstat64
+					SYS_fstat64_extended
+					SYS_getdirentries64
+					SYS_statfs64
+					SYS_fstatfs64
+					SYS_getfsstat64
+					SYS_bsdthread_create
+					SYS_bsdthread_terminate
+					SYS_kqueue
+					SYS_workq_kernreturn
+					SYS_thread_selfid
+					SYS_kevent_qos
+					SYS_kevent_id
+					SYS___mac_syscall
+					SYS_read_nocancel
+					SYS_write_nocancel
+					SYS_open_nocancel
+					SYS_close_nocancel
+					SYS_fcntl_nocancel
+					SYS_pread_nocancel
+					SYS_fileport_makefd
+					SYS_memorystatus_control
+					SYS_guarded_open_np
+					SYS_guarded_close_np
+					SYS_change_fdguard_np
+					SYS_getattrlistbulk
+					SYS_openat
+					SYS_openat_nocancel
+					SYS_faccessat
+					SYS_fstatat64
+					SYS_mkdirat
+					SYS_bsdthread_ctl
+					SYS_thread_selfusage
+					SYS_guarded_open_dprotected_np
+					SYS_guarded_pwrite_np
+					SYS_getentropy
+					SYS_ulock_wait
+					SYS_ulock_wake
+					SYS_abort_with_payload
+					SYS_os_fault_with_payload
+					SYS_kqueue_workloop_ctl
+					SYS_shared_region_map_and_slide_2_np
+					SYS_ulock_wait2)
+				(require-not (syscall-number SYS_openat_nocancel))
+				(require-not (syscall-number SYS_pread_nocancel))
+				(require-not (syscall-number SYS_sendto))
+				(require-not (syscall-number SYS_thread_selfusage))
+				(require-not (syscall-number SYS_rmdir))
+				(require-not (syscall-number SYS_unlink))
+				(require-not (syscall-number SYS_mkdirat))
+			)
+			(require-all
+				(syscall-number
+					SYS_chdir
+					SYS_getpid
+					SYS_sigaction
+					SYS_dup2
+					SYS_kdebug_typefilter
+					SYS_kdebug_trace_string
+					SYS_kdebug_trace64
+					SYS_shared_region_check_np
+					SYS_bsdthread_register
+					SYS_workq_open
+					SYS_fsgetpath
+					SYS_persona
+					SYS_objc_bp_assist_cfg_np)
+				(require-not (state-flag "local:WebContentProcessLaunched"))
+			)
+			(syscall-number
+				SYS_exit
+				SYS_read
+				SYS_write
+				SYS_open
+				SYS_close
+				SYS_unlink
+				SYS_getuid
+				SYS_geteuid
+				SYS_access
+				SYS_dup
+				SYS_getegid
+				SYS_getgid
+				SYS_sigprocmask
+				SYS_ioctl
+				SYS_readlink
+				SYS_umask
+				SYS_msync
+				SYS_munmap
+				SYS_mprotect
+				SYS_madvise
+				SYS_fcntl
+				SYS_fsync
+				SYS_gettimeofday
+				SYS_getrusage
+				SYS_writev
+				SYS_rename
+				SYS_flock
+				SYS_sendto
+				SYS_mkdir
+				SYS_rmdir
+				SYS_pread
+				SYS_csops
+				SYS_csops_audittoken
+				SYS_pathconf
+				SYS_getrlimit
+				SYS_setrlimit
+				SYS_mmap
+				SYS_lseek
+				SYS_ftruncate
+				SYS_sysctl
+				SYS_open_dprotected_np
+				SYS_getattrlist
+				SYS_fgetattrlist
+				SYS_fsetattrlist
+				SYS_getxattr
+				SYS_fgetxattr
+				SYS_fsetxattr
+				SYS_listxattr
+				SYS_shm_open
+				SYS_sem_open
+				SYS_sem_close
+				SYS_sysctlbyname
+				SYS_gettid
+				SYS_psynch_mutexwait
+				SYS_psynch_mutexdrop
+				SYS_psynch_cvbroad
+				SYS_psynch_cvsignal
+				SYS_psynch_cvwait
+				SYS_psynch_rw_rdlock
+				SYS_psynch_rw_wrlock
+				SYS_psynch_rw_unlock
+				SYS_psynch_cvclrprepost
+				SYS_issetugid
+				SYS___pthread_kill
+				SYS___pthread_sigmask
+				SYS___disable_threadsignal
+				SYS___semwait_signal
+				SYS_proc_info
+				SYS_stat64
+				SYS_fstat64
+				SYS_lstat64
+				SYS_fstat64_extended
+				SYS_getdirentries64
+				SYS_statfs64
+				SYS_fstatfs64
+				SYS_getfsstat64
+				SYS_bsdthread_create
+				SYS_bsdthread_terminate
+				SYS_kqueue
+				SYS_workq_kernreturn
+				SYS_thread_selfid
+				SYS_kevent_qos
+				SYS_kevent_id
+				SYS___mac_syscall
+				SYS_read_nocancel
+				SYS_write_nocancel
+				SYS_open_nocancel
+				SYS_close_nocancel
+				SYS_fcntl_nocancel
+				SYS_pread_nocancel
+				SYS_fileport_makefd
+				SYS_memorystatus_control
+				SYS_guarded_open_np
+				SYS_guarded_close_np
+				SYS_change_fdguard_np
+				SYS_getattrlistbulk
+				SYS_openat
+				SYS_openat_nocancel
+				SYS_faccessat
+				SYS_fstatat64
+				SYS_mkdirat
+				SYS_bsdthread_ctl
+				SYS_thread_selfusage
+				SYS_guarded_open_dprotected_np
+				SYS_guarded_pwrite_np
+				SYS_getentropy
+				SYS_ulock_wait
+				SYS_ulock_wake
+				SYS_abort_with_payload
+				SYS_os_fault_with_payload
+				SYS_kqueue_workloop_ctl
+				SYS_shared_region_map_and_slide_2_np
+				SYS_ulock_wait2)
+		)
+	)
+)
+(allow syscall-unix
+	(require-all
+		(system-attribute developer-mode)
+		(require-any
+			(syscall-number SYS_kdebug_trace64)
+			(syscall-number SYS_kdebug_trace_string)
+			(syscall-number SYS_kdebug_typefilter)
+		)
+	)
+)
+
+(deny syscall-mach)
+(allow syscall-mach
+	(machtrap-number
+		MSC__kernelrpc_mach_port_allocate_trap
+		MSC__kernelrpc_mach_port_construct_trap
+		MSC__kernelrpc_mach_port_deallocate_trap
+		MSC__kernelrpc_mach_port_destruct_trap
+		MSC__kernelrpc_mach_port_extract_member_trap
+		MSC__kernelrpc_mach_port_get_attributes_trap
+		MSC__kernelrpc_mach_port_guard_trap
+		MSC__kernelrpc_mach_port_insert_member_trap
+		MSC__kernelrpc_mach_port_insert_right_trap
+		MSC__kernelrpc_mach_port_mod_refs_trap
+		MSC__kernelrpc_mach_port_request_notification_trap
+		MSC__kernelrpc_mach_port_type_trap
+		MSC__kernelrpc_mach_port_unguard_trap
+		MSC__kernelrpc_mach_vm_allocate_trap
+		MSC__kernelrpc_mach_vm_deallocate_trap
+		MSC__kernelrpc_mach_vm_map_trap
+		MSC__kernelrpc_mach_vm_protect_trap
+		MSC__kernelrpc_mach_vm_purgable_control_trap
+		MSC_host_create_mach_voucher_trap
+		MSC_host_self_trap
+		MSC_iokit_user_client_trap
+		MSC_mach_generate_activity_id
+		MSC_mach_msg2_trap
+		MSC_mach_msg_trap
+		MSC_mach_reply_port
+		MSC_mach_voucher_extract_attr_recipe_trap
+		MSC_mk_timer_arm
+		MSC_mk_timer_cancel
+		MSC_mk_timer_create
+		MSC_mk_timer_destroy
+		MSC_pid_for_task
+		MSC_semaphore_signal_trap
+		MSC_semaphore_timedwait_trap
+		MSC_semaphore_wait_trap
+		MSC_swtch_pri
+		MSC_syscall_thread_switch
+		MSC_task_name_for_pid
+		MSC_thread_get_special_reply_port
+		MSC_thread_self_trap)
+)
+(allow syscall-mach
+	(require-all
+		(machtrap-number MSC_mach_timebase_info_trap MSC_task_self_trap)
+		(require-not (state-flag "local:WebContentProcessLaunched"))
+	)
+)
+
+(allow syscall-mig
+	(kernel-mig-routine
+		host_get_io_master
+		host_get_clock_service
+		io_registry_entry_from_path
+		io_service_open_extended
+		io_server_version
+		io_registry_entry_get_property_bin_buf
+		mach_port_get_refs
+		mach_port_request_notification
+		mach_port_extract_right
+		mach_port_set_attributes
+		mach_port_get_context_from_user
+		mach_port_is_connection_for_service
+		task_info_from_user
+		task_get_special_port_from_user
+		semaphore_create
+		semaphore_destroy
+		task_create_identity_token
+		thread_get_state_to_user
+		thread_suspend
+		thread_resume
+		mach_vm_copy
+		mach_vm_map_external
+		mach_vm_remap_external
+		mach_vm_region_recurse
+		_mach_make_memory_entry
+		mach_memory_entry_ownership
+		mach_voucher_attr_command
+		task_restartable_ranges_synchronize)
+)
+(allow syscall-mig
+	(require-all
+		(require-not (kernel-mig-routine io_service_get_matching_services_bin))
+		(require-not (kernel-mig-routine io_service_get_matching_service_bin))
+		(require-any
+			(kernel-mig-routine
+				host_get_io_master
+				host_get_clock_service
+				clock_get_time
+				mach_exception_raise
+				io_iterator_next
+				io_registry_entry_from_path
+				io_registry_entry_get_property_bytes
+				io_service_open_extended
+				io_registry_entry_get_registry_entry_id
+				io_server_version
+				io_registry_entry_get_property_bin_buf
+				mach_port_get_refs
+				mach_port_request_notification
+				mach_port_extract_right
+				mach_port_set_attributes
+				mach_port_get_context_from_user
+				task_threads_from_user
+				task_info_from_user
+				task_get_special_port_from_user
+				semaphore_create
+				semaphore_destroy
+				task_set_exc_guard_behavior
+				task_create_identity_token
+				thread_get_state_to_user
+				thread_suspend
+				thread_resume
+				thread_info
+				thread_policy
+				thread_policy_set
+				mach_vm_copy
+				mach_vm_map_external
+				mach_vm_remap_external
+				mach_vm_region_recurse
+				mach_vm_region
+				_mach_make_memory_entry
+				mach_memory_entry_ownership
+				mach_voucher_attr_command
+				task_restartable_ranges_synchronize)
+			(require-all
+				(kernel-mig-routine host_get_special_port)
+				(require-not (state-flag "local:WebContentProcessLaunched"))
+			)
+			(require-all
+				(kernel-mig-routine host_info)
+				(require-not (state-flag "local:WebContentProcessLaunched"))
+			)
+			(require-all
+				(kernel-mig-routine mach_vm_range_create)
+				(require-not (state-flag "local:WebContentProcessLaunched"))
+			)
+			(require-all
+				(kernel-mig-routine task_restartable_ranges_register)
+				(require-not (state-flag "local:WebContentProcessLaunched"))
+			)
+			(require-all
+				(kernel-mig-routine task_set_special_port)
+				(require-not (state-flag "local:WebContentProcessLaunched"))
+			)
+		)
+	)
+)
+
+(allow mach-kernel-endpoint
+	(apply-message-filter
+		(deny mach-message-send)
+		(allow mach-message-send
+			(require-all
+				(kernel-mig-routine task_register_hardened_exception_handler)
+				(require-not (state-flag "local:WebContentProcessLaunched"))
+			)
+		)
+		(allow mach-message-send
+			(kernel-mig-routine thread_adopt_exception_handler)
+		)
+	)
+)
+
+(allow sysctl-read
+	(require-all
+		(sysctl-name "vm.malloc_ranges")
+		(require-not (state-flag "local:WebContentProcessLaunched"))
+	)
+)
+(allow sysctl-read
+	(require-all
+		(require-not (sysctl-name "vm.task_no_footprint_for_debug"))
+		(require-any
+			(require-all
+				(require-not (sysctl-name "hw.cpufrequency_compat"))
+				(require-not (sysctl-name "sysctl.proc_native"))
+				(sysctl-name "hw.tbfrequency_compat")
+			)
+			(require-all
+				(sysctl-name "kern.boottime")
+				(require-not (state-flag "local:WebContentProcessLaunched"))
+			)
+			(require-any
+				(sysctl-name "hw.activecpu")
+				(sysctl-name "hw.pagesize_compat")
+				(sysctl-name "kern.secure_kernel")
+			)
+			(require-any
+				(sysctl-name "hw.availcpu")
+				(sysctl-name "hw.cputhreadtype")
+				(sysctl-name "net.routetable*")
+			)
+			(require-any
+				(sysctl-name "hw.byteorder")
+				(sysctl-name "hw.cacheconfig")
+				(sysctl-name "hw.cachelinesize_compat")
+				(sysctl-name "hw.cachesize")
+				(sysctl-name "hw.cputype")
+				(sysctl-name "hw.l1dcachesize")
+				(sysctl-name "hw.l1icachesize")
+				(sysctl-name "hw.l3cachesize")
+				(sysctl-name "hw.optional.*")
+				(sysctl-name "hw.pagesize")
+				(sysctl-name "hw.physmem")
+				(sysctl-name "hw.vectorunit")
+				(sysctl-name "kern.memorystatus_level")
+			)
+			(require-any
+				(sysctl-name "hw.cachelinesize")
+				(sysctl-name "hw.perflevel*")
+				(sysctl-name "kern.hv_vmm_present")
+			)
+			(require-any
+				(sysctl-name "hw.logicalcpu")
+				(sysctl-name "hw.nperflevels")
+			)
+			(require-any
+				(sysctl-name "hw.machine")
+				(sysctl-name "hw.memsize")
+				(sysctl-name "kern.osproductversion")
+			)
+			(require-any
+				(sysctl-name "hw.model")
+				(sysctl-name "hw.physicalcpu_max")
+			)
+			(require-any
+				(sysctl-name "kern.hostname")
+				(sysctl-name "kern.osrelease")
+				(sysctl-name "kern.version")
+			)
+			(require-any
+				(sysctl-name "kern.maxfilesperproc")
+				(sysctl-name "kern.osversion")
+			)
+			(sysctl-name "hw.cpufamily")
+			(sysctl-name "hw.cpusubfamily")
+			(sysctl-name "hw.l2cachesize")
+			(sysctl-name "hw.logicalcpu_max")
+			(sysctl-name "hw.ncpu")
+			(sysctl-name "hw.physicalcpu")
+			(sysctl-name "hw.product")
+			(sysctl-name "kern.bootargs")
+			(sysctl-name "kern.bootsessionuuid")
+			(sysctl-name "kern.ostype")
+			(sysctl-name "kern.osvariant_status")
+			(sysctl-name "kern.willshutdown")
+			(sysctl-name "sysctl.name2oid")
+			(sysctl-name "vm.footprint_suspend")
+		)
+	)
+)
+(deny sysctl-read
+	(with no-report)
+	(require-all
+		(require-not (sysctl-name "vm.task_no_footprint_for_debug"))
+		(require-any
+			(require-all
+				(require-not (sysctl-name "hw.cpufrequency_compat"))
+				(require-not (sysctl-name "sysctl.proc_native"))
+				(sysctl-name "hw.tbfrequency_compat")
+			)
+			(require-all
+				(sysctl-name "kern.boottime")
+				(require-not (state-flag "local:WebContentProcessLaunched"))
+			)
+			(require-any
+				(sysctl-name "hw.activecpu")
+				(sysctl-name "hw.pagesize_compat")
+				(sysctl-name "kern.secure_kernel")
+			)
+			(require-any
+				(sysctl-name "hw.availcpu")
+				(sysctl-name "hw.cputhreadtype")
+				(sysctl-name "net.routetable*")
+			)
+			(require-any
+				(sysctl-name "hw.byteorder")
+				(sysctl-name "hw.cacheconfig")
+				(sysctl-name "hw.cachelinesize_compat")
+				(sysctl-name "hw.cachesize")
+				(sysctl-name "hw.cputype")
+				(sysctl-name "hw.l1dcachesize")
+				(sysctl-name "hw.l1icachesize")
+				(sysctl-name "hw.l3cachesize")
+				(sysctl-name "hw.optional.*")
+				(sysctl-name "hw.pagesize")
+				(sysctl-name "hw.physmem")
+				(sysctl-name "hw.vectorunit")
+				(sysctl-name "kern.memorystatus_level")
+			)
+			(require-any
+				(sysctl-name "hw.cachelinesize")
+				(sysctl-name "hw.perflevel*")
+				(sysctl-name "kern.hv_vmm_present")
+			)
+			(require-any
+				(sysctl-name "hw.logicalcpu")
+				(sysctl-name "hw.nperflevels")
+			)
+			(require-any
+				(sysctl-name "hw.machine")
+				(sysctl-name "hw.memsize")
+				(sysctl-name "kern.osproductversion")
+			)
+			(require-any
+				(sysctl-name "hw.model")
+				(sysctl-name "hw.physicalcpu_max")
+			)
+			(require-any
+				(sysctl-name "kern.hostname")
+				(sysctl-name "kern.osrelease")
+				(sysctl-name "kern.version")
+			)
+			(require-any
+				(sysctl-name "kern.maxfilesperproc")
+				(sysctl-name "kern.osversion")
+			)
+			(sysctl-name "hw.cpufamily")
+			(sysctl-name "hw.cpusubfamily")
+			(sysctl-name "hw.l2cachesize")
+			(sysctl-name "hw.logicalcpu_max")
+			(sysctl-name "hw.ncpu")
+			(sysctl-name "hw.physicalcpu")
+			(sysctl-name "hw.product")
+			(sysctl-name "kern.bootargs")
+			(sysctl-name "kern.bootsessionuuid")
+			(sysctl-name "kern.ostype")
+			(sysctl-name "kern.osvariant_status")
+			(sysctl-name "kern.willshutdown")
+			(sysctl-name "sysctl.name2oid")
+			(sysctl-name "vm.footprint_suspend")
+		)
+	)
+)
+(deny sysctl-read
+	(require-all
+		(require-not (sysctl-name "vm.task_no_footprint_for_debug"))
+		(require-any
+			(require-all
+				(require-not (sysctl-name "hw.cpufrequency_compat"))
+				(require-not (sysctl-name "sysctl.proc_native"))
+				(sysctl-name "hw.tbfrequency_compat")
+			)
+			(require-all
+				(sysctl-name "kern.boottime")
+				(require-not (state-flag "local:WebContentProcessLaunched"))
+			)
+			(require-any
+				(sysctl-name "hw.activecpu")
+				(sysctl-name "hw.pagesize_compat")
+				(sysctl-name "kern.secure_kernel")
+			)
+			(require-any
+				(sysctl-name "hw.availcpu")
+				(sysctl-name "hw.cputhreadtype")
+				(sysctl-name "net.routetable*")
+			)
+			(require-any
+				(sysctl-name "hw.byteorder")
+				(sysctl-name "hw.cacheconfig")
+				(sysctl-name "hw.cachelinesize_compat")
+				(sysctl-name "hw.cachesize")
+				(sysctl-name "hw.cputype")
+				(sysctl-name "hw.l1dcachesize")
+				(sysctl-name "hw.l1icachesize")
+				(sysctl-name "hw.l3cachesize")
+				(sysctl-name "hw.optional.*")
+				(sysctl-name "hw.pagesize")
+				(sysctl-name "hw.physmem")
+				(sysctl-name "hw.vectorunit")
+				(sysctl-name "kern.memorystatus_level")
+			)
+			(require-any
+				(sysctl-name "hw.cachelinesize")
+				(sysctl-name "hw.perflevel*")
+				(sysctl-name "kern.hv_vmm_present")
+			)
+			(require-any
+				(sysctl-name "hw.logicalcpu")
+				(sysctl-name "hw.nperflevels")
+			)
+			(require-any
+				(sysctl-name "hw.machine")
+				(sysctl-name "hw.memsize")
+				(sysctl-name "kern.osproductversion")
+			)
+			(require-any
+				(sysctl-name "hw.model")
+				(sysctl-name "hw.physicalcpu_max")
+			)
+			(require-any
+				(sysctl-name "kern.hostname")
+				(sysctl-name "kern.osrelease")
+				(sysctl-name "kern.version")
+			)
+			(require-any
+				(sysctl-name "kern.maxfilesperproc")
+				(sysctl-name "kern.osversion")
+			)
+			(sysctl-name "hw.cpufamily")
+			(sysctl-name "hw.cpusubfamily")
+			(sysctl-name "hw.l2cachesize")
+			(sysctl-name "hw.logicalcpu_max")
+			(sysctl-name "hw.ncpu")
+			(sysctl-name "hw.physicalcpu")
+			(sysctl-name "hw.product")
+			(sysctl-name "kern.bootargs")
+			(sysctl-name "kern.bootsessionuuid")
+			(sysctl-name "kern.ostype")
+			(sysctl-name "kern.osvariant_status")
+			(sysctl-name "kern.willshutdown")
+			(sysctl-name "sysctl.name2oid")
+			(sysctl-name "vm.footprint_suspend")
+		)
+	)
+)
+
+(allow system-audit)
+
+(deny system-fcntl)
+(allow system-fcntl
+	(fcntl-command
+		F_GETFD
+		F_SETFD
+		F_GETFL
+		F_SETFL
+		F_GETLK
+		F_RDADVISE
+		F_GETPATH
+		F_GETPROTECTIONCLASS
+		F_SETPROTECTIONCLASS
+		F_SETNOSIGPIPE
+		F_BARRIERFSYNC
+		F_OFD_SETLK
+		F_SETCONFINED
+		F_GETCONFINED
+		F_ADDFILESIGS_RETURN
+		F_CHECK_LV
+		F_GETSIGSINFO)
+)
+
+(deny system-info
+	(with no-report)
+	(info-type "net.link.addr")
+)
+(deny system-info)
+
+(deny system-mac-syscall)
+(with-filter (mac-policy-name "AMFI")
+	(allow system-mac-syscall
+		(mac-syscall-number 102 90)
+	)
+)
+(with-filter (mac-policy-name "Sandbox")
+	(allow system-mac-syscall
+		(mac-syscall-number 5 65)
+	)
+)
+(with-filter (mac-policy-name "Sandbox")
+	(allow system-mac-syscall
+		(mac-syscall-number 2 4 6 7 67)
+	)
+)
+
+(deny system-necp-client-action)
+
+(deny system-privilege)
+(deny system-privilege
+	(with no-report)
+	(privilege-id PRIV_GLOBAL_PROC_INFO)
+)
+(deny system-privilege)
+
+(allow system-sched
+	(%entitlement-is-bool-true "com.apple.private.kernel.override-cpumon")
+)
+
+(allow user-preference-read
+	(require-any
+		(extension "com.apple.security.exception.shared-preference.read-only")
+		(preference-domain "com.apple.Accessibility")
+		(preference-domain "com.apple.AdLib.plist")
+		(preference-domain "com.apple.EmojiPreferences")
+		(preference-domain "com.apple.InputModePreferences")
+		(preference-domain "com.apple.LaunchServices")
+		(preference-domain "com.apple.Metal")
+		(preference-domain "com.apple.MobileAsset")
+		(preference-domain "com.apple.Preferences")
+		(preference-domain "com.apple.SpeakSelection")
+		(preference-domain "com.apple.UIKit")
+		(preference-domain "com.apple.VoiceOverTouch")
+		(preference-domain "com.apple.WebFoundation")
+		(preference-domain "com.apple.WebUI")
+		(preference-domain "com.apple.airplay")
+		(preference-domain "com.apple.audio.virtualaudio")
+		(preference-domain "com.apple.avfoundation")
+		(preference-domain "com.apple.avfoundation.frecents")
+		(preference-domain "com.apple.avfoundation.videoperformancehud")
+		(preference-domain "com.apple.avkit")
+		(preference-domain "com.apple.coreanimation")
+		(preference-domain "com.apple.coreaudio")
+		(preference-domain "com.apple.coremedia")
+		(preference-domain "com.apple.corevideo")
+		(preference-domain "com.apple.da")
+		(preference-domain "com.apple.indigo")
+		(preference-domain "com.apple.iokit.IOMobileGraphicsFamily")
+		(preference-domain "com.apple.itunesstored")
+		(preference-domain "com.apple.keyboard")
+		(preference-domain "com.apple.lookup.shared")
+		(preference-domain "com.apple.mediaaccessibility")
+		(preference-domain "com.apple.mediaaccessibility.public")
+		(preference-domain "com.apple.mediaremote")
+		(preference-domain "com.apple.mobileipod")
+		(preference-domain "com.apple.mt")
+		(preference-domain "com.apple.opengl")
+		(preference-domain "com.apple.preferences.sounds")
+		(preference-domain "com.apple.security")
+		(preference-domain "com.apple.voiceservices")
+		(preference-domain "com.apple.voiceservices.logging")
+		(preference-domain "kCFPreferencesAnyApplication")
+	)
+)
+
+(allow managed-preference-read
+	(require-any
+		(extension "com.apple.security.exception.managed-preference.read-only")
+		(extension "com.apple.security.exception.shared-preference.read-only")
+		(preference-domain "com.apple.Accessibility")
+		(preference-domain "com.apple.AdLib.plist")
+		(preference-domain "com.apple.EmojiPreferences")
+		(preference-domain "com.apple.InputModePreferences")
+		(preference-domain "com.apple.LaunchServices")
+		(preference-domain "com.apple.Metal")
+		(preference-domain "com.apple.MobileAsset")
+		(preference-domain "com.apple.Preferences")
+		(preference-domain "com.apple.SpeakSelection")
+		(preference-domain "com.apple.UIKit")
+		(preference-domain "com.apple.VoiceOverTouch")
+		(preference-domain "com.apple.WebFoundation")
+		(preference-domain "com.apple.WebUI")
+		(preference-domain "com.apple.airplay")
+		(preference-domain "com.apple.audio.virtualaudio")
+		(preference-domain "com.apple.avfoundation")
+		(preference-domain "com.apple.avfoundation.frecents")
+		(preference-domain "com.apple.avfoundation.videoperformancehud")
+		(preference-domain "com.apple.avkit")
+		(preference-domain "com.apple.coreanimation")
+		(preference-domain "com.apple.coreaudio")
+		(preference-domain "com.apple.coremedia")
+		(preference-domain "com.apple.corevideo")
+		(preference-domain "com.apple.da")
+		(preference-domain "com.apple.indigo")
+		(preference-domain "com.apple.iokit.IOMobileGraphicsFamily")
+		(preference-domain "com.apple.itunesstored")
+		(preference-domain "com.apple.keyboard")
+		(preference-domain "com.apple.lookup.shared")
+		(preference-domain "com.apple.mediaaccessibility")
+		(preference-domain "com.apple.mediaaccessibility.public")
+		(preference-domain "com.apple.mediaremote")
+		(preference-domain "com.apple.mobileipod")
+		(preference-domain "com.apple.mt")
+		(preference-domain "com.apple.opengl")
+		(preference-domain "com.apple.preferences.sounds")
+		(preference-domain "com.apple.security")
+		(preference-domain "com.apple.voiceservices")
+		(preference-domain "com.apple.voiceservices.logging")
+		(preference-domain "kCFPreferencesAnyApplication")
+	)
+)

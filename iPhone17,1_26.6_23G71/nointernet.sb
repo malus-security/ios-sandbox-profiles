@@ -1,0 +1,23 @@
+(version 1)
+(enable-profile-flag "common-debugging-rules")
+
+(allow default)
+
+(deny file-write-setugid)
+
+(deny network*
+	(with no-report)
+	(local ip "*:*")
+)
+
+(deny network-outbound
+	(local ip "*:*")
+)
+(allow network-outbound
+	(require-all
+		(local ip "*:*")
+		(control-name "com.apple.flow-divert")
+	)
+)
+
+(deny system-kas-info)

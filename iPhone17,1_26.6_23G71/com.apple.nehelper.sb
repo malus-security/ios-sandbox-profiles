@@ -1,0 +1,926 @@
+(version 1)
+(%extends-builtin "baseline")
+(enable-profile-flag "autobox-client")
+(enable-profile-flag "common-rules")
+(enable-profile-flag "common-syscall-rules")
+(enable-profile-flag "common-apple-internal-rules")
+(enable-profile-flag "common-apple-signed-executable-rules")
+(enable-profile-flag "common-mach-lookups")
+(enable-profile-flag "common-sysctl-rules")
+(enable-profile-flag "common-pluginkit-support")
+(enable-profile-flag "generic-sandbox-extension-support")
+(enable-profile-flag "common-debugging-rules")
+(enable-profile-flag "common-device-access")
+(enable-profile-flag "common-preferences-rules")
+(enable-profile-flag "common-mobilegestalt-rules")
+(enable-profile-flag "common-containermanagerd-rules")
+(enable-profile-flag "common-system-logging-rules")
+(enable-profile-flag "common-managed-configuration-read-rules")
+(enable-profile-flag "common-exception-entitlement-rules")
+
+;; (default) inherited from parent profile "baseline"
+
+(allow consume-extension)
+
+(allow darwin-notification-post)
+
+(allow dynamic-code-generation)
+
+(allow file-clone)
+
+(allow file-graft)
+
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read")
+		(subpath "${HOME}/Library/Caches/nehelper")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read-write")
+		(subpath "${HOME}/Library/Caches/nehelper")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.aned.read-only")
+		(subpath "${HOME}/Library/Caches/nehelper")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.mediaserverd.read-write")
+		(subpath "${HOME}/Library/Caches/nehelper")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.nsurlsessiond.readonly")
+		(extension "com.apple.sandbox.executable")
+	)
+)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.mediaserverd.read")
+		(require-any
+			(subpath "${HOME}/Library/Caches/nehelper")
+			(subpath "${HOME}/Library/Cookies")
+		)
+	)
+)
+(deny file-issue-extension
+	(require-all
+		(require-not (extension "com.apple.app-sandbox.read"))
+		(require-not (extension "com.apple.app-sandbox.read-write"))
+		(require-not (extension "com.apple.security.exception.files.absolute-path.read-only"))
+		(require-not (extension "com.apple.security.exception.files.absolute-path.read-write"))
+		(require-any
+			(require-any
+				(literal "/System/Library/Caches/apticket.der")
+				(subpath "/System/Library/Caches/com.apple.factorydata")
+				(subpath "/System/Library/Caches/com.apple.kernelcaches")
+			)
+			(require-any
+				(literal "/usr/standalone/firmware/apticket.der")
+				(subpath "/private/var/hardware/FactoryData")
+			)
+		)
+	)
+)
+
+(allow file-link)
+
+(allow file-lock)
+
+(allow file-map-executable
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-map-executable
+	(require-all
+		(system-attribute carrier-build)
+		(require-any
+			(subpath "/AppleInternal")
+			(subpath "/usr/local/lib")
+		)
+	)
+)
+
+(allow file-read*
+	(require-all
+		(%entitlement-is-present "com.apple.private.networkextension.configuration")
+		(literal "/private/var/preferences/com.apple.networkextension.plist")
+	)
+)
+(allow file-read*
+	(require-all
+		(literal "/private/var/Managed Preferences/mobile/com.apple.networkextension*")
+		(regex #"^/private/var/Managed Preferences/mobile/com\.apple\.networkextension(\.[-0-9A-Z_a-z]+)?\.plist")
+	)
+)
+(allow file-read*
+	(require-all
+		(extension "com.apple.assets.read")
+		(require-any
+			(subpath "${HOME}/Library/Assets")
+			(subpath "/private/var/MobileAsset")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/System/Library/Carrier Bundles")
+		(require-any
+			(regex #"^/System/Library/Carrier Bundles/.*/carrier\.plist$")
+			(regex #"^/System/Library/Carrier Bundles/.*\.png$")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(require-all
+				(literal "/private/var/Managed Preferences/mobile/com.apple.networkd*")
+				(require-any
+					(regex #"^/private/var/Managed Preferences/mobile/com\.apple\.networkd(\.[-0-9A-Z_a-z]+)?\.plist")
+					(require-all
+						(literal "/private/var/preferences/com.apple.networkextension*")
+						(require-any
+							(regex #"^/private/var/preferences/com\.apple\.networkextension(\.[-0-9A-Z_a-z]+)?\.plist")
+							(require-all
+								(literal "/private/var/preferences/com.apple.networkd*")
+								(require-any
+									(regex #"^/private/var/preferences/com\.apple\.networkd(\.[-0-9A-Z_a-z]+)?\.plist")
+									(require-all
+										(subpath "${FRONT_USER_HOME}")
+										(require-any
+											(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*/carrier\.plist$")
+											(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*\.png$")
+											(require-all
+												(literal "/private/var/preferences/SystemConfiguration/VPN-*")
+												(regex #"^/private/var/preferences/SystemConfiguration/VPN-[^/]+\.plist")
+											)
+										)
+									)
+								)
+							)
+						)
+					)
+				)
+			)
+			(require-all
+				(literal "/private/var/preferences/SystemConfiguration/VPN-*")
+				(regex #"^/private/var/preferences/SystemConfiguration/VPN-[^/]+\.plist")
+			)
+			(require-all
+				(literal "/private/var/preferences/com.apple.networkd*")
+				(require-any
+					(regex #"^/private/var/preferences/com\.apple\.networkd(\.[-0-9A-Z_a-z]+)?\.plist")
+					(require-all
+						(subpath "${FRONT_USER_HOME}")
+						(require-any
+							(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*/carrier\.plist$")
+							(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*\.png$")
+							(require-all
+								(literal "/private/var/preferences/SystemConfiguration/VPN-*")
+								(regex #"^/private/var/preferences/SystemConfiguration/VPN-[^/]+\.plist")
+							)
+						)
+					)
+				)
+			)
+			(require-all
+				(literal "/private/var/preferences/com.apple.networkextension*")
+				(require-any
+					(regex #"^/private/var/preferences/com\.apple\.networkextension(\.[-0-9A-Z_a-z]+)?\.plist")
+					(require-all
+						(literal "/private/var/preferences/com.apple.networkd*")
+						(require-any
+							(regex #"^/private/var/preferences/com\.apple\.networkd(\.[-0-9A-Z_a-z]+)?\.plist")
+							(require-all
+								(subpath "${FRONT_USER_HOME}")
+								(require-any
+									(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*/carrier\.plist$")
+									(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*\.png$")
+									(require-all
+										(literal "/private/var/preferences/SystemConfiguration/VPN-*")
+										(regex #"^/private/var/preferences/SystemConfiguration/VPN-[^/]+\.plist")
+									)
+								)
+							)
+						)
+					)
+				)
+			)
+			(require-all
+				(subpath "${FRONT_USER_HOME}")
+				(require-any
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*/carrier\.plist$")
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*\.png$")
+					(require-all
+						(literal "/private/var/preferences/SystemConfiguration/VPN-*")
+						(regex #"^/private/var/preferences/SystemConfiguration/VPN-[^/]+\.plist")
+					)
+				)
+			)
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/nehelper")
+	)
+)
+(allow file-read*
+	(require-all
+		(process-attribute is-apple-signed-executable)
+		(literal "/private/var/preferences/com.apple.networkextension.uuidcache.plist")
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/AppleInternal")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read*
+	(require-all
+		(subpath "/usr/local/lib")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read*
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/ConfigurationProfiles/MDMAppManagement.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.carrier.plist")
+		(literal "${FRONT_USER_HOME}/Library/UserConfigurationProfiles/MDMAppManagement.plist")
+		(literal "${FRONT_USER_HOME}/Library/com.apple.ManagedSettings/EffectiveSettings.plist")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.SystemConfiguration.plist")
+		(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles/MDMAppManagement.plist")
+		(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.nsurlstoragedresources/Library/dafsaData.bin")
+		(literal "/private/var/db/com.apple.networkextension.tracker-info")
+		(literal "/private/var/preferences/Logging/Subsystems/com.apple.network.plist*")
+		(literal "/private/var/preferences/Logging/Subsystems/com.apple.networkextension.plist*")
+		(literal "/private/var/preferences/SystemConfiguration/preferences.plist*")
+		(literal "/private/var/preferences/com.apple.NetworkStatistics.plist")
+		(literal "/private/var/preferences/com.apple.networkd.plist")
+		(literal "/private/var/preferences/com.apple.security.plist")
+		(subpath "${FRONT_USER_HOME}/Containers/Bundle/Application")
+		(subpath "${FRONT_USER_HOME}/Library/Carrier Bundles/Overlay")
+		(subpath "${HOME}/Library/Caches/nehelper")
+		(subpath "${HOME}/Library/Cookies")
+		(subpath "${PROCESS_TEMP_DIR}")
+		(subpath "/AppleInternal/CoreOS")
+		(subpath "/Applications")
+		(subpath "/private/var/containers/Bundle/Application")
+		(subpath "/private/var/tmp")
+		(subpath "/usr/bin")
+		(subpath "/usr/local/bin")
+		(subpath "/usr/sbin")
+	)
+)
+(deny file-read*
+	(require-any
+		(literal "/System/Library/Caches/apticket.der")
+		(literal "/usr/standalone/firmware/apticket.der")
+		(subpath "/System/Library/Caches/com.apple.factorydata")
+		(subpath "/System/Library/Caches/com.apple.kernelcaches")
+		(subpath "/private/var/hardware/FactoryData")
+	)
+)
+
+(allow file-read-metadata
+	(require-all
+		(%entitlement-is-present "com.apple.private.networkextension.configuration")
+		(literal "/private/var/preferences/com.apple.networkextension.plist")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(literal "/private/var/Managed Preferences/mobile/com.apple.networkextension*")
+		(regex #"^/private/var/Managed Preferences/mobile/com\.apple\.networkextension(\.[-0-9A-Z_a-z]+)?\.plist")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(extension "com.apple.assets.read")
+		(require-any
+			(subpath "${HOME}/Library/Assets")
+			(subpath "/private/var/MobileAsset")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "/System/Library/Carrier Bundles")
+		(require-any
+			(regex #"^/System/Library/Carrier Bundles/.*/carrier\.plist$")
+			(regex #"^/System/Library/Carrier Bundles/.*\.png$")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+		(require-not (%entitlement-is-present "com.apple.private.oop-jit.loader"))
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "/private/var")
+		(require-any
+			(require-all
+				(literal "/private/var/Managed Preferences/mobile/com.apple.networkd*")
+				(require-any
+					(regex #"^/private/var/Managed Preferences/mobile/com\.apple\.networkd(\.[-0-9A-Z_a-z]+)?\.plist")
+					(require-all
+						(literal "/private/var/preferences/com.apple.networkextension*")
+						(require-any
+							(regex #"^/private/var/preferences/com\.apple\.networkextension(\.[-0-9A-Z_a-z]+)?\.plist")
+							(require-all
+								(literal "/private/var/preferences/com.apple.networkd*")
+								(require-any
+									(regex #"^/private/var/preferences/com\.apple\.networkd(\.[-0-9A-Z_a-z]+)?\.plist")
+									(require-all
+										(subpath "${FRONT_USER_HOME}")
+										(require-any
+											(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*/carrier\.plist$")
+											(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*\.png$")
+											(require-all
+												(literal "/private/var/preferences/SystemConfiguration/VPN-*")
+												(regex #"^/private/var/preferences/SystemConfiguration/VPN-[^/]+\.plist")
+											)
+										)
+									)
+								)
+							)
+						)
+					)
+				)
+			)
+			(require-all
+				(literal "/private/var/preferences/SystemConfiguration/VPN-*")
+				(regex #"^/private/var/preferences/SystemConfiguration/VPN-[^/]+\.plist")
+			)
+			(require-all
+				(literal "/private/var/preferences/com.apple.networkd*")
+				(require-any
+					(regex #"^/private/var/preferences/com\.apple\.networkd(\.[-0-9A-Z_a-z]+)?\.plist")
+					(require-all
+						(subpath "${FRONT_USER_HOME}")
+						(require-any
+							(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*/carrier\.plist$")
+							(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*\.png$")
+							(require-all
+								(literal "/private/var/preferences/SystemConfiguration/VPN-*")
+								(regex #"^/private/var/preferences/SystemConfiguration/VPN-[^/]+\.plist")
+							)
+						)
+					)
+				)
+			)
+			(require-all
+				(literal "/private/var/preferences/com.apple.networkextension*")
+				(require-any
+					(regex #"^/private/var/preferences/com\.apple\.networkextension(\.[-0-9A-Z_a-z]+)?\.plist")
+					(require-all
+						(literal "/private/var/preferences/com.apple.networkd*")
+						(require-any
+							(regex #"^/private/var/preferences/com\.apple\.networkd(\.[-0-9A-Z_a-z]+)?\.plist")
+							(require-all
+								(subpath "${FRONT_USER_HOME}")
+								(require-any
+									(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*/carrier\.plist$")
+									(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*\.png$")
+									(require-all
+										(literal "/private/var/preferences/SystemConfiguration/VPN-*")
+										(regex #"^/private/var/preferences/SystemConfiguration/VPN-[^/]+\.plist")
+									)
+								)
+							)
+						)
+					)
+				)
+			)
+			(require-all
+				(subpath "${FRONT_USER_HOME}")
+				(require-any
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*/carrier\.plist$")
+					(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Library/Carrier Bundles/.*\.png$")
+					(require-all
+						(literal "/private/var/preferences/SystemConfiguration/VPN-*")
+						(regex #"^/private/var/preferences/SystemConfiguration/VPN-[^/]+\.plist")
+					)
+				)
+			)
+		)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/nehelper")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(process-attribute is-apple-signed-executable)
+		(literal "/private/var/preferences/com.apple.networkextension.uuidcache.plist")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "/AppleInternal")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(subpath "/usr/local/lib")
+		(system-attribute carrier-build)
+	)
+)
+(allow file-read-metadata
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/ConfigurationProfiles/MDMAppManagement.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.carrier.plist")
+		(literal "${FRONT_USER_HOME}/Library/UserConfigurationProfiles/MDMAppManagement.plist")
+		(literal "${FRONT_USER_HOME}/Library/com.apple.ManagedSettings/EffectiveSettings.plist")
+		(literal "${HOME}")
+		(literal "${HOME}/Library/Caches")
+		(literal "${HOME}/Library/Preferences")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.SystemConfiguration.plist")
+		(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles/MDMAppManagement.plist")
+		(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.nsurlstoragedresources/Library/dafsaData.bin")
+		(literal "/private/var/db/com.apple.networkextension.tracker-info")
+		(literal "/private/var/preferences/Logging/Subsystems/com.apple.network.plist*")
+		(literal "/private/var/preferences/Logging/Subsystems/com.apple.networkextension.plist*")
+		(literal "/private/var/preferences/SystemConfiguration/preferences.plist*")
+		(literal "/private/var/preferences/com.apple.NetworkStatistics.plist")
+		(literal "/private/var/preferences/com.apple.networkd.plist")
+		(literal "/private/var/preferences/com.apple.security.plist")
+		(subpath "${FRONT_USER_HOME}/Containers/Bundle/Application")
+		(subpath "${FRONT_USER_HOME}/Library/Carrier Bundles")
+		(subpath "${FRONT_USER_HOME}/Library/Carrier Bundles/Overlay")
+		(subpath "${HOME}/Library/Caches/nehelper")
+		(subpath "${HOME}/Library/Cookies")
+		(subpath "${PROCESS_TEMP_DIR}")
+		(subpath "/AppleInternal/CoreOS")
+		(subpath "/Applications")
+		(subpath "/private/var/containers/Bundle/Application")
+		(subpath "/private/var/tmp")
+		(subpath "/usr/bin")
+		(subpath "/usr/local/bin")
+		(subpath "/usr/sbin")
+	)
+)
+(deny file-read-metadata
+	(require-any
+		(literal "/System/Library/Caches/apticket.der")
+		(literal "/usr/standalone/firmware/apticket.der")
+		(subpath "/System/Library/Caches/com.apple.factorydata")
+		(subpath "/System/Library/Caches/com.apple.kernelcaches")
+		(subpath "/private/var/hardware/FactoryData")
+	)
+)
+
+(allow file-test-existence)
+
+(allow file-ungraft)
+
+(allow file-write*
+	(require-all
+		(literal "/private/var/preferences/com.apple.networkd*")
+		(regex #"^/private/var/preferences/com\.apple\.networkd(\.[-0-9A-Z_a-z]+)?\.plist")
+	)
+)
+(allow file-write*
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/nehelper")
+	)
+)
+(allow file-write*
+	(require-all
+		(literal "/private/var/preferences/SystemConfiguration/VPN-*")
+		(regex #"^/private/var/preferences/SystemConfiguration/VPN-[^/]+\.plist")
+	)
+)
+(allow file-write*
+	(require-all
+		(literal "/private/var/preferences/com.apple.networkextension*")
+		(regex #"^/private/var/preferences/com\.apple\.networkextension(\.[-0-9A-Z_a-z]+)?\.plist")
+	)
+)
+(allow file-write*
+	(require-any
+		(literal "/private/var/db/com.apple.networkextension.tracker-info")
+		(literal "/private/var/preferences/Logging/Subsystems/com.apple.network.plist*")
+		(literal "/private/var/preferences/Logging/Subsystems/com.apple.networkextension.plist*")
+		(literal "/private/var/preferences/SystemConfiguration/preferences.plist*")
+		(subpath "${HOME}/Library/Caches/nehelper")
+		(subpath "${HOME}/Library/Cookies")
+		(subpath "${PROCESS_TEMP_DIR}")
+		(subpath "/private/var/tmp")
+	)
+)
+
+(allow file-write-create
+	(require-all
+		(literal "/private/var/preferences/com.apple.networkd*")
+		(regex #"^/private/var/preferences/com\.apple\.networkd(\.[-0-9A-Z_a-z]+)?\.plist")
+	)
+)
+(allow file-write-create
+	(require-all
+		(literal "/private/var/preferences/SystemConfiguration/VPN-*")
+		(regex #"^/private/var/preferences/SystemConfiguration/VPN-[^/]+\.plist")
+	)
+)
+(allow file-write-create
+	(require-all
+		(literal "/private/var/preferences/com.apple.networkextension*")
+		(regex #"^/private/var/preferences/com\.apple\.networkextension(\.[-0-9A-Z_a-z]+)?\.plist")
+	)
+)
+(allow file-write-create
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/nehelper")
+	)
+)
+(allow file-write-create
+	(require-all
+		(vnode-type DIRECTORY)
+		(require-any
+			(literal "${HOME}/Library/Caches")
+			(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/nehelper")
+		)
+	)
+)
+(allow file-write-create
+	(require-any
+		(literal "/private/var/db/com.apple.networkextension.tracker-info")
+		(literal "/private/var/preferences/Logging/Subsystems/com.apple.network.plist*")
+		(literal "/private/var/preferences/Logging/Subsystems/com.apple.networkextension.plist*")
+		(literal "/private/var/preferences/SystemConfiguration/preferences.plist*")
+		(subpath "${HOME}/Library/Caches/nehelper")
+		(subpath "${HOME}/Library/Cookies")
+		(subpath "${PROCESS_TEMP_DIR}")
+		(subpath "/private/var/tmp")
+	)
+)
+(deny file-write-create
+	(with no-report)
+	(literal "${HOME}/Library/Logs/CrashReporter/CFNetwork_*")
+)
+
+(deny file-write-setugid)
+
+(allow file-write-unlink
+	(require-all
+		(extension "com.apple.sandbox.oopjit")
+		(subpath "/private/var/OOPJit")
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(literal "/private/var/preferences/com.apple.networkd*")
+		(regex #"^/private/var/preferences/com\.apple\.networkd(\.[-0-9A-Z_a-z]+)?\.plist")
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(vnode-type DIRECTORY REGULAR-FILE)
+		(subpath "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/nehelper")
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(literal "/private/var/preferences/SystemConfiguration/VPN-*")
+		(regex #"^/private/var/preferences/SystemConfiguration/VPN-[^/]+\.plist")
+	)
+)
+(allow file-write-unlink
+	(require-all
+		(literal "/private/var/preferences/com.apple.networkextension*")
+		(regex #"^/private/var/preferences/com\.apple\.networkextension(\.[-0-9A-Z_a-z]+)?\.plist")
+	)
+)
+(allow file-write-unlink
+	(require-any
+		(literal "/private/var/db/com.apple.networkextension.tracker-info")
+		(literal "/private/var/preferences/Logging/Subsystems/com.apple.network.plist*")
+		(literal "/private/var/preferences/Logging/Subsystems/com.apple.networkextension.plist*")
+		(literal "/private/var/preferences/SystemConfiguration/preferences.plist*")
+		(subpath "${HOME}/Library/Caches/nehelper")
+		(subpath "${HOME}/Library/Cookies")
+		(subpath "${PROCESS_TEMP_DIR}")
+		(subpath "/private/var/tmp")
+	)
+)
+
+(allow fs-quota*)
+
+(allow fs-snapshot-mount)
+
+(allow iokit-get-properties)
+
+(allow iokit-open-user-client
+	(require-any
+		(extension "com.apple.security.exception.iokit-user-client-class")
+		(iokit-registry-entry-class "AppleKeyStoreUserClient")
+	)
+)
+
+(allow iokit-open-service
+	(require-any
+		(%entitlement-is-present "com.apple.security.exception.iokit-user-client-class")
+		(iokit-registry-entry-class "AppleKeyStore")
+	)
+)
+
+(allow ipc-posix-shm-read-data
+	(require-all
+		(ipc-posix-name "apple.shm.notification_center")
+		(require-not (%entitlement-is-bool-true "com.apple.security.on-demand-install-capable"))
+	)
+)
+(allow ipc-posix-shm-read-data
+	(ipc-posix-name "/com.apple.AppSSO.version")
+)
+
+(deny job-creation)
+
+(deny lsopen
+	(profile-flag "deny-lsopen")
+)
+
+(allow mach-bootstrap)
+
+(allow mach-cross-domain-lookup)
+
+(allow mach-derive-port)
+
+(allow mach-lookup
+	(require-all
+		(global-name "com.apple.ak.anisette.xpc")
+		(require-any
+			(%entitlement-is-bool-true "com.apple.authkit.client")
+			(%entitlement-is-bool-true "com.apple.authkit.client.internal")
+			(%entitlement-is-bool-true "com.apple.authkit.client.private")
+			(process-attribute is-apple-signed-executable)
+		)
+	)
+)
+(allow mach-lookup
+	(require-all
+		(global-name "com.apple.ak.auth.xpc")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+(allow mach-lookup
+	(require-all
+		(global-name "com.apple.system.notification_center")
+		(%entitlement-is-bool-true "com.apple.security.on-demand-install-capable")
+	)
+)
+(allow mach-lookup
+	(require-any
+		(extension "com.apple.security.exception.mach-lookup.global-name")
+		(extension "com.apple.security.exception.mach-lookup.local-name")
+		(global-name "com.apple.AppSSO.service-xpc")
+		(global-name "com.apple.CoreServices.coreservicesd")
+		(global-name "com.apple.GSSCred")
+		(global-name "com.apple.SBUserNotification")
+		(global-name "com.apple.SystemConfiguration.DNSConfiguration")
+		(global-name "com.apple.SystemConfiguration.NetworkInformation")
+		(global-name "com.apple.SystemConfiguration.PPPController")
+		(global-name "com.apple.SystemConfiguration.SCNetworkReachability")
+		(global-name "com.apple.SystemConfiguration.configd")
+		(global-name "com.apple.SystemConfiguration.helper")
+		(global-name "com.apple.accountsd.accountmanager")
+		(global-name "com.apple.cfnetwork.AuthBrokerAgent")
+		(global-name "com.apple.cfnetwork.cfnetworkagent")
+		(global-name "com.apple.commcenter.coretelephony.xpc")
+		(global-name "com.apple.commcenter.cupolicy.xpc")
+		(global-name "com.apple.commcenter.xpc")
+		(global-name "com.apple.dnssd.service")
+		(global-name "com.apple.frontboard.systemappservices")
+		(global-name "com.apple.locationd.registration")
+		(global-name "com.apple.locationd.spi")
+		(global-name "com.apple.locationd.synchronous")
+		(global-name "com.apple.logd.admin")
+		(global-name "com.apple.lsd.advertisingidentifiers")
+		(global-name "com.apple.lsd.openurl")
+		(global-name "com.apple.mDNSResponder.control")
+		(global-name "com.apple.managedconfiguration.profiled")
+		(global-name "com.apple.mobileasset.autoasset")
+		(global-name "com.apple.mobileassetd")
+		(global-name "com.apple.mobileassetd.v2")
+		(global-name "com.apple.nehelper")
+		(global-name "com.apple.nesessionmanager")
+		(global-name "com.apple.networkd")
+		(global-name "com.apple.networkd_privileged")
+		(global-name "com.apple.networking.captivenetworksupport")
+		(global-name "com.apple.networkscored")
+		(global-name "com.apple.networkserviceproxy.fetch-token")
+		(global-name "com.apple.nsurlsessiond")
+		(global-name "com.apple.private.corewifi-xpc")
+		(global-name "com.apple.private.corewifi.mobilewifi-xpc")
+		(global-name "com.apple.securityd")
+		(global-name "com.apple.symptoms.symptomsd.managed_events")
+		(global-name "com.apple.symptomsd")
+		(global-name "com.apple.tccd")
+		(global-name "com.apple.trustd")
+		(global-name "com.apple.usymptomsd")
+		(global-name "com.apple.wifi.manager")
+	)
+)
+(deny mach-lookup
+	(require-any
+		(xpc-service-name "com.apple.CoreGraphics.CGPDFService")
+		(xpc-service-name "com.apple.WebKit.*")
+	)
+)
+
+(allow mach-register
+	(require-any
+		(extension "com.apple.security.exception.mach-register.global-name")
+		(extension "com.apple.security.exception.mach-register.local-name")
+		(global-name "com.apple.nehelper")
+		(global-name "com.apple.networkd_privileged")
+	)
+)
+
+(allow mach-task-exception-port-set)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(allow mach-task-special-port*)
+
+(allow necp-client-open)
+
+(allow network*
+	(require-any
+		(literal "/private/var/run/racoon.sock")
+		(local udp "*:4500")
+		(local udp "*:500")
+	)
+)
+
+(allow network-inbound
+	(require-any
+		(%entitlement-is-bool-true "com.apple.developer.networking.multicast")
+		(literal "/private/var/run/racoon.sock")
+		(local udp "*:4500")
+		(local udp "*:500")
+	)
+)
+
+(allow network-bind
+	(require-any
+		(%entitlement-is-bool-true "com.apple.developer.networking.multicast")
+		(literal "/private/var/run/racoon.sock")
+		(local udp "*:4500")
+		(local udp "*:500")
+	)
+)
+
+(allow network-outbound
+	(require-any
+		(control-name "com.apple.content-filter")
+		(control-name "com.apple.flow-divert")
+		(control-name "com.apple.net.ipsec_control")
+		(control-name "com.apple.net.necp_control")
+		(control-name "com.apple.net.netagent")
+		(control-name "com.apple.net.utun_control")
+		(control-name "com.apple.netsrc")
+		(control-name "com.apple.network.advisory")
+		(control-name "com.apple.network.statistics")
+		(literal "/private/var/run/mDNSResponder")
+		(literal "/private/var/run/racoon.sock")
+		(local udp "*:4500")
+		(local udp "*:500")
+		(remote tcp "*:*")
+		(remote udp "*:*")
+		(remote udp "*:443")
+	)
+)
+
+(allow nvram*)
+
+(allow process-codesigning)
+
+(allow process-info*)
+
+(allow process-iopolicy*)
+
+(allow sandbox-check)
+
+(allow signal
+	(target self)
+)
+
+(allow socket-option-get)
+
+(allow socket-option-set)
+
+(allow syscall-unix
+	(syscall-number
+		SYS___channel_open
+		SYS___channel_get_info
+		SYS___channel_sync
+		SYS___channel_get_opt
+		SYS___channel_set_opt)
+)
+
+(allow sysctl*
+	(require-any
+		(sysctl-name "kern.ipc.io_policy.throttled")
+		(sysctl-name "net.*")
+	)
+)
+
+(allow sysctl-read
+	(require-any
+		(sysctl-name "kern.ipc.io_policy.throttled")
+		(sysctl-name "kern.ipc.maxsockbuf")
+		(sysctl-name "kern.nisdomainname")
+		(sysctl-name "net.*")
+		(sysctl-name "net.routetable.*")
+		(sysctl-name "net.statistics")
+	)
+)
+
+(allow system-fsctl
+	(fsctl-command APFSIOC_GET_DIR_STATS APFSIOC_GET_DIR_STATS_EXT)
+)
+
+(deny system-kas-info)
+
+(with-filter (mac-policy-name "Sandbox")
+	(allow system-mac-syscall
+		(mac-syscall-number 5)
+	)
+)
+
+(allow system-memorystatus-control)
+
+(allow system-privilege)
+
+(allow system-socket)
+
+(allow user-preference-read
+	(require-any
+		(preference-domain "com.apple.AppSupport")
+		(preference-domain "com.apple.CFNetwork")
+		(preference-domain "com.apple.GEO")
+		(preference-domain "com.apple.MobileAsset")
+		(preference-domain "com.apple.WebFoundation")
+		(preference-domain "com.apple.carrier")
+		(preference-domain "com.apple.locationd")
+		(preference-domain "com.apple.operator")
+	)
+)
+
+(allow managed-preference-read
+	(require-any
+		(preference-domain "com.apple.AppSupport")
+		(preference-domain "com.apple.CFNetwork")
+		(preference-domain "com.apple.GEO")
+		(preference-domain "com.apple.MobileAsset")
+		(preference-domain "com.apple.WebFoundation")
+		(preference-domain "com.apple.carrier")
+		(preference-domain "com.apple.locationd")
+		(preference-domain "com.apple.operator")
+	)
+)
+
+(allow exception-entitlement)
+
+(allow process-exec-update-label)
